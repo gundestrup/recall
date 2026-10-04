@@ -5,6 +5,9 @@ A modern Rails application for flashcard categories and learning management with
 [![CI](https://github.com/gundestrup/recall/actions/workflows/ci.yml/badge.svg)](https://github.com/gundestrup/recall/actions/workflows/ci.yml)
 [![codecov](https://codecov.io/gh/gundestrup/recall/branch/main/graph/badge.svg)](https://codecov.io/gh/gundestrup/recall)
 [![License: AGPL v3](https://img.shields.io/badge/License-AGPL_v3-blue.svg)](LICENSE)
+[![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/gundestrup/recall)
+[![CodeFactor](https://www.codefactor.io/repository/github/gundestrup/recall/badge)](https://www.codefactor.io/repository/github/gundestrup/recall)
+[![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=gundestrup_recall&metric=alert_status)](https://sonarcloud.io/dashboard?id=gundestrup_recall)
 
 ## 📊 Project Status
 
