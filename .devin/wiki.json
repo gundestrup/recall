@@ -1,0 +1,37 @@
+{
+  "repo_notes": [
+    { "content": "Ruby on Rails 8.1 application backed by PostgreSQL — a recall/flashcard-style app. Stack: Hotwire + Stimulus + Importmap + Tailwind, Solid Queue (1.6), Solid Cable (4.0), Rack Attack, Rails/Minitest." },
+    { "content": "Docs are canonical and linked rather than duplicated: README.development.md (setup), CONTRIBUTING.md (quality standards), docs/ (gems inventory, tests, configuration, SOLID_QUEUE_CENTRALIZED_CONFIG, IMPORT_EXPORT_AUTHORIZATION, PGBOUNCER, Stack_Database), SECURITY.md." },
+    { "content": "Verification: repository binstubs — bin/rails test, ./bin/check-tests, ./bin/check-quality, ./bin/check-security, ./bin/check-all, rake solid_queue:check. Full suite expected green." },
+    { "content": "SimpleCov nuance: command_name includes Process.pid so sequential single-file runs accumulate coverage for 24h (merge_timeout 86_400) instead of overwriting — do not add simplecov clean to CI." },
+    { "content": "Authorization via CanCanCan abilities must stay intact for new actions/resources; Solid Queue requires config/queue.yml + config/recurring.yml + initializers/solid_queue.rb + db/queue_schema.rb kept consistent." },
+    { "content": "See AGENTS.md for required-first-steps, coding guidelines, and security/safety rules." }
+  ],
+  "pages": [
+    {
+      "title": "Architecture Overview",
+      "purpose": "Rails 8.1 app shape: PostgreSQL + Solid Queue/Cable + Hotwire frontend, key models/domain, and where docs/ splits responsibility",
+      "page_notes": [{ "content": "Include Mermaid diagram of app layers: web (Turbo/Stimulus) -> controllers -> models/services -> Solid Queue -> PostgreSQL" }]
+    },
+    {
+      "title": "Domain and Models",
+      "purpose": "Core domain objects (cards/Action Text rich text via has_rich_text — no front_id/back_id columns), authorization (CanCanCan), import/export authorization model",
+      "parent": "Architecture Overview"
+    },
+    {
+      "title": "Background Jobs",
+      "purpose": "Solid Queue configuration and recurring jobs, supervisor via bin/jobs, and the four files that must stay consistent (queue.yml, recurring.yml, initializer, queue_schema.rb)",
+      "parent": "Architecture Overview"
+    },
+    {
+      "title": "Testing and Coverage",
+      "purpose": "Minitest conventions, parallelization/isolation rules, and the unique SimpleCov accumulation setup (command_name pid, merge_timeout)",
+      "parent": "Architecture Overview"
+    },
+    {
+      "title": "Configuration and Operations",
+      "purpose": "Environment variables (docs/configuration.md), PgBouncer pooling notes, Rack Attack, and operational docs layout",
+      "parent": "Architecture Overview"
+    }
+  ]
+}
