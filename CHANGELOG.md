@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- `LICENSE` now contains the verbatim AGPL-3.0 text (the previous
+  file was a paraphrased copy), and README/docs license references
+  corrected from MIT to AGPL-3.0-or-later.
+
 ### Changed
 - Renamed `AI_INSTRUCTIONS.md` to `AGENTS.md` following the [agents.md](https://agents.md) open convention. `AGENTS.md` is now the single source of truth for all coding agents. `CLAUDE.md` and `.windsurf/rules/ai-instructions.md` updated to point to `AGENTS.md`.
 

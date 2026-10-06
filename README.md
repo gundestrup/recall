@@ -169,7 +169,7 @@ For detailed documentation on specific topics, explore our comprehensive guides 
 **📖 Additional Resources:**
 - [🛡️ Security Policy](SECURITY.md) - Security reporting and policies
 - [🤝 Contributing Guide](CONTRIBUTING.md) - How to contribute to the project
-- [📄 License](LICENSE) - MIT License
+- [📄 License](LICENSE) - AGPL-3.0-or-later
 
 ## 📚 Documentation
 
@@ -183,7 +183,7 @@ For detailed documentation on specific topics, explore our comprehensive guides 
 - [📊 Test Statistics](docs/statistics.md) - Test coverage and statistics
 - [🛡️ Security Policy](SECURITY.md) - Security reporting and policies
 - [🤝 Contributing Guide](CONTRIBUTING.md) - How to contribute
-- [📄 License](LICENSE) - MIT License
+- [📄 License](LICENSE) - AGPL-3.0-or-later
 
 ### Quick Reference
 
@@ -367,7 +367,9 @@ We maintain high code quality standards with automated tools:
 
 ## 📄 License
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+Copyright (C) 2026 Svend Gundestrup.
+
+This project is licensed under the GNU Affero General Public License v3.0 or later (`AGPL-3.0-or-later`) — see the [LICENSE](LICENSE) file for details.
 
 ## 🔗 Related Links
 
