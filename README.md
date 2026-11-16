@@ -5,7 +5,9 @@ A modern Rails application for flashcard categories and learning management with
 [![CI](https://github.com/gundestrup/recall/actions/workflows/ci.yml/badge.svg)](https://github.com/gundestrup/recall/actions/workflows/ci.yml)
 [![codecov](https://codecov.io/gh/gundestrup/recall/branch/main/graph/badge.svg)](https://codecov.io/gh/gundestrup/recall)
 [![License: AGPL v3](https://img.shields.io/badge/License-AGPL_v3-blue.svg)](LICENSE)
-[![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/gundestrup/recall)
+<!-- markdownlint-disable MD033 -->
+[<img src="https://devin.ai/assets/askdeepwiki.png" alt="Ask DeepWiki" height="20"/>](https://deepwiki.com/gundestrup/recall)
+<!-- markdownlint-enable MD033 -->
 [![CodeFactor](https://www.codefactor.io/repository/github/gundestrup/recall/badge)](https://www.codefactor.io/repository/github/gundestrup/recall)
 [![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=gundestrup_recall&metric=alert_status)](https://sonarcloud.io/dashboard?id=gundestrup_recall)
 
@@ -39,7 +41,7 @@ A modern Rails application for flashcard categories and learning management with
 
 ### Prerequisites
 
-- Ruby 3.4.8
+- Ruby 3.4.11
 - Rails 8.1.2
 - PostgreSQL 18
 - Node.js 18+ (for asset compilation)
@@ -86,7 +88,7 @@ A modern Rails application for flashcard categories and learning management with
 - **User Management**: Complete authentication and authorization system
 
 ### 🔧 Technical Features
-- **Modern Rails**: Built with Rails 8.1.2 and Ruby 3.4.8
+- **Modern Rails**: Built with Rails 8.1.2 and Ruby 3.4.11
 - **UUID Architecture**: All primary models use UUID for enhanced security and scalability
 - **FriendlyId**: Human-readable URLs with slugs for categories and piles
 - **Action Text**: Rich text editing for flashcard content
