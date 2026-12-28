@@ -12,12 +12,14 @@ Security fixes are applied to the current release line.
 
 ## Reporting a Vulnerability
 
-Please report security vulnerabilities privately before disclosing them
+**Please do not report security vulnerabilities through public GitHub issues,
+discussions or pull requests.** Report them privately before disclosing them
 publicly.
 
 ### How to Report
 
-- **Email**: <security@irecall.dk>
+- **GitHub**: [open a private security advisory](../../security/advisories/new)
+- **Or email**: <security@irecall.dk>
 - **Subject**: `Security Vulnerability Report - [Brief Description]`
 
 ### What to Include
