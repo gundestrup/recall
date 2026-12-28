@@ -1,0 +1,39 @@
+## Testing
+
+The latest full suite ran on <%= current_time %> with `bundle exec rails test` (parallel by default): <%= test_runs %> runs, <%= test_assertions %> assertions, <%= failures %> failures, <%= errors %> errors, and <%= skips %> skips.
+
+Real-world seed tests run transactionally (`use_transactional_tests = true`) and load the seed data in `setup`. Follow the existing isolation pattern so they stay isolated per parallel worker. Browser system tests run separately with `bin/rails test:system`; timing tests are opt-in with `PERFORMANCE_TESTS=1`.
+
+### **Test Coverage Highlights**
+
+- **Cards**: Action Text content and validation behavior
+- **Categories and piles**: Search, associations, ordering, and publication behavior
+- **Users and roles**: Devise authentication, authorization, and role assignments
+- **Integration tests**: Cross-component workflows and real-world seeded data
+
+### **Test Documentation**
+
+For current results and isolation details, see [📋 Testing Documentation](tests.md).
+
+### **Running Tests**
+
+```bash
+# Run all tests except browser system tests
+bundle exec rails test
+
+# Run browser system tests
+bin/rails test:system
+
+# Run a focused test file
+bundle exec rails test test/unit/card_test.rb
+
+# Run with coverage
+COVERAGE=1 bundle exec rails test
+```
+
+### **Quality Assurance**
+
+- **Continuous Integration**: Automated testing on every push
+- **Code Coverage**: SimpleCov coverage reporting
+- **Static Analysis**: RuboCop, Reek (advisory), Brakeman security scanning
+- **Dependency Audit**: bundler-audit and importmap audit

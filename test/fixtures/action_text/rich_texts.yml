@@ -1,0 +1,35 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+# Card front content (Action Text)
+one_front:
+  name: front
+  record: one (Card)
+  record_type: Card
+  body: <div>Hvad er <strong>HLR</strong> <strong>sekvensen</strong> ved <strong>voksne</strong></div>
+  created_at: <%= Time.current %>
+  updated_at: <%= Time.current %>
+
+one_back:
+  name: back
+  record: one (Card)
+  record_type: Card
+  body: <div>30:2</div>
+  created_at: <%= Time.current %>
+  updated_at: <%= Time.current %>
+
+# Card two front content (Action Text)
+two_front:
+  name: front
+  record: two (Card)
+  record_type: Card
+  body: <p>Hvad er HLR ved børn</p>
+  created_at: <%= Time.current %>
+  updated_at: <%= Time.current %>
+
+two_back:
+  name: back
+  record: two (Card)
+  record_type: Card
+  body: <p>30:2 Normale folk</p><p>15:2 To sundheds professionelle</p>
+  created_at: <%= Time.current %>
+  updated_at: <%= Time.current %>

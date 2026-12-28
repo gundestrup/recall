@@ -1,0 +1,85 @@
+<% content_for :title, t(".title") %>
+
+<h1 class="title is-2">
+  <%= icon_tag(:learn, class: "has-text-info") %>
+  <span><%= t(".heading") %></span>
+</h1>
+
+<div class="content box">
+  <h2><%= t(".strategy_heading") %></h2>
+  <p><%= t(".intro") %></p>
+  <p><%= t(".rate_intro") %></p>
+  <ul>
+    <li><%= t(".again_html") %></li>
+    <li><%= t(".hard_html") %></li>
+    <li><%= t(".good_html") %></li>
+    <li><%= t(".easy_html") %></li>
+  </ul>
+  <%= image_tag localized_image("getting_started", "learning_ratings.avif"), alt: t(".ratings_image"), class: "getting-started-screenshot" %>
+
+  <p class="mt-5"><%= t(".schedule") %></p>
+  <p><%= t(".sources_html",
+           paper: link_to("A Stochastic Shortest Path Algorithm for Optimizing Spaced Repetition Scheduling", "https://doi.org/10.1145/3534678.3539081", lang: "en"),
+           formulas: link_to(t(".formulas"), "https://github.com/open-spaced-repetition/awesome-fsrs/wiki/The-Algorithm")) %></p>
+  <p><%= t(".daily_limit", count: @daily_new_cards) %></p>
+
+  <h2><%= t(".choose_heading") %></h2>
+  <ul>
+    <li><%= t(".category_html") %></li>
+    <li><%= t(".pile_html") %></li>
+    <li><%= t(".review_html") %></li>
+    <li><%= t(".practice_html") %></li>
+  </ul>
+
+  <h2><%= t(".progress_heading") %></h2>
+  <p><%= t(".progress_intro") %></p>
+  <ul>
+    <li><%= t(".progress_green_html") %></li>
+    <li><%= t(".progress_yellow_html") %></li>
+    <li><%= t(".progress_red_html") %></li>
+  </ul>
+  <%= image_tag localized_image("getting_started", "learning_progress.avif"), alt: t(".progress_image"), class: "getting-started-screenshot mb-5" %>
+
+  <h2><%= t(".signed_in_heading") %></h2>
+  <div class="table-container">
+    <table class="table is-fullwidth">
+      <thead>
+        <tr><td></td><th scope="col"><%= t(".guest") %></th><th scope="col"><%= t(".signed_in") %></th></tr>
+      </thead>
+      <tbody>
+        <% [ [ t(".features.browse"), true ],
+             [ t(".features.practice"), true ],
+             [ t(".features.rate"), false ],
+             [ t(".features.due"), false ],
+             [ t(".features.review"), false ],
+             [ t(".features.overview"), false ] ].each do |feature, guest| %>
+          <tr>
+            <th scope="row" class="has-text-weight-normal"><%= feature %></th>
+            <td><%= guest ? t(".yes") : t(".no") %></td>
+            <td><strong><%= t(".yes") %></strong></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="buttons">
+    <%= link_to categories_path, class: "button is-primary" do %>
+      <%= icon_label(:category, t(".browse_categories")) %>
+    <% end %>
+    <% if user_signed_in? %>
+      <%= link_to user_path(current_user, anchor: "learning"), class: "button is-light" do %>
+        <%= icon_label(:learn, t(".my_learning")) %>
+      <% end %>
+    <% else %>
+      <% if SiteSetting.allow_signups? %>
+        <%= link_to new_user_registration_path, class: "button is-light" do %>
+          <%= icon_label(:account, t("shared.header.sign_up")) %>
+        <% end %>
+      <% end %>
+      <%= link_to new_user_session_path, class: "button is-light" do %>
+        <%= icon_label(:log_in, t("shared.header.sign_in")) %>
+      <% end %>
+    <% end %>
+  </div>
+</div>

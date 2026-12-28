@@ -1,30 +1,69 @@
-<%= auto_discovery_link_tag(:rss, {:controller => 'categories', :action => 'show', :id => params[:id], :format => 'rss'}, :title=>'New piles in '+@category.name) %>
-  <h2>Category: <%= @category.name %></h2>
-<%= link_to '<img src="/images/icons/back.png" width="35" height="35" alt="Back" class="img" />', :controller => 'search' %>&nbsp; &nbsp;
-<% if "1" == "2" %> 
-<%= link_to '<img src="/images/icons/edit.png" width="35" height="35" alt="Edit" class="img" />', :action => 'edit', :id => @category %>
+<% content_for :title, t(".title", name: @category.name) %>
+<%= realtime_streams(@category) %>
+
+<nav class="breadcrumb" aria-label="breadcrumbs">
+  <ul>
+    <li><%= link_to t("navigation.categories"), categories_path %></li>
+    <li class="is-active"><a aria-current="page"><%= @category.name %></a></li>
+  </ul>
+</nav>
+
+<div class="level mb-5">
+  <div class="level-left">
+    <div>
+      <h1 class="title is-2 is-flex is-align-items-center">
+        <%= icon_tag(:category, class: "has-text-info mr-2") %>
+        <span><%= @category.name %></span>
+      </h1>
+      <p class="subtitle is-flex is-align-items-center">
+        <%= icon_tag(:pile, class: "has-text-info mr-1") %>
+        <span class="mr-4"><%= t("counts.piles", count: @category.piles_count) %></span>
+        <%= icon_tag(:cards, class: "has-text-info mr-1") %>
+        <span><%= t("counts.cards", count: @category.cards_count) %></span>
+      </p>
+    </div>
+  </div>
+  <div class="level-right">
+    <div class="buttons">
+      <% if @category.cards_count.positive? %>
+        <%= action_button(:learn, learn_button_text(@category), learn_category_path(@category)) %>
+        <%= action_button(:cards, t(".practice"), practice_category_path(@category), color: "is-light", title: t("category_learning.practice.help"), rel: "nofollow") %>
+      <% end %>
+      <% if can?(:create, @category.piles.build) %>
+        <%= action_button(:add, t(".new_pile"), new_category_pile_path(@category)) %>
+      <% end %>
+      <% if can?(:update, @category) %>
+        <%= action_button(:edit, t("actions.edit"), edit_category_path(@category)) %>
+      <% end %>
+    </div>
+  </div>
+</div>
+
+<h2 class="title is-4 is-flex is-align-items-center">
+  <%= icon_tag(:pile, class: "has-text-info mr-2") %>
+  <span><%= t(".piles") %></span>
+</h2>
+<% if @piles.present? %>
+  <div class="table-container box">
+    <table class="table is-fullwidth is-striped is-hoverable">
+      <thead>
+        <tr>
+          <th><%= t(".headers.name") %></th>
+          <th><%= t(".headers.author") %></th>
+          <th><%= t(".headers.cards") %></th>
+          <th><%= t(".headers.usage") %></th>
+          <th><%= t(".headers.status") %></th>
+        </tr>
+      </thead>
+      <tbody id="piles-list">
+        <% @piles.each do |pile| %>
+          <%= render "piles/pile_row", pile: pile, category: @category,
+                     can_update: can?(:update, pile) %>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+  <%= render "shared/pagination", pagy: @pagy %>
+<% else %>
+  <div class="notification is-info is-light"><%= t(".no_piles") %></div>
 <% end %>
-<%= link_to '<img src="/images/icons/edit_add.png" width="35" height="35" class="img" />', :controller =>'piles', :action => 'new' %>
-<h3>Piles</h3>
-<table>
-  <tr>
-      <td>Name (cards)</td>
-      <td>Created</td>
-      <td>Usage</td>      
-  </tr>
-  
-<% for pile in @category.piles %>
-  <tr>
-  	<td><%= link_to pile.name, :controller =>'piles', :action => 'show', :id => pile%>(<%= Card.count(:all, :conditions => ["pile_id = ?", pile.id ]) %>)</td>
-	<td><%= pile.created_at.year.to_s + '-'+ pile.created_at.mon.to_s + '-'+ pile.created_at.day.to_s  %> </td>
-      <td><%= pile.popularity %></td>
-    <% if logged_in? %>
-          <% if current_user.id == pile.user_id or current_user.admin? %>
-            <td><%= link_to '<img src="/images/icons/edit.png" width="25" height="25" alt="Edit" class="img" />', :controller =>'piles', :action => 'edit', :id => pile %></td>
-            <td><%= link_to '<img src="/images/icons/editdelete.png" width="25" height="25" alt="Destroy" class="img" />', { :controller =>'piles', :action => 'destroy', :id => pile }, :confirm => 'Are you sure?', :method => :post %></td>
-          <% end %>
-    <% end %>
-  </tr>
-<% end %>
-</table>
-<%= link_to '<img src="/images/icons/edit_add.png" width="35" height="35" class="img" />', :controller =>'piles', :action => 'new' %>

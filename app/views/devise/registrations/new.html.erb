@@ -1,0 +1,59 @@
+<%= render layout: "devise/shared/auth_layout", locals: { title: t(".sign_up") } do %>
+  <% if Turnstile.enabled? %>
+    <%# The widget's script only finds it on a page that was loaded in full, so this page and its form skip Turbo. %>
+    <% content_for :head do %>
+      <meta name="turbo-visit-control" content="reload">
+      <%= javascript_include_tag Turnstile::SCRIPT_URL, async: true, defer: true %>
+    <% end %>
+  <% end %>
+
+  <%= form_with model: resource, as: resource_name, url: registration_path(resource_name), data: { turbo: !Turnstile.enabled? } do |form| %>
+    <%= render "devise/shared/error_messages", resource: resource %>
+
+    <%# People never see this field, but programs that sign up by themselves fill it in. See RegistrationsController. %>
+    <div class="leave-empty" aria-hidden="true">
+      <%= label_tag :website, t("devise.registrations.new.leave_empty") %>
+      <%= text_field_tag :website, nil, tabindex: -1, autocomplete: "off" %>
+    </div>
+
+    <div class="field">
+      <%= form.label :email, class: "label" %>
+      <div class="control"><%= form.email_field :email, autofocus: true, autocomplete: "email", class: "input" %></div>
+    </div>
+
+    <div class="field">
+      <%= form.label :name, class: "label" %>
+      <div class="control"><%= form.text_field :name, autocomplete: "name", class: "input" %></div>
+    </div>
+
+    <div class="field">
+      <%= form.label :title, class: "label" %>
+      <div class="control"><%= form.text_field :title, autocomplete: "organization-title", class: "input" %></div>
+    </div>
+
+    <div class="field">
+      <%= form.label :password, class: "label" %>
+      <% if @minimum_password_length %>
+        <p class="help"><%= t("devise.shared.minimum_password_length", count: @minimum_password_length) %></p>
+      <% end %>
+      <div class="control"><%= form.password_field :password, autocomplete: "new-password", class: "input" %></div>
+    </div>
+
+    <div class="field">
+      <%= form.label :password_confirmation, t("devise.registrations.new.confirm_password"), class: "label" %>
+      <div class="control"><%= form.password_field :password_confirmation, autocomplete: "new-password", class: "input" %></div>
+    </div>
+
+    <% if Turnstile.enabled? %>
+      <div class="field cf-turnstile" data-sitekey="<%= Turnstile.site_key %>" data-action="<%= Turnstile::ACTION %>" data-language="<%= I18n.locale %>"></div>
+    <% end %>
+
+    <div class="field">
+      <div class="control">
+        <%= submit_button(:account, t("devise.registrations.new.sign_up"), color: "is-primary", class: "is-fullwidth") %>
+      </div>
+    </div>
+  <% end %>
+
+  <%= render "devise/shared/links" %>
+<% end %>

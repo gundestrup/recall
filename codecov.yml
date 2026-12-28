@@ -1,0 +1,18 @@
+coverage:
+  status:
+    project:
+      default:
+        target: auto
+        threshold: 1%
+        informational: true   # informational — no CI failure on drops
+    patch:
+      default:
+        target: auto
+        threshold: 10%
+        informational: true
+
+ignore:
+  - "test/**"
+  - "vendor/**"
+  - "docker/**"
+  - "docs/**"

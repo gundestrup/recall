@@ -1,0 +1,32 @@
+<div class="field is-grouped is-align-items-center" data-controller="publish-toggle" id="<%= "#{resource.class.name.downcase}_#{resource.id}_publish_toggle" %>">
+  <% if local_assigns.fetch(:can_update, false) %>
+    <%# Cached rows are shared, so they carry no token of their own. Turbo sends the token of the page. %>
+    <%= form_with url: url, method: :patch, authenticity_token: (false if caching?),
+      data: {
+          turbo_stream: true,
+          action: "turbo:submit-start->publish-toggle#start turbo:submit-end->publish-toggle#finish",
+          publish_toggle_target: "form"
+        },
+        class: "is-flex is-align-items-center" do %>
+
+      <label class="checkbox mr-2">
+        <input type="checkbox"
+               <%= "checked" if resource.published? %>
+               title="<%= t("status_badges.published") %>"
+               aria-label="<%= t("status_badges.published") %>"
+               data-action="change->publish-toggle#toggle"
+               data-publish-toggle-target="checkbox">
+      </label>
+
+      <span class="tag <%= resource.published? ? "is-success" : "is-light" %>" aria-live="polite">
+        <%= resource.published? ? t("status_badges.published") : t("status_badges.unpublished") %>
+      </span>
+
+      <span class="is-hidden tag is-info is-light ml-2" data-publish-toggle-target="loading" role="status"><%= t(".saving") %></span>
+    <% end %>
+  <% else %>
+    <span class="tag <%= resource.published? ? "is-success" : "is-light" %>">
+      <%= resource.published? ? t("status_badges.published") : t("status_badges.unpublished") %>
+    </span>
+  <% end %>
+</div>

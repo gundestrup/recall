@@ -1,0 +1,22 @@
+<%# locals: (card:, return_params: {}) -%>
+<%# i18n-tasks-use t('card_reviews.form.ratings.again') %>
+<%# i18n-tasks-use t('card_reviews.form.ratings.hard') %>
+<%# i18n-tasks-use t('card_reviews.form.ratings.good') %>
+<%# i18n-tasks-use t('card_reviews.form.ratings.easy') %>
+<% learning = current_user.user_learnings.find_or_initialize_by(card: card) %>
+<% now = Time.current %>
+<% due_times = FsrsScheduler.for(current_user).due_times(learning, at: now) %>
+<div class="has-text-centered mt-4" data-card-reveal-target="answer">
+  <p class="mb-2" id="rating-question"><%= t(".how_well") %></p>
+  <%= form_with url: category_pile_card_review_path(card.pile.category, card.pile, card), class: "buttons is-centered", role: "group", aria: { labelledby: "rating-question" } do |form| %>
+    <%= form.hidden_field :times_studied, value: learning.times_studied, id: nil %>
+    <% return_params.compact.each do |name, value| %>
+      <%= form.hidden_field name, value: value, id: nil %>
+    <% end %>
+    <% { again: "is-danger", hard: "is-warning", good: "is-success", easy: "is-info" }.each do |rating, color| %>
+      <%= form.button type: :submit, name: "rating", value: rating, class: "button is-light #{color}", title: t(".ratings.#{rating}"), aria: { label: t(".ratings.#{rating}") }, data: { card_reveal_target: "rating" } do %>
+        <span><strong><%= t(".ratings.#{rating}") %></strong> · <%= distance_of_time_in_words(now, due_times.fetch(UserLearning::RATINGS[rating])) %></span>
+      <% end %>
+    <% end %>
+  <% end %>
+</div>

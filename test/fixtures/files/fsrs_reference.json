@@ -1,0 +1,2965 @@
+{
+ "source": "ts-fsrs 5.4.2 (FSRS-6), default parameters, no fuzz",
+ "sequences": [
+  [
+   {
+    "rating": 1,
+    "at": "2026-01-01T12:00:00.000Z",
+    "state": 1,
+    "stability": 0.212,
+    "difficulty": 6.4133,
+    "scheduled_days": 0,
+    "due": "2026-01-01T12:01:00.000Z"
+   },
+   {
+    "rating": 1,
+    "at": "2026-01-01T12:01:00.000Z",
+    "state": 1,
+    "stability": 0.08335672,
+    "difficulty": 8.80630447,
+    "scheduled_days": 0,
+    "due": "2026-01-01T12:02:00.000Z"
+   },
+   {
+    "rating": 1,
+    "at": "2026-01-01T12:02:00.000Z",
+    "state": 1,
+    "stability": 0.03485141,
+    "difficulty": 9.59286876,
+    "scheduled_days": 0,
+    "due": "2026-01-01T12:03:00.000Z"
+   },
+   {
+    "rating": 1,
+    "at": "2026-01-01T12:03:00.000Z",
+    "state": 1,
+    "stability": 0.01543192,
+    "difficulty": 9.85140709,
+    "scheduled_days": 0,
+    "due": "2026-01-01T12:04:00.000Z"
+   },
+   {
+    "rating": 1,
+    "at": "2026-01-01T12:04:00.000Z",
+    "state": 1,
+    "stability": 0.00720941,
+    "difficulty": 9.93638689,
+    "scheduled_days": 0,
+    "due": "2026-01-01T12:05:00.000Z"
+   },
+   {
+    "rating": 1,
+    "at": "2026-01-01T12:05:00.000Z",
+    "state": 1,
+    "stability": 0.00354101,
+    "difficulty": 9.96431917,
+    "scheduled_days": 0,
+    "due": "2026-01-01T12:06:00.000Z"
+   },
+   {
+    "rating": 1,
+    "at": "2026-01-01T12:06:00.000Z",
+    "state": 1,
+    "stability": 0.00182252,
+    "difficulty": 9.97350032,
+    "scheduled_days": 0,
+    "due": "2026-01-01T12:07:00.000Z"
+   },
+   {
+    "rating": 1,
+    "at": "2026-01-01T12:07:00.000Z",
+    "state": 1,
+    "stability": 0.001,
+    "difficulty": 9.97651811,
+    "scheduled_days": 0,
+    "due": "2026-01-01T12:08:00.000Z"
+   }
+  ],
+  [
+   {
+    "rating": 2,
+    "at": "2026-01-01T12:00:00.000Z",
+    "state": 1,
+    "stability": 1.2931,
+    "difficulty": 5.11217071,
+    "scheduled_days": 0,
+    "due": "2026-01-01T12:06:00.000Z"
+   },
+   {
+    "rating": 2,
+    "at": "2026-01-01T12:06:00.000Z",
+    "state": 1,
+    "stability": 1.2931,
+    "difficulty": 6.74045952,
+    "scheduled_days": 0,
+    "due": "2026-01-01T12:12:00.000Z"
+   },
+   {
+    "rating": 2,
+    "at": "2026-01-01T12:12:00.000Z",
+    "state": 1,
+    "stability": 1.2931,
+    "difficulty": 7.8213935,
+    "scheduled_days": 0,
+    "due": "2026-01-01T12:18:00.000Z"
+   },
+   {
+    "rating": 2,
+    "at": "2026-01-01T12:18:00.000Z",
+    "state": 1,
+    "stability": 1.2931,
+    "difficulty": 8.53896785,
+    "scheduled_days": 0,
+    "due": "2026-01-01T12:24:00.000Z"
+   },
+   {
+    "rating": 2,
+    "at": "2026-01-01T12:24:00.000Z",
+    "state": 1,
+    "stability": 1.2931,
+    "difficulty": 9.01532714,
+    "scheduled_days": 0,
+    "due": "2026-01-01T12:30:00.000Z"
+   },
+   {
+    "rating": 2,
+    "at": "2026-01-01T12:30:00.000Z",
+    "state": 1,
+    "stability": 1.2931,
+    "difficulty": 9.33155664,
+    "scheduled_days": 0,
+    "due": "2026-01-01T12:36:00.000Z"
+   },
+   {
+    "rating": 2,
+    "at": "2026-01-01T12:36:00.000Z",
+    "state": 1,
+    "stability": 1.2931,
+    "difficulty": 9.54148452,
+    "scheduled_days": 0,
+    "due": "2026-01-01T12:42:00.000Z"
+   },
+   {
+    "rating": 2,
+    "at": "2026-01-01T12:42:00.000Z",
+    "state": 1,
+    "stability": 1.2931,
+    "difficulty": 9.68084443,
+    "scheduled_days": 0,
+    "due": "2026-01-01T12:48:00.000Z"
+   }
+  ],
+  [
+   {
+    "rating": 3,
+    "at": "2026-01-01T12:00:00.000Z",
+    "state": 1,
+    "stability": 2.3065,
+    "difficulty": 2.11810397,
+    "scheduled_days": 0,
+    "due": "2026-01-01T12:10:00.000Z"
+   },
+   {
+    "rating": 3,
+    "at": "2026-01-01T12:10:00.000Z",
+    "state": 2,
+    "stability": 2.3065,
+    "difficulty": 2.11121424,
+    "scheduled_days": 2,
+    "due": "2026-01-03T12:10:00.000Z"
+   },
+   {
+    "rating": 3,
+    "at": "2026-01-03T12:10:00.000Z",
+    "state": 2,
+    "stability": 10.97104786,
+    "difficulty": 2.1043314,
+    "scheduled_days": 11,
+    "due": "2026-01-14T12:10:00.000Z"
+   },
+   {
+    "rating": 3,
+    "at": "2026-01-14T12:10:00.000Z",
+    "state": 2,
+    "stability": 46.31685657,
+    "difficulty": 2.09745544,
+    "scheduled_days": 46,
+    "due": "2026-03-01T12:10:00.000Z"
+   },
+   {
+    "rating": 3,
+    "at": "2026-03-01T12:10:00.000Z",
+    "state": 2,
+    "stability": 162.99981459,
+    "difficulty": 2.09058635,
+    "scheduled_days": 163,
+    "due": "2026-08-11T12:10:00.000Z"
+   },
+   {
+    "rating": 3,
+    "at": "2026-08-11T12:10:00.000Z",
+    "state": 2,
+    "stability": 497.87655983,
+    "difficulty": 2.08372413,
+    "scheduled_days": 498,
+    "due": "2027-12-22T12:10:00.000Z"
+   },
+   {
+    "rating": 3,
+    "at": "2027-12-22T12:10:00.000Z",
+    "state": 2,
+    "stability": 1347.91860929,
+    "difficulty": 2.07686878,
+    "scheduled_days": 1348,
+    "due": "2031-08-31T12:10:00.000Z"
+   },
+   {
+    "rating": 3,
+    "at": "2031-08-31T12:10:00.000Z",
+    "state": 2,
+    "stability": 3298.64562651,
+    "difficulty": 2.07002028,
+    "scheduled_days": 3299,
+    "due": "2040-09-11T12:10:00.000Z"
+   }
+  ],
+  [
+   {
+    "rating": 4,
+    "at": "2026-01-01T12:00:00.000Z",
+    "state": 2,
+    "stability": 8.2956,
+    "difficulty": 1,
+    "scheduled_days": 8,
+    "due": "2026-01-09T12:00:00.000Z"
+   },
+   {
+    "rating": 4,
+    "at": "2026-01-09T12:00:00.000Z",
+    "state": 2,
+    "stability": 65.62422648,
+    "difficulty": 1,
+    "scheduled_days": 66,
+    "due": "2026-03-16T12:00:00.000Z"
+   },
+   {
+    "rating": 4,
+    "at": "2026-03-16T12:00:00.000Z",
+    "state": 2,
+    "stability": 396.77501923,
+    "difficulty": 1,
+    "scheduled_days": 397,
+    "due": "2027-04-17T12:00:00.000Z"
+   },
+   {
+    "rating": 4,
+    "at": "2027-04-17T12:00:00.000Z",
+    "state": 2,
+    "stability": 1874.91696522,
+    "difficulty": 1,
+    "scheduled_days": 1875,
+    "due": "2032-06-04T12:00:00.000Z"
+   },
+   {
+    "rating": 4,
+    "at": "2032-06-04T12:00:00.000Z",
+    "state": 2,
+    "stability": 7265.43276492,
+    "difficulty": 1,
+    "scheduled_days": 7265,
+    "due": "2052-04-25T12:00:00.000Z"
+   },
+   {
+    "rating": 4,
+    "at": "2052-04-25T12:00:00.000Z",
+    "state": 2,
+    "stability": 23932.92272654,
+    "difficulty": 1,
+    "scheduled_days": 23933,
+    "due": "2117-11-04T12:00:00.000Z"
+   },
+   {
+    "rating": 4,
+    "at": "2117-11-04T12:00:00.000Z",
+    "state": 2,
+    "stability": 36500,
+    "difficulty": 1,
+    "scheduled_days": 36502,
+    "due": "2217-10-13T12:00:00.000Z"
+   },
+   {
+    "rating": 4,
+    "at": "2217-10-13T12:00:00.000Z",
+    "state": 2,
+    "stability": 36500,
+    "difficulty": 1,
+    "scheduled_days": 36502,
+    "due": "2317-09-21T12:00:00.000Z"
+   }
+  ],
+  [
+   {
+    "rating": 3,
+    "at": "2026-01-01T12:00:00.000Z",
+    "state": 1,
+    "stability": 2.3065,
+    "difficulty": 2.11810397,
+    "scheduled_days": 0,
+    "due": "2026-01-01T12:10:00.000Z"
+   },
+   {
+    "rating": 3,
+    "at": "2026-01-01T12:10:00.000Z",
+    "state": 2,
+    "stability": 2.3065,
+    "difficulty": 2.11121424,
+    "scheduled_days": 2,
+    "due": "2026-01-03T12:10:00.000Z"
+   },
+   {
+    "rating": 4,
+    "at": "2026-01-04T12:10:00.000Z",
+    "state": 2,
+    "stability": 23.89980032,
+    "difficulty": 1,
+    "scheduled_days": 24,
+    "due": "2026-01-28T12:10:00.000Z"
+   },
+   {
+    "rating": 1,
+    "at": "2026-01-28T12:10:00.000Z",
+    "state": 3,
+    "stability": 2.32493678,
+    "difficulty": 7.02698957,
+    "scheduled_days": 0,
+    "due": "2026-01-28T12:20:00.000Z"
+   },
+   {
+    "rating": 4,
+    "at": "2026-01-31T12:20:00.000Z",
+    "state": 2,
+    "stability": 11.98896,
+    "difficulty": 6.01877639,
+    "scheduled_days": 12,
+    "due": "2026-02-12T12:20:00.000Z"
+   },
+   {
+    "rating": 4,
+    "at": "2026-02-12T12:20:00.000Z",
+    "state": 2,
+    "stability": 51.85394352,
+    "difficulty": 4.67366535,
+    "scheduled_days": 52,
+    "due": "2026-04-05T12:20:00.000Z"
+   },
+   {
+    "rating": 4,
+    "at": "2026-04-06T12:20:00.000Z",
+    "state": 2,
+    "stability": 226.00779459,
+    "difficulty": 2.87908089,
+    "scheduled_days": 226,
+    "due": "2026-11-18T12:20:00.000Z"
+   },
+   {
+    "rating": 3,
+    "at": "2026-11-18T12:20:00.000Z",
+    "state": 2,
+    "stability": 626.80040019,
+    "difficulty": 2.87143018,
+    "scheduled_days": 627,
+    "due": "2028-08-06T12:20:00.000Z"
+   }
+  ],
+  [
+   {
+    "rating": 2,
+    "at": "2026-01-01T12:00:00.000Z",
+    "state": 1,
+    "stability": 1.2931,
+    "difficulty": 5.11217071,
+    "scheduled_days": 0,
+    "due": "2026-01-01T12:06:00.000Z"
+   },
+   {
+    "rating": 2,
+    "at": "2026-01-04T12:06:00.000Z",
+    "state": 1,
+    "stability": 5.35259572,
+    "difficulty": 6.74045952,
+    "scheduled_days": 0,
+    "due": "2026-01-04T12:12:00.000Z"
+   },
+   {
+    "rating": 3,
+    "at": "2026-01-04T12:12:00.000Z",
+    "state": 1,
+    "stability": 5.35259572,
+    "difficulty": 6.72894743,
+    "scheduled_days": 0,
+    "due": "2026-01-04T12:22:00.000Z"
+   },
+   {
+    "rating": 1,
+    "at": "2026-01-07T12:22:00.000Z",
+    "state": 1,
+    "stability": 0.91982188,
+    "difficulty": 8.91005563,
+    "scheduled_days": 0,
+    "due": "2026-01-07T12:23:00.000Z"
+   },
+   {
+    "rating": 3,
+    "at": "2026-01-10T12:23:00.000Z",
+    "state": 1,
+    "stability": 3.08884312,
+    "difficulty": 8.89637394,
+    "scheduled_days": 0,
+    "due": "2026-01-10T12:33:00.000Z"
+   },
+   {
+    "rating": 3,
+    "at": "2026-01-13T12:33:00.000Z",
+    "state": 2,
+    "stability": 5.92986044,
+    "difficulty": 8.88270594,
+    "scheduled_days": 6,
+    "due": "2026-01-19T12:33:00.000Z"
+   },
+   {
+    "rating": 3,
+    "at": "2026-01-22T12:33:00.000Z",
+    "state": 2,
+    "stability": 12.60636107,
+    "difficulty": 8.8690516,
+    "scheduled_days": 13,
+    "due": "2026-02-04T12:33:00.000Z"
+   },
+   {
+    "rating": 2,
+    "at": "2026-02-07T12:33:00.000Z",
+    "state": 2,
+    "stability": 19.34065237,
+    "difficulty": 9.23445212,
+    "scheduled_days": 19,
+    "due": "2026-02-26T12:33:00.000Z"
+   }
+  ],
+  [
+   {
+    "rating": 4,
+    "at": "2026-01-01T12:00:00.000Z",
+    "state": 2,
+    "stability": 8.2956,
+    "difficulty": 1,
+    "scheduled_days": 8,
+    "due": "2026-01-09T12:00:00.000Z"
+   },
+   {
+    "rating": 3,
+    "at": "2026-01-09T12:00:00.000Z",
+    "state": 2,
+    "stability": 38.90515015,
+    "difficulty": 1,
+    "scheduled_days": 39,
+    "due": "2026-02-17T12:00:00.000Z"
+   },
+   {
+    "rating": 2,
+    "at": "2026-02-17T12:00:00.000Z",
+    "state": 2,
+    "stability": 107.52183554,
+    "difficulty": 4.01060897,
+    "scheduled_days": 108,
+    "due": "2026-06-05T12:00:00.000Z"
+   },
+   {
+    "rating": 1,
+    "at": "2026-06-06T12:00:00.000Z",
+    "state": 3,
+    "stability": 3.90745313,
+    "difficulty": 8.01655626,
+    "scheduled_days": 0,
+    "due": "2026-06-06T12:10:00.000Z"
+   },
+   {
+    "rating": 3,
+    "at": "2026-06-06T12:10:00.000Z",
+    "state": 2,
+    "stability": 3.90745313,
+    "difficulty": 8.00376807,
+    "scheduled_days": 4,
+    "due": "2026-06-10T12:10:00.000Z"
+   },
+   {
+    "rating": 2,
+    "at": "2026-06-10T12:10:00.000Z",
+    "state": 2,
+    "stability": 6.98120043,
+    "difficulty": 8.66003659,
+    "scheduled_days": 7,
+    "due": "2026-06-17T12:10:00.000Z"
+   },
+   {
+    "rating": 2,
+    "at": "2026-06-17T12:10:00.000Z",
+    "state": 2,
+    "stability": 10.81771703,
+    "difficulty": 9.09569822,
+    "scheduled_days": 11,
+    "due": "2026-06-28T12:10:00.000Z"
+   },
+   {
+    "rating": 3,
+    "at": "2026-06-28T12:10:00.000Z",
+    "state": 2,
+    "stability": 18.3714201,
+    "difficulty": 9.08183089,
+    "scheduled_days": 18,
+    "due": "2026-07-16T12:10:00.000Z"
+   }
+  ],
+  [
+   {
+    "rating": 4,
+    "at": "2026-01-01T12:00:00.000Z",
+    "state": 2,
+    "stability": 8.2956,
+    "difficulty": 1,
+    "scheduled_days": 8,
+    "due": "2026-01-09T12:00:00.000Z"
+   },
+   {
+    "rating": 3,
+    "at": "2026-01-12T12:00:00.000Z",
+    "state": 2,
+    "stability": 46.47643997,
+    "difficulty": 1,
+    "scheduled_days": 46,
+    "due": "2026-02-27T12:00:00.000Z"
+   },
+   {
+    "rating": 1,
+    "at": "2026-02-28T12:00:00.000Z",
+    "state": 3,
+    "stability": 3.0809284,
+    "difficulty": 7.02698957,
+    "scheduled_days": 0,
+    "due": "2026-02-28T12:10:00.000Z"
+   },
+   {
+    "rating": 2,
+    "at": "2026-02-28T12:10:00.000Z",
+    "state": 3,
+    "stability": 3.0809284,
+    "difficulty": 8.01160551,
+    "scheduled_days": 0,
+    "due": "2026-02-28T12:25:00.000Z"
+   },
+   {
+    "rating": 1,
+    "at": "2026-03-03T12:25:00.000Z",
+    "state": 3,
+    "stability": 0.6866153,
+    "difficulty": 9.33165663,
+    "scheduled_days": 0,
+    "due": "2026-03-03T12:35:00.000Z"
+   },
+   {
+    "rating": 2,
+    "at": "2026-03-04T12:35:00.000Z",
+    "state": 3,
+    "stability": 1.19745742,
+    "difficulty": 9.54155089,
+    "scheduled_days": 0,
+    "due": "2026-03-04T12:50:00.000Z"
+   },
+   {
+    "rating": 3,
+    "at": "2026-03-07T12:50:00.000Z",
+    "state": 2,
+    "stability": 2.83515735,
+    "difficulty": 9.52723771,
+    "scheduled_days": 3,
+    "due": "2026-03-10T12:50:00.000Z"
+   },
+   {
+    "rating": 2,
+    "at": "2026-03-11T12:50:00.000Z",
+    "state": 2,
+    "stability": 4.27519558,
+    "difficulty": 9.67138674,
+    "scheduled_days": 4,
+    "due": "2026-03-15T12:50:00.000Z"
+   }
+  ],
+  [
+   {
+    "rating": 2,
+    "at": "2026-01-01T12:00:00.000Z",
+    "state": 1,
+    "stability": 1.2931,
+    "difficulty": 5.11217071,
+    "scheduled_days": 0,
+    "due": "2026-01-01T12:06:00.000Z"
+   },
+   {
+    "rating": 3,
+    "at": "2026-01-04T12:06:00.000Z",
+    "state": 1,
+    "stability": 8.04317602,
+    "difficulty": 5.10228691,
+    "scheduled_days": 0,
+    "due": "2026-01-04T12:16:00.000Z"
+   },
+   {
+    "rating": 1,
+    "at": "2026-01-04T12:16:00.000Z",
+    "state": 1,
+    "stability": 2.48959143,
+    "difficulty": 8.37538339,
+    "scheduled_days": 0,
+    "due": "2026-01-04T12:17:00.000Z"
+   },
+   {
+    "rating": 4,
+    "at": "2026-01-05T12:17:00.000Z",
+    "state": 2,
+    "stability": 5.26000303,
+    "difficulty": 7.8177406,
+    "scheduled_days": 5,
+    "due": "2026-01-10T12:17:00.000Z"
+   },
+   {
+    "rating": 1,
+    "at": "2026-01-10T12:17:00.000Z",
+    "state": 3,
+    "stability": 0.94997713,
+    "difficulty": 9.26793454,
+    "scheduled_days": 0,
+    "due": "2026-01-10T12:27:00.000Z"
+   },
+   {
+    "rating": 1,
+    "at": "2026-01-13T12:27:00.000Z",
+    "state": 3,
+    "stability": 0.34271076,
+    "difficulty": 9.74460344,
+    "scheduled_days": 0,
+    "due": "2026-01-13T12:37:00.000Z"
+   },
+   {
+    "rating": 3,
+    "at": "2026-01-14T12:37:00.000Z",
+    "state": 2,
+    "stability": 0.88263074,
+    "difficulty": 9.73008721,
+    "scheduled_days": 1,
+    "due": "2026-01-15T12:37:00.000Z"
+   },
+   {
+    "rating": 2,
+    "at": "2026-01-16T12:37:00.000Z",
+    "state": 2,
+    "stability": 1.51099676,
+    "difficulty": 9.80604768,
+    "scheduled_days": 2,
+    "due": "2026-01-18T12:37:00.000Z"
+   }
+  ],
+  [
+   {
+    "rating": 1,
+    "at": "2026-01-01T12:00:00.000Z",
+    "state": 1,
+    "stability": 0.212,
+    "difficulty": 6.4133,
+    "scheduled_days": 0,
+    "due": "2026-01-01T12:01:00.000Z"
+   },
+   {
+    "rating": 2,
+    "at": "2026-01-01T12:01:00.000Z",
+    "state": 1,
+    "stability": 0.212,
+    "difficulty": 7.60420977,
+    "scheduled_days": 0,
+    "due": "2026-01-01T12:07:00.000Z"
+   },
+   {
+    "rating": 1,
+    "at": "2026-01-01T12:07:00.000Z",
+    "state": 1,
+    "stability": 0.08335672,
+    "difficulty": 9.19774841,
+    "scheduled_days": 0,
+    "due": "2026-01-01T12:08:00.000Z"
+   },
+   {
+    "rating": 3,
+    "at": "2026-01-04T12:08:00.000Z",
+    "state": 1,
+    "stability": 0.67863713,
+    "difficulty": 9.18377903,
+    "scheduled_days": 0,
+    "due": "2026-01-04T12:18:00.000Z"
+   },
+   {
+    "rating": 3,
+    "at": "2026-01-05T12:18:00.000Z",
+    "state": 2,
+    "stability": 1.60136624,
+    "difficulty": 9.16982362,
+    "scheduled_days": 2,
+    "due": "2026-01-07T12:18:00.000Z"
+   },
+   {
+    "rating": 2,
+    "at": "2026-01-08T12:18:00.000Z",
+    "state": 2,
+    "stability": 2.93108564,
+    "difficulty": 9.4341186,
+    "scheduled_days": 3,
+    "due": "2026-01-11T12:18:00.000Z"
+   },
+   {
+    "rating": 2,
+    "at": "2026-01-11T12:18:00.000Z",
+    "state": 2,
+    "stability": 4.19505542,
+    "difficulty": 9.60956992,
+    "scheduled_days": 4,
+    "due": "2026-01-15T12:18:00.000Z"
+   },
+   {
+    "rating": 3,
+    "at": "2026-01-15T12:18:00.000Z",
+    "state": 2,
+    "stability": 6.5865952,
+    "difficulty": 9.59518872,
+    "scheduled_days": 7,
+    "due": "2026-01-22T12:18:00.000Z"
+   }
+  ],
+  [
+   {
+    "rating": 3,
+    "at": "2026-01-01T12:00:00.000Z",
+    "state": 1,
+    "stability": 2.3065,
+    "difficulty": 2.11810397,
+    "scheduled_days": 0,
+    "due": "2026-01-01T12:10:00.000Z"
+   },
+   {
+    "rating": 1,
+    "at": "2026-01-04T12:10:00.000Z",
+    "state": 1,
+    "stability": 0.63685069,
+    "difficulty": 7.39450274,
+    "scheduled_days": 0,
+    "due": "2026-01-04T12:11:00.000Z"
+   },
+   {
+    "rating": 3,
+    "at": "2026-01-04T12:11:00.000Z",
+    "state": 1,
+    "stability": 0.68931718,
+    "difficulty": 7.38233661,
+    "scheduled_days": 0,
+    "due": "2026-01-04T12:21:00.000Z"
+   },
+   {
+    "rating": 3,
+    "at": "2026-01-04T12:21:00.000Z",
+    "state": 2,
+    "stability": 0.74222962,
+    "difficulty": 7.37018264,
+    "scheduled_days": 1,
+    "due": "2026-01-05T12:21:00.000Z"
+   },
+   {
+    "rating": 2,
+    "at": "2026-01-06T12:21:00.000Z",
+    "state": 2,
+    "stability": 2.45498164,
+    "difficulty": 8.23943305,
+    "scheduled_days": 2,
+    "due": "2026-01-08T12:21:00.000Z"
+   },
+   {
+    "rating": 3,
+    "at": "2026-01-11T12:21:00.000Z",
+    "state": 2,
+    "stability": 7.46118243,
+    "difficulty": 8.22642199,
+    "scheduled_days": 7,
+    "due": "2026-01-18T12:21:00.000Z"
+   },
+   {
+    "rating": 3,
+    "at": "2026-01-21T12:21:00.000Z",
+    "state": 2,
+    "stability": 17.22481428,
+    "difficulty": 8.21342394,
+    "scheduled_days": 17,
+    "due": "2026-02-07T12:21:00.000Z"
+   },
+   {
+    "rating": 1,
+    "at": "2026-02-08T12:21:00.000Z",
+    "state": 3,
+    "stability": 1.76894049,
+    "difficulty": 9.39799296,
+    "scheduled_days": 0,
+    "due": "2026-02-08T12:31:00.000Z"
+   }
+  ],
+  [
+   {
+    "rating": 4,
+    "at": "2026-01-01T12:00:00.000Z",
+    "state": 2,
+    "stability": 8.2956,
+    "difficulty": 1,
+    "scheduled_days": 8,
+    "due": "2026-01-09T12:00:00.000Z"
+   },
+   {
+    "rating": 3,
+    "at": "2026-01-09T12:00:00.000Z",
+    "state": 2,
+    "stability": 38.90515015,
+    "difficulty": 1,
+    "scheduled_days": 39,
+    "due": "2026-02-17T12:00:00.000Z"
+   },
+   {
+    "rating": 3,
+    "at": "2026-02-20T12:00:00.000Z",
+    "state": 2,
+    "stability": 159.14766815,
+    "difficulty": 1,
+    "scheduled_days": 159,
+    "due": "2026-07-29T12:00:00.000Z"
+   },
+   {
+    "rating": 1,
+    "at": "2026-07-29T12:00:00.000Z",
+    "state": 3,
+    "stability": 4.89432401,
+    "difficulty": 7.02698957,
+    "scheduled_days": 0,
+    "due": "2026-07-29T12:10:00.000Z"
+   },
+   {
+    "rating": 1,
+    "at": "2026-07-30T12:10:00.000Z",
+    "state": 3,
+    "stability": 0.8186763,
+    "difficulty": 9.00802006,
+    "scheduled_days": 0,
+    "due": "2026-07-30T12:20:00.000Z"
+   },
+   {
+    "rating": 1,
+    "at": "2026-07-31T12:20:00.000Z",
+    "state": 3,
+    "stability": 0.26648598,
+    "difficulty": 9.65917131,
+    "scheduled_days": 0,
+    "due": "2026-07-31T12:30:00.000Z"
+   },
+   {
+    "rating": 3,
+    "at": "2026-07-31T12:30:00.000Z",
+    "state": 2,
+    "stability": 0.30545845,
+    "difficulty": 9.64474051,
+    "scheduled_days": 1,
+    "due": "2026-08-01T12:30:00.000Z"
+   },
+   {
+    "rating": 3,
+    "at": "2026-08-04T12:30:00.000Z",
+    "state": 2,
+    "stability": 1.30139596,
+    "difficulty": 9.63032414,
+    "scheduled_days": 2,
+    "due": "2026-08-06T12:30:00.000Z"
+   }
+  ],
+  [
+   {
+    "rating": 3,
+    "at": "2026-01-01T12:00:00.000Z",
+    "state": 1,
+    "stability": 2.3065,
+    "difficulty": 2.11810397,
+    "scheduled_days": 0,
+    "due": "2026-01-01T12:10:00.000Z"
+   },
+   {
+    "rating": 1,
+    "at": "2026-01-04T12:10:00.000Z",
+    "state": 1,
+    "stability": 0.63685069,
+    "difficulty": 7.39450274,
+    "scheduled_days": 0,
+    "due": "2026-01-04T12:11:00.000Z"
+   },
+   {
+    "rating": 3,
+    "at": "2026-01-04T12:11:00.000Z",
+    "state": 1,
+    "stability": 0.68931718,
+    "difficulty": 7.38233661,
+    "scheduled_days": 0,
+    "due": "2026-01-04T12:21:00.000Z"
+   },
+   {
+    "rating": 1,
+    "at": "2026-01-07T12:21:00.000Z",
+    "state": 1,
+    "stability": 0.2814688,
+    "difficulty": 9.12482021,
+    "scheduled_days": 0,
+    "due": "2026-01-07T12:22:00.000Z"
+   },
+   {
+    "rating": 3,
+    "at": "2026-01-07T12:22:00.000Z",
+    "state": 1,
+    "stability": 0.3214733,
+    "difficulty": 9.11092376,
+    "scheduled_days": 0,
+    "due": "2026-01-07T12:32:00.000Z"
+   },
+   {
+    "rating": 3,
+    "at": "2026-01-07T12:32:00.000Z",
+    "state": 2,
+    "stability": 0.36396693,
+    "difficulty": 9.09704121,
+    "scheduled_days": 1,
+    "due": "2026-01-08T12:32:00.000Z"
+   },
+   {
+    "rating": 2,
+    "at": "2026-01-09T12:32:00.000Z",
+    "state": 2,
+    "stability": 1.06561756,
+    "difficulty": 9.38580225,
+    "scheduled_days": 1,
+    "due": "2026-01-10T12:32:00.000Z"
+   },
+   {
+    "rating": 3,
+    "at": "2026-01-13T12:32:00.000Z",
+    "state": 2,
+    "stability": 3.09777194,
+    "difficulty": 9.37164482,
+    "scheduled_days": 3,
+    "due": "2026-01-16T12:32:00.000Z"
+   }
+  ],
+  [
+   {
+    "rating": 3,
+    "at": "2026-01-01T12:00:00.000Z",
+    "state": 1,
+    "stability": 2.3065,
+    "difficulty": 2.11810397,
+    "scheduled_days": 0,
+    "due": "2026-01-01T12:10:00.000Z"
+   },
+   {
+    "rating": 1,
+    "at": "2026-01-02T12:10:00.000Z",
+    "state": 1,
+    "stability": 0.57129918,
+    "difficulty": 7.39450274,
+    "scheduled_days": 0,
+    "due": "2026-01-02T12:11:00.000Z"
+   },
+   {
+    "rating": 3,
+    "at": "2026-01-02T12:11:00.000Z",
+    "state": 1,
+    "stability": 0.62280075,
+    "difficulty": 7.38233661,
+    "scheduled_days": 0,
+    "due": "2026-01-02T12:21:00.000Z"
+   },
+   {
+    "rating": 1,
+    "at": "2026-01-02T12:21:00.000Z",
+    "state": 1,
+    "stability": 0.2281175,
+    "difficulty": 9.12482021,
+    "scheduled_days": 0,
+    "due": "2026-01-02T12:22:00.000Z"
+   },
+   {
+    "rating": 3,
+    "at": "2026-01-02T12:22:00.000Z",
+    "state": 1,
+    "stability": 0.26416722,
+    "difficulty": 9.11092376,
+    "scheduled_days": 0,
+    "due": "2026-01-02T12:32:00.000Z"
+   },
+   {
+    "rating": 3,
+    "at": "2026-01-02T12:32:00.000Z",
+    "state": 2,
+    "stability": 0.30297476,
+    "difficulty": 9.09704121,
+    "scheduled_days": 1,
+    "due": "2026-01-03T12:32:00.000Z"
+   },
+   {
+    "rating": 3,
+    "at": "2026-01-03T12:32:00.000Z",
+    "state": 2,
+    "stability": 1.0904952,
+    "difficulty": 9.08317254,
+    "scheduled_days": 2,
+    "due": "2026-01-05T12:32:00.000Z"
+   },
+   {
+    "rating": 2,
+    "at": "2026-01-05T12:32:00.000Z",
+    "state": 2,
+    "stability": 2.08858049,
+    "difficulty": 9.37659558,
+    "scheduled_days": 2,
+    "due": "2026-01-07T12:32:00.000Z"
+   }
+  ],
+  [
+   {
+    "rating": 3,
+    "at": "2026-01-01T12:00:00.000Z",
+    "state": 1,
+    "stability": 2.3065,
+    "difficulty": 2.11810397,
+    "scheduled_days": 0,
+    "due": "2026-01-01T12:10:00.000Z"
+   },
+   {
+    "rating": 3,
+    "at": "2026-01-01T12:10:00.000Z",
+    "state": 2,
+    "stability": 2.3065,
+    "difficulty": 2.11121424,
+    "scheduled_days": 2,
+    "due": "2026-01-03T12:10:00.000Z"
+   },
+   {
+    "rating": 3,
+    "at": "2026-01-06T12:10:00.000Z",
+    "state": 2,
+    "stability": 18.18015363,
+    "difficulty": 2.1043314,
+    "scheduled_days": 18,
+    "due": "2026-01-24T12:10:00.000Z"
+   },
+   {
+    "rating": 2,
+    "at": "2026-01-25T12:10:00.000Z",
+    "state": 2,
+    "stability": 51.53128082,
+    "difficulty": 4.74371562,
+    "scheduled_days": 52,
+    "due": "2026-03-18T12:10:00.000Z"
+   },
+   {
+    "rating": 3,
+    "at": "2026-03-21T12:10:00.000Z",
+    "state": 2,
+    "stability": 145.85540556,
+    "difficulty": 4.73420027,
+    "scheduled_days": 146,
+    "due": "2026-08-14T12:10:00.000Z"
+   },
+   {
+    "rating": 1,
+    "at": "2026-08-14T12:10:00.000Z",
+    "state": 3,
+    "stability": 4.3136295,
+    "difficulty": 8.2543958,
+    "scheduled_days": 0,
+    "due": "2026-08-14T12:20:00.000Z"
+   },
+   {
+    "rating": 3,
+    "at": "2026-08-14T12:20:00.000Z",
+    "state": 2,
+    "stability": 4.3136295,
+    "difficulty": 8.24136977,
+    "scheduled_days": 4,
+    "due": "2026-08-18T12:20:00.000Z"
+   },
+   {
+    "rating": 2,
+    "at": "2026-08-21T12:20:00.000Z",
+    "state": 2,
+    "stability": 8.5013616,
+    "difficulty": 8.81776767,
+    "scheduled_days": 9,
+    "due": "2026-08-30T12:20:00.000Z"
+   }
+  ],
+  [
+   {
+    "rating": 3,
+    "at": "2026-01-01T12:00:00.000Z",
+    "state": 1,
+    "stability": 2.3065,
+    "difficulty": 2.11810397,
+    "scheduled_days": 0,
+    "due": "2026-01-01T12:10:00.000Z"
+   },
+   {
+    "rating": 2,
+    "at": "2026-01-01T12:10:00.000Z",
+    "state": 1,
+    "stability": 2.3065,
+    "difficulty": 4.75285849,
+    "scheduled_days": 0,
+    "due": "2026-01-01T12:16:00.000Z"
+   },
+   {
+    "rating": 3,
+    "at": "2026-01-04T12:16:00.000Z",
+    "state": 2,
+    "stability": 10.40945338,
+    "difficulty": 4.743334,
+    "scheduled_days": 10,
+    "due": "2026-01-14T12:16:00.000Z"
+   },
+   {
+    "rating": 4,
+    "at": "2026-01-15T12:16:00.000Z",
+    "state": 2,
+    "stability": 56.66875931,
+    "difficulty": 2.97202955,
+    "scheduled_days": 57,
+    "due": "2026-03-13T12:16:00.000Z"
+   },
+   {
+    "rating": 3,
+    "at": "2026-03-13T12:16:00.000Z",
+    "state": 2,
+    "stability": 182.28592738,
+    "difficulty": 2.96428589,
+    "scheduled_days": 182,
+    "due": "2026-09-11T12:16:00.000Z"
+   },
+   {
+    "rating": 4,
+    "at": "2026-09-12T12:16:00.000Z",
+    "state": 2,
+    "stability": 804.96244771,
+    "difficulty": 1,
+    "scheduled_days": 805,
+    "due": "2028-11-25T12:16:00.000Z"
+   },
+   {
+    "rating": 3,
+    "at": "2028-11-26T12:16:00.000Z",
+    "state": 2,
+    "stability": 2228.83769732,
+    "difficulty": 1,
+    "scheduled_days": 2229,
+    "due": "2035-01-03T12:16:00.000Z"
+   },
+   {
+    "rating": 2,
+    "at": "2035-01-03T12:16:00.000Z",
+    "state": 2,
+    "stability": 4228.11648002,
+    "difficulty": 4.01060897,
+    "scheduled_days": 4228,
+    "due": "2046-08-01T12:16:00.000Z"
+   }
+  ],
+  [
+   {
+    "rating": 3,
+    "at": "2026-01-01T12:00:00.000Z",
+    "state": 1,
+    "stability": 2.3065,
+    "difficulty": 2.11810397,
+    "scheduled_days": 0,
+    "due": "2026-01-01T12:10:00.000Z"
+   },
+   {
+    "rating": 3,
+    "at": "2026-01-01T12:10:00.000Z",
+    "state": 2,
+    "stability": 2.3065,
+    "difficulty": 2.11121424,
+    "scheduled_days": 2,
+    "due": "2026-01-03T12:10:00.000Z"
+   },
+   {
+    "rating": 4,
+    "at": "2026-01-04T12:10:00.000Z",
+    "state": 2,
+    "stability": 23.89980032,
+    "difficulty": 1,
+    "scheduled_days": 24,
+    "due": "2026-01-28T12:10:00.000Z"
+   },
+   {
+    "rating": 3,
+    "at": "2026-01-28T12:10:00.000Z",
+    "state": 2,
+    "stability": 100.01134306,
+    "difficulty": 1,
+    "scheduled_days": 100,
+    "due": "2026-05-08T12:10:00.000Z"
+   },
+   {
+    "rating": 3,
+    "at": "2026-05-11T12:10:00.000Z",
+    "state": 2,
+    "stability": 355.4863503,
+    "difficulty": 1,
+    "scheduled_days": 355,
+    "due": "2027-05-01T12:10:00.000Z"
+   },
+   {
+    "rating": 1,
+    "at": "2027-05-02T12:10:00.000Z",
+    "state": 3,
+    "stability": 6.45154419,
+    "difficulty": 7.02698957,
+    "scheduled_days": 0,
+    "due": "2027-05-02T12:20:00.000Z"
+   },
+   {
+    "rating": 4,
+    "at": "2027-05-05T12:20:00.000Z",
+    "state": 2,
+    "stability": 16.93405186,
+    "difficulty": 6.01877639,
+    "scheduled_days": 17,
+    "due": "2027-05-22T12:20:00.000Z"
+   },
+   {
+    "rating": 1,
+    "at": "2027-05-22T12:20:00.000Z",
+    "state": 3,
+    "stability": 1.78058563,
+    "difficulty": 8.67662724,
+    "scheduled_days": 0,
+    "due": "2027-05-22T12:30:00.000Z"
+   }
+  ],
+  [
+   {
+    "rating": 4,
+    "at": "2026-01-01T12:00:00.000Z",
+    "state": 2,
+    "stability": 8.2956,
+    "difficulty": 1,
+    "scheduled_days": 8,
+    "due": "2026-01-09T12:00:00.000Z"
+   },
+   {
+    "rating": 3,
+    "at": "2026-01-12T12:00:00.000Z",
+    "state": 2,
+    "stability": 46.47643997,
+    "difficulty": 1,
+    "scheduled_days": 46,
+    "due": "2026-02-27T12:00:00.000Z"
+   },
+   {
+    "rating": 4,
+    "at": "2026-02-28T12:00:00.000Z",
+    "state": 2,
+    "stability": 295.85424679,
+    "difficulty": 1,
+    "scheduled_days": 296,
+    "due": "2026-12-21T12:00:00.000Z"
+   },
+   {
+    "rating": 3,
+    "at": "2026-12-24T12:00:00.000Z",
+    "state": 2,
+    "stability": 918.26056028,
+    "difficulty": 1,
+    "scheduled_days": 918,
+    "due": "2029-06-29T12:00:00.000Z"
+   },
+   {
+    "rating": 2,
+    "at": "2029-06-29T12:00:00.000Z",
+    "state": 2,
+    "stability": 1872.83519048,
+    "difficulty": 4.01060897,
+    "scheduled_days": 1873,
+    "due": "2034-08-15T12:00:00.000Z"
+   },
+   {
+    "rating": 4,
+    "at": "2034-08-18T12:00:00.000Z",
+    "state": 2,
+    "stability": 5641.41586495,
+    "difficulty": 1.99446196,
+    "scheduled_days": 5641,
+    "due": "2050-01-27T12:00:00.000Z"
+   },
+   {
+    "rating": 2,
+    "at": "2050-01-27T12:00:00.000Z",
+    "state": 2,
+    "stability": 9544.93084149,
+    "difficulty": 4.67077916,
+    "scheduled_days": 9545,
+    "due": "2076-03-16T12:00:00.000Z"
+   },
+   {
+    "rating": 4,
+    "at": "2076-03-17T12:00:00.000Z",
+    "state": 2,
+    "stability": 22789.5961885,
+    "difficulty": 2.87523026,
+    "scheduled_days": 22790,
+    "due": "2138-08-10T12:00:00.000Z"
+   }
+  ],
+  [
+   {
+    "rating": 4,
+    "at": "2026-01-01T12:00:00.000Z",
+    "state": 2,
+    "stability": 8.2956,
+    "difficulty": 1,
+    "scheduled_days": 8,
+    "due": "2026-01-09T12:00:00.000Z"
+   },
+   {
+    "rating": 4,
+    "at": "2026-01-09T12:00:00.000Z",
+    "state": 2,
+    "stability": 65.62422648,
+    "difficulty": 1,
+    "scheduled_days": 66,
+    "due": "2026-03-16T12:00:00.000Z"
+   },
+   {
+    "rating": 4,
+    "at": "2026-03-19T12:00:00.000Z",
+    "state": 2,
+    "stability": 407.39434678,
+    "difficulty": 1,
+    "scheduled_days": 407,
+    "due": "2027-04-30T12:00:00.000Z"
+   },
+   {
+    "rating": 2,
+    "at": "2027-04-30T12:00:00.000Z",
+    "state": 2,
+    "stability": 892.06648177,
+    "difficulty": 4.01060897,
+    "scheduled_days": 892,
+    "due": "2029-10-08T12:00:00.000Z"
+   },
+   {
+    "rating": 2,
+    "at": "2029-10-08T12:00:00.000Z",
+    "state": 2,
+    "stability": 1543.454013,
+    "difficulty": 6.0091915,
+    "scheduled_days": 1543,
+    "due": "2033-12-29T12:00:00.000Z"
+   },
+   {
+    "rating": 2,
+    "at": "2033-12-29T12:00:00.000Z",
+    "state": 2,
+    "stability": 2277.85359831,
+    "difficulty": 7.33594372,
+    "scheduled_days": 2278,
+    "due": "2040-03-25T12:00:00.000Z"
+   },
+   {
+    "rating": 3,
+    "at": "2040-03-26T12:00:00.000Z",
+    "state": 2,
+    "stability": 3518.58872006,
+    "difficulty": 7.32383615,
+    "scheduled_days": 3519,
+    "due": "2049-11-13T12:00:00.000Z"
+   },
+   {
+    "rating": 3,
+    "at": "2049-11-14T12:00:00.000Z",
+    "state": 2,
+    "stability": 5306.97610429,
+    "difficulty": 7.31174068,
+    "scheduled_days": 5307,
+    "due": "2064-05-26T12:00:00.000Z"
+   }
+  ],
+  [
+   {
+    "rating": 3,
+    "at": "2026-01-01T12:00:00.000Z",
+    "state": 1,
+    "stability": 2.3065,
+    "difficulty": 2.11810397,
+    "scheduled_days": 0,
+    "due": "2026-01-01T12:10:00.000Z"
+   },
+   {
+    "rating": 4,
+    "at": "2026-01-02T12:10:00.000Z",
+    "state": 2,
+    "stability": 11.6874828,
+    "difficulty": 1,
+    "scheduled_days": 12,
+    "due": "2026-01-14T12:10:00.000Z"
+   },
+   {
+    "rating": 2,
+    "at": "2026-01-15T12:10:00.000Z",
+    "state": 2,
+    "stability": 38.79110486,
+    "difficulty": 4.01060897,
+    "scheduled_days": 39,
+    "due": "2026-02-23T12:10:00.000Z"
+   },
+   {
+    "rating": 3,
+    "at": "2026-02-23T12:10:00.000Z",
+    "state": 2,
+    "stability": 118.50857475,
+    "difficulty": 4.00182673,
+    "scheduled_days": 119,
+    "due": "2026-06-22T12:10:00.000Z"
+   },
+   {
+    "rating": 3,
+    "at": "2026-06-22T12:10:00.000Z",
+    "state": 2,
+    "stability": 320.77806924,
+    "difficulty": 3.99305327,
+    "scheduled_days": 321,
+    "due": "2027-05-09T12:10:00.000Z"
+   },
+   {
+    "rating": 4,
+    "at": "2027-05-09T12:10:00.000Z",
+    "state": 2,
+    "stability": 1188.39455363,
+    "difficulty": 1.97103997,
+    "scheduled_days": 1188,
+    "due": "2030-08-09T12:10:00.000Z"
+   },
+   {
+    "rating": 3,
+    "at": "2030-08-10T12:10:00.000Z",
+    "state": 2,
+    "stability": 2966.12869318,
+    "difficulty": 1.9642973,
+    "scheduled_days": 2966,
+    "due": "2038-09-23T12:10:00.000Z"
+   },
+   {
+    "rating": 3,
+    "at": "2038-09-23T12:10:00.000Z",
+    "state": 2,
+    "stability": 6777.40446736,
+    "difficulty": 1.95756137,
+    "scheduled_days": 6777,
+    "due": "2057-04-13T12:10:00.000Z"
+   }
+  ],
+  [
+   {
+    "rating": 2,
+    "at": "2026-01-01T12:00:00.000Z",
+    "state": 1,
+    "stability": 1.2931,
+    "difficulty": 5.11217071,
+    "scheduled_days": 0,
+    "due": "2026-01-01T12:06:00.000Z"
+   },
+   {
+    "rating": 4,
+    "at": "2026-01-01T12:06:00.000Z",
+    "state": 2,
+    "stability": 2.29815136,
+    "difficulty": 3.4641143,
+    "scheduled_days": 2,
+    "due": "2026-01-03T12:06:00.000Z"
+   },
+   {
+    "rating": 2,
+    "at": "2026-01-03T12:06:00.000Z",
+    "state": 2,
+    "stability": 6.71436842,
+    "difficulty": 5.64640287,
+    "scheduled_days": 7,
+    "due": "2026-01-10T12:06:00.000Z"
+   },
+   {
+    "rating": 1,
+    "at": "2026-01-13T12:06:00.000Z",
+    "state": 3,
+    "stability": 1.17443163,
+    "difficulty": 8.5542306,
+    "scheduled_days": 0,
+    "due": "2026-01-13T12:16:00.000Z"
+   },
+   {
+    "rating": 1,
+    "at": "2026-01-13T12:16:00.000Z",
+    "state": 3,
+    "stability": 0.41258242,
+    "difficulty": 9.5100138,
+    "scheduled_days": 0,
+    "due": "2026-01-13T12:26:00.000Z"
+   },
+   {
+    "rating": 3,
+    "at": "2026-01-16T12:26:00.000Z",
+    "state": 2,
+    "stability": 1.55129743,
+    "difficulty": 9.49573216,
+    "scheduled_days": 2,
+    "due": "2026-01-18T12:26:00.000Z"
+   },
+   {
+    "rating": 1,
+    "at": "2026-01-18T12:26:00.000Z",
+    "state": 3,
+    "stability": 0.43845113,
+    "difficulty": 9.81947895,
+    "scheduled_days": 0,
+    "due": "2026-01-18T12:36:00.000Z"
+   },
+   {
+    "rating": 1,
+    "at": "2026-01-21T12:36:00.000Z",
+    "state": 3,
+    "stability": 0.20186127,
+    "difficulty": 9.92589232,
+    "scheduled_days": 0,
+    "due": "2026-01-21T12:46:00.000Z"
+   }
+  ],
+  [
+   {
+    "rating": 3,
+    "at": "2026-01-01T12:00:00.000Z",
+    "state": 1,
+    "stability": 2.3065,
+    "difficulty": 2.11810397,
+    "scheduled_days": 0,
+    "due": "2026-01-01T12:10:00.000Z"
+   },
+   {
+    "rating": 2,
+    "at": "2026-01-01T12:10:00.000Z",
+    "state": 1,
+    "stability": 2.3065,
+    "difficulty": 4.75285849,
+    "scheduled_days": 0,
+    "due": "2026-01-01T12:16:00.000Z"
+   },
+   {
+    "rating": 2,
+    "at": "2026-01-02T12:16:00.000Z",
+    "state": 1,
+    "stability": 4.42521642,
+    "difficulty": 6.50193132,
+    "scheduled_days": 0,
+    "due": "2026-01-02T12:22:00.000Z"
+   },
+   {
+    "rating": 2,
+    "at": "2026-01-05T12:22:00.000Z",
+    "state": 1,
+    "stability": 8.19218932,
+    "difficulty": 7.66304736,
+    "scheduled_days": 0,
+    "due": "2026-01-05T12:28:00.000Z"
+   },
+   {
+    "rating": 1,
+    "at": "2026-01-06T12:28:00.000Z",
+    "state": 1,
+    "stability": 1.06648441,
+    "difficulty": 9.21708793,
+    "scheduled_days": 0,
+    "due": "2026-01-06T12:29:00.000Z"
+   },
+   {
+    "rating": 3,
+    "at": "2026-01-07T12:29:00.000Z",
+    "state": 1,
+    "stability": 2.03408959,
+    "difficulty": 9.20309921,
+    "scheduled_days": 0,
+    "due": "2026-01-07T12:39:00.000Z"
+   },
+   {
+    "rating": 3,
+    "at": "2026-01-07T12:39:00.000Z",
+    "state": 2,
+    "stability": 2.03970086,
+    "difficulty": 9.18912448,
+    "scheduled_days": 2,
+    "due": "2026-01-09T12:39:00.000Z"
+   },
+   {
+    "rating": 3,
+    "at": "2026-01-10T12:39:00.000Z",
+    "state": 2,
+    "stability": 4.33889688,
+    "difficulty": 9.17516372,
+    "scheduled_days": 4,
+    "due": "2026-01-14T12:39:00.000Z"
+   }
+  ],
+  [
+   {
+    "rating": 4,
+    "at": "2026-01-01T12:00:00.000Z",
+    "state": 2,
+    "stability": 8.2956,
+    "difficulty": 1,
+    "scheduled_days": 8,
+    "due": "2026-01-09T12:00:00.000Z"
+   },
+   {
+    "rating": 4,
+    "at": "2026-01-12T12:00:00.000Z",
+    "state": 2,
+    "stability": 79.80449519,
+    "difficulty": 1,
+    "scheduled_days": 80,
+    "due": "2026-04-02T12:00:00.000Z"
+   },
+   {
+    "rating": 1,
+    "at": "2026-04-03T12:00:00.000Z",
+    "state": 3,
+    "stability": 3.80765796,
+    "difficulty": 7.02698957,
+    "scheduled_days": 0,
+    "due": "2026-04-03T12:10:00.000Z"
+   },
+   {
+    "rating": 3,
+    "at": "2026-04-03T12:10:00.000Z",
+    "state": 2,
+    "stability": 3.80765796,
+    "difficulty": 7.01519095,
+    "scheduled_days": 4,
+    "due": "2026-04-07T12:10:00.000Z"
+   },
+   {
+    "rating": 3,
+    "at": "2026-04-10T12:10:00.000Z",
+    "state": 2,
+    "stability": 13.60311001,
+    "difficulty": 7.00340413,
+    "scheduled_days": 14,
+    "due": "2026-04-24T12:10:00.000Z"
+   },
+   {
+    "rating": 3,
+    "at": "2026-04-27T12:10:00.000Z",
+    "state": 2,
+    "stability": 35.74665675,
+    "difficulty": 6.9916291,
+    "scheduled_days": 36,
+    "due": "2026-06-02T12:10:00.000Z"
+   },
+   {
+    "rating": 3,
+    "at": "2026-06-02T12:10:00.000Z",
+    "state": 2,
+    "stability": 78.50524882,
+    "difficulty": 6.97986584,
+    "scheduled_days": 79,
+    "due": "2026-08-20T12:10:00.000Z"
+   },
+   {
+    "rating": 2,
+    "at": "2026-08-21T12:10:00.000Z",
+    "state": 2,
+    "stability": 128.60701215,
+    "difficulty": 7.98032257,
+    "scheduled_days": 129,
+    "due": "2026-12-28T12:10:00.000Z"
+   }
+  ],
+  [
+   {
+    "rating": 3,
+    "at": "2026-01-01T12:00:00.000Z",
+    "state": 1,
+    "stability": 2.3065,
+    "difficulty": 2.11810397,
+    "scheduled_days": 0,
+    "due": "2026-01-01T12:10:00.000Z"
+   },
+   {
+    "rating": 3,
+    "at": "2026-01-02T12:10:00.000Z",
+    "state": 2,
+    "stability": 7.31530068,
+    "difficulty": 2.11121424,
+    "scheduled_days": 7,
+    "due": "2026-01-09T12:10:00.000Z"
+   },
+   {
+    "rating": 3,
+    "at": "2026-01-09T12:10:00.000Z",
+    "state": 2,
+    "stability": 31.67922703,
+    "difficulty": 2.1043314,
+    "scheduled_days": 32,
+    "due": "2026-02-10T12:10:00.000Z"
+   },
+   {
+    "rating": 3,
+    "at": "2026-02-11T12:10:00.000Z",
+    "state": 2,
+    "stability": 119.56963203,
+    "difficulty": 2.09745544,
+    "scheduled_days": 120,
+    "due": "2026-06-11T12:10:00.000Z"
+   },
+   {
+    "rating": 1,
+    "at": "2026-06-11T12:10:00.000Z",
+    "state": 3,
+    "stability": 4.22236972,
+    "difficulty": 7.38771571,
+    "scheduled_days": 0,
+    "due": "2026-06-11T12:20:00.000Z"
+   },
+   {
+    "rating": 3,
+    "at": "2026-06-11T12:20:00.000Z",
+    "state": 2,
+    "stability": 4.22236972,
+    "difficulty": 7.37555636,
+    "scheduled_days": 4,
+    "due": "2026-06-15T12:20:00.000Z"
+   },
+   {
+    "rating": 3,
+    "at": "2026-06-18T12:20:00.000Z",
+    "state": 2,
+    "stability": 13.33146258,
+    "difficulty": 7.36340917,
+    "scheduled_days": 13,
+    "due": "2026-07-01T12:20:00.000Z"
+   },
+   {
+    "rating": 1,
+    "at": "2026-07-02T12:20:00.000Z",
+    "state": 3,
+    "stability": 1.57747586,
+    "difficulty": 9.1185989,
+    "scheduled_days": 0,
+    "due": "2026-07-02T12:30:00.000Z"
+   }
+  ],
+  [
+   {
+    "rating": 3,
+    "at": "2026-01-01T12:00:00.000Z",
+    "state": 1,
+    "stability": 2.3065,
+    "difficulty": 2.11810397,
+    "scheduled_days": 0,
+    "due": "2026-01-01T12:10:00.000Z"
+   },
+   {
+    "rating": 1,
+    "at": "2026-01-02T12:10:00.000Z",
+    "state": 1,
+    "stability": 0.57129918,
+    "difficulty": 7.39450274,
+    "scheduled_days": 0,
+    "due": "2026-01-02T12:11:00.000Z"
+   },
+   {
+    "rating": 3,
+    "at": "2026-01-05T12:11:00.000Z",
+    "state": 1,
+    "stability": 3.72684034,
+    "difficulty": 7.38233661,
+    "scheduled_days": 0,
+    "due": "2026-01-05T12:21:00.000Z"
+   },
+   {
+    "rating": 3,
+    "at": "2026-01-08T12:21:00.000Z",
+    "state": 2,
+    "stability": 8.70396031,
+    "difficulty": 7.37018264,
+    "scheduled_days": 9,
+    "due": "2026-01-17T12:21:00.000Z"
+   },
+   {
+    "rating": 3,
+    "at": "2026-01-17T12:21:00.000Z",
+    "state": 2,
+    "stability": 20.85980302,
+    "difficulty": 7.35804083,
+    "scheduled_days": 21,
+    "due": "2026-02-07T12:21:00.000Z"
+   },
+   {
+    "rating": 2,
+    "at": "2026-02-07T12:21:00.000Z",
+    "state": 2,
+    "stability": 35.77015695,
+    "difficulty": 8.23137276,
+    "scheduled_days": 36,
+    "due": "2026-03-15T12:21:00.000Z"
+   },
+   {
+    "rating": 4,
+    "at": "2026-03-16T12:21:00.000Z",
+    "state": 2,
+    "stability": 92.17724934,
+    "difficulty": 7.62560832,
+    "scheduled_days": 92,
+    "due": "2026-06-16T12:21:00.000Z"
+   },
+   {
+    "rating": 4,
+    "at": "2026-06-16T12:21:00.000Z",
+    "state": 2,
+    "stability": 239.68970646,
+    "difficulty": 6.81742563,
+    "scheduled_days": 240,
+    "due": "2027-02-11T12:21:00.000Z"
+   }
+  ],
+  [
+   {
+    "rating": 3,
+    "at": "2026-01-01T12:00:00.000Z",
+    "state": 1,
+    "stability": 2.3065,
+    "difficulty": 2.11810397,
+    "scheduled_days": 0,
+    "due": "2026-01-01T12:10:00.000Z"
+   },
+   {
+    "rating": 3,
+    "at": "2026-01-04T12:10:00.000Z",
+    "state": 2,
+    "stability": 13.82690327,
+    "difficulty": 2.11121424,
+    "scheduled_days": 14,
+    "due": "2026-01-18T12:10:00.000Z"
+   },
+   {
+    "rating": 2,
+    "at": "2026-01-21T12:10:00.000Z",
+    "state": 2,
+    "stability": 43.52032688,
+    "difficulty": 4.74828477,
+    "scheduled_days": 44,
+    "due": "2026-03-06T12:10:00.000Z"
+   },
+   {
+    "rating": 1,
+    "at": "2026-03-06T12:10:00.000Z",
+    "state": 3,
+    "stability": 2.72622243,
+    "difficulty": 8.25902528,
+    "scheduled_days": 0,
+    "due": "2026-03-06T12:20:00.000Z"
+   },
+   {
+    "rating": 3,
+    "at": "2026-03-06T12:20:00.000Z",
+    "state": 2,
+    "stability": 2.72622243,
+    "difficulty": 8.24599462,
+    "scheduled_days": 3,
+    "due": "2026-03-09T12:20:00.000Z"
+   },
+   {
+    "rating": 4,
+    "at": "2026-03-09T12:20:00.000Z",
+    "state": 2,
+    "stability": 9.58501603,
+    "difficulty": 7.64511612,
+    "scheduled_days": 10,
+    "due": "2026-03-19T12:20:00.000Z"
+   },
+   {
+    "rating": 1,
+    "at": "2026-03-19T12:20:00.000Z",
+    "state": 3,
+    "stability": 1.33343351,
+    "difficulty": 9.21119405,
+    "scheduled_days": 0,
+    "due": "2026-03-19T12:30:00.000Z"
+   },
+   {
+    "rating": 4,
+    "at": "2026-03-22T12:30:00.000Z",
+    "state": 2,
+    "stability": 5.20520842,
+    "difficulty": 8.93284023,
+    "scheduled_days": 5,
+    "due": "2026-03-27T12:30:00.000Z"
+   }
+  ],
+  [
+   {
+    "rating": 3,
+    "at": "2026-01-01T12:00:00.000Z",
+    "state": 1,
+    "stability": 2.3065,
+    "difficulty": 2.11810397,
+    "scheduled_days": 0,
+    "due": "2026-01-01T12:10:00.000Z"
+   },
+   {
+    "rating": 1,
+    "at": "2026-01-01T12:10:00.000Z",
+    "state": 1,
+    "stability": 0.77508398,
+    "difficulty": 7.39450274,
+    "scheduled_days": 0,
+    "due": "2026-01-01T12:11:00.000Z"
+   },
+   {
+    "rating": 3,
+    "at": "2026-01-01T12:11:00.000Z",
+    "state": 1,
+    "stability": 0.8281648,
+    "difficulty": 7.38233661,
+    "scheduled_days": 0,
+    "due": "2026-01-01T12:21:00.000Z"
+   },
+   {
+    "rating": 3,
+    "at": "2026-01-02T12:21:00.000Z",
+    "state": 2,
+    "stability": 2.72844502,
+    "difficulty": 7.37018264,
+    "scheduled_days": 3,
+    "due": "2026-01-05T12:21:00.000Z"
+   },
+   {
+    "rating": 3,
+    "at": "2026-01-05T12:21:00.000Z",
+    "state": 2,
+    "stability": 7.55570605,
+    "difficulty": 7.35804083,
+    "scheduled_days": 8,
+    "due": "2026-01-13T12:21:00.000Z"
+   },
+   {
+    "rating": 4,
+    "at": "2026-01-16T12:21:00.000Z",
+    "state": 2,
+    "stability": 33.17782177,
+    "difficulty": 6.46044956,
+    "scheduled_days": 33,
+    "due": "2026-02-18T12:21:00.000Z"
+   },
+   {
+    "rating": 3,
+    "at": "2026-02-18T12:21:00.000Z",
+    "state": 2,
+    "stability": 78.28203269,
+    "difficulty": 6.44921748,
+    "scheduled_days": 78,
+    "due": "2026-05-07T12:21:00.000Z"
+   },
+   {
+    "rating": 2,
+    "at": "2026-05-10T12:21:00.000Z",
+    "state": 2,
+    "stability": 135.47973109,
+    "difficulty": 7.62805346,
+    "scheduled_days": 135,
+    "due": "2026-09-22T12:21:00.000Z"
+   }
+  ],
+  [
+   {
+    "rating": 4,
+    "at": "2026-01-01T12:00:00.000Z",
+    "state": 2,
+    "stability": 8.2956,
+    "difficulty": 1,
+    "scheduled_days": 8,
+    "due": "2026-01-09T12:00:00.000Z"
+   },
+   {
+    "rating": 1,
+    "at": "2026-01-12T12:00:00.000Z",
+    "state": 3,
+    "stability": 1.44228473,
+    "difficulty": 7.02698957,
+    "scheduled_days": 0,
+    "due": "2026-01-12T12:10:00.000Z"
+   },
+   {
+    "rating": 3,
+    "at": "2026-01-15T12:10:00.000Z",
+    "state": 2,
+    "stability": 6.125236,
+    "difficulty": 7.01519095,
+    "scheduled_days": 6,
+    "due": "2026-01-21T12:10:00.000Z"
+   },
+   {
+    "rating": 4,
+    "at": "2026-01-22T12:10:00.000Z",
+    "state": 2,
+    "stability": 26.12844635,
+    "difficulty": 6.00303523,
+    "scheduled_days": 26,
+    "due": "2026-02-17T12:10:00.000Z"
+   },
+   {
+    "rating": 3,
+    "at": "2026-02-17T12:10:00.000Z",
+    "state": 2,
+    "stability": 66.82868614,
+    "difficulty": 5.99226056,
+    "scheduled_days": 67,
+    "due": "2026-04-25T12:10:00.000Z"
+   },
+   {
+    "rating": 4,
+    "at": "2026-04-25T12:10:00.000Z",
+    "state": 2,
+    "stability": 234.8149023,
+    "difficulty": 4.63828917,
+    "scheduled_days": 235,
+    "due": "2026-12-16T12:10:00.000Z"
+   },
+   {
+    "rating": 3,
+    "at": "2026-12-16T12:10:00.000Z",
+    "state": 2,
+    "stability": 559.13958296,
+    "difficulty": 4.62887925,
+    "scheduled_days": 559,
+    "due": "2028-06-27T12:10:00.000Z"
+   },
+   {
+    "rating": 3,
+    "at": "2028-06-27T12:10:00.000Z",
+    "state": 2,
+    "stability": 1227.97687349,
+    "difficulty": 4.61947874,
+    "scheduled_days": 1228,
+    "due": "2031-11-07T12:10:00.000Z"
+   }
+  ],
+  [
+   {
+    "rating": 3,
+    "at": "2026-01-01T12:00:00.000Z",
+    "state": 1,
+    "stability": 2.3065,
+    "difficulty": 2.11810397,
+    "scheduled_days": 0,
+    "due": "2026-01-01T12:10:00.000Z"
+   },
+   {
+    "rating": 1,
+    "at": "2026-01-01T12:10:00.000Z",
+    "state": 1,
+    "stability": 0.77508398,
+    "difficulty": 7.39450274,
+    "scheduled_days": 0,
+    "due": "2026-01-01T12:11:00.000Z"
+   },
+   {
+    "rating": 4,
+    "at": "2026-01-02T12:11:00.000Z",
+    "state": 2,
+    "stability": 4.28567357,
+    "difficulty": 6.50909534,
+    "scheduled_days": 4,
+    "due": "2026-01-06T12:11:00.000Z"
+   },
+   {
+    "rating": 2,
+    "at": "2026-01-07T12:11:00.000Z",
+    "state": 2,
+    "stability": 9.73835604,
+    "difficulty": 7.66780318,
+    "scheduled_days": 10,
+    "due": "2026-01-17T12:11:00.000Z"
+   },
+   {
+    "rating": 3,
+    "at": "2026-01-17T12:11:00.000Z",
+    "state": 2,
+    "stability": 21.93211463,
+    "difficulty": 7.65536375,
+    "scheduled_days": 22,
+    "due": "2026-02-08T12:11:00.000Z"
+   },
+   {
+    "rating": 3,
+    "at": "2026-02-08T12:11:00.000Z",
+    "state": 2,
+    "stability": 45.6111,
+    "difficulty": 7.64293676,
+    "scheduled_days": 46,
+    "due": "2026-03-26T12:11:00.000Z"
+   },
+   {
+    "rating": 2,
+    "at": "2026-03-26T12:11:00.000Z",
+    "state": 2,
+    "stability": 72.02447329,
+    "difficulty": 8.42049995,
+    "scheduled_days": 72,
+    "due": "2026-06-06T12:11:00.000Z"
+   },
+   {
+    "rating": 1,
+    "at": "2026-06-06T12:11:00.000Z",
+    "state": 3,
+    "stability": 3.20706915,
+    "difficulty": 9.46605744,
+    "scheduled_days": 0,
+    "due": "2026-06-06T12:21:00.000Z"
+   }
+  ],
+  [
+   {
+    "rating": 3,
+    "at": "2026-01-01T12:00:00.000Z",
+    "state": 1,
+    "stability": 2.3065,
+    "difficulty": 2.11810397,
+    "scheduled_days": 0,
+    "due": "2026-01-01T12:10:00.000Z"
+   },
+   {
+    "rating": 4,
+    "at": "2026-01-02T12:10:00.000Z",
+    "state": 2,
+    "stability": 11.6874828,
+    "difficulty": 1,
+    "scheduled_days": 12,
+    "due": "2026-01-14T12:10:00.000Z"
+   },
+   {
+    "rating": 3,
+    "at": "2026-01-14T12:10:00.000Z",
+    "state": 2,
+    "stability": 54.28686185,
+    "difficulty": 1,
+    "scheduled_days": 54,
+    "due": "2026-03-09T12:10:00.000Z"
+   },
+   {
+    "rating": 1,
+    "at": "2026-03-09T12:10:00.000Z",
+    "state": 3,
+    "stability": 3.27222014,
+    "difficulty": 7.02698957,
+    "scheduled_days": 0,
+    "due": "2026-03-09T12:20:00.000Z"
+   },
+   {
+    "rating": 3,
+    "at": "2026-03-12T12:20:00.000Z",
+    "state": 2,
+    "stability": 8.67178536,
+    "difficulty": 7.01519095,
+    "scheduled_days": 9,
+    "due": "2026-03-21T12:20:00.000Z"
+   },
+   {
+    "rating": 4,
+    "at": "2026-03-21T12:20:00.000Z",
+    "state": 2,
+    "stability": 33.65349076,
+    "difficulty": 6.00303523,
+    "scheduled_days": 34,
+    "due": "2026-04-24T12:20:00.000Z"
+   },
+   {
+    "rating": 3,
+    "at": "2026-04-25T12:20:00.000Z",
+    "state": 2,
+    "stability": 85.51604277,
+    "difficulty": 5.99226056,
+    "scheduled_days": 86,
+    "due": "2026-07-20T12:20:00.000Z"
+   },
+   {
+    "rating": 4,
+    "at": "2026-07-23T12:20:00.000Z",
+    "state": 2,
+    "stability": 297.38195919,
+    "difficulty": 4.63828917,
+    "scheduled_days": 297,
+    "due": "2027-05-16T12:20:00.000Z"
+   }
+  ],
+  [
+   {
+    "rating": 3,
+    "at": "2026-01-01T12:00:00.000Z",
+    "state": 1,
+    "stability": 2.3065,
+    "difficulty": 2.11810397,
+    "scheduled_days": 0,
+    "due": "2026-01-01T12:10:00.000Z"
+   },
+   {
+    "rating": 3,
+    "at": "2026-01-04T12:10:00.000Z",
+    "state": 2,
+    "stability": 13.82690327,
+    "difficulty": 2.11121424,
+    "scheduled_days": 14,
+    "due": "2026-01-18T12:10:00.000Z"
+   },
+   {
+    "rating": 4,
+    "at": "2026-01-19T12:10:00.000Z",
+    "state": 2,
+    "stability": 98.64207489,
+    "difficulty": 1,
+    "scheduled_days": 99,
+    "due": "2026-04-28T12:10:00.000Z"
+   },
+   {
+    "rating": 3,
+    "at": "2026-04-28T12:10:00.000Z",
+    "state": 2,
+    "stability": 346.59771975,
+    "difficulty": 1,
+    "scheduled_days": 347,
+    "due": "2027-04-10T12:10:00.000Z"
+   },
+   {
+    "rating": 3,
+    "at": "2027-04-11T12:10:00.000Z",
+    "state": 2,
+    "stability": 1053.47202235,
+    "difficulty": 1,
+    "scheduled_days": 1053,
+    "due": "2030-02-27T12:10:00.000Z"
+   },
+   {
+    "rating": 4,
+    "at": "2030-03-02T12:10:00.000Z",
+    "state": 2,
+    "stability": 4393.20032629,
+    "difficulty": 1,
+    "scheduled_days": 4393,
+    "due": "2042-03-12T12:10:00.000Z"
+   },
+   {
+    "rating": 3,
+    "at": "2042-03-13T12:10:00.000Z",
+    "state": 2,
+    "stability": 10245.80152343,
+    "difficulty": 1,
+    "scheduled_days": 10246,
+    "due": "2070-04-01T12:10:00.000Z"
+   },
+   {
+    "rating": 1,
+    "at": "2070-04-02T12:10:00.000Z",
+    "state": 3,
+    "stability": 18.07786045,
+    "difficulty": 7.02698957,
+    "scheduled_days": 0,
+    "due": "2070-04-02T12:20:00.000Z"
+   }
+  ],
+  [
+   {
+    "rating": 4,
+    "at": "2026-01-01T12:00:00.000Z",
+    "state": 2,
+    "stability": 8.2956,
+    "difficulty": 1,
+    "scheduled_days": 8,
+    "due": "2026-01-09T12:00:00.000Z"
+   },
+   {
+    "rating": 2,
+    "at": "2026-01-09T12:00:00.000Z",
+    "state": 2,
+    "stability": 26.70418346,
+    "difficulty": 4.01060897,
+    "scheduled_days": 27,
+    "due": "2026-02-05T12:00:00.000Z"
+   },
+   {
+    "rating": 2,
+    "at": "2026-02-08T12:00:00.000Z",
+    "state": 2,
+    "stability": 64.68340358,
+    "difficulty": 6.0091915,
+    "scheduled_days": 65,
+    "due": "2026-04-14T12:00:00.000Z"
+   },
+   {
+    "rating": 3,
+    "at": "2026-04-15T12:00:00.000Z",
+    "state": 2,
+    "stability": 152.77295969,
+    "difficulty": 5.99841068,
+    "scheduled_days": 153,
+    "due": "2026-09-15T12:00:00.000Z"
+   },
+   {
+    "rating": 4,
+    "at": "2026-09-15T12:00:00.000Z",
+    "state": 2,
+    "stability": 486.71156047,
+    "difficulty": 4.64649438,
+    "scheduled_days": 487,
+    "due": "2028-01-15T12:00:00.000Z"
+   },
+   {
+    "rating": 3,
+    "at": "2028-01-16T12:00:00.000Z",
+    "state": 2,
+    "stability": 1082.10595988,
+    "difficulty": 4.63707625,
+    "scheduled_days": 1082,
+    "due": "2031-01-02T12:00:00.000Z"
+   },
+   {
+    "rating": 4,
+    "at": "2031-01-03T12:00:00.000Z",
+    "state": 2,
+    "stability": 3252.74120257,
+    "difficulty": 2.83026541,
+    "scheduled_days": 3253,
+    "due": "2039-11-30T12:00:00.000Z"
+   },
+   {
+    "rating": 1,
+    "at": "2039-12-03T12:00:00.000Z",
+    "state": 3,
+    "stability": 12.11766915,
+    "difficulty": 7.62858536,
+    "scheduled_days": 0,
+    "due": "2039-12-03T12:10:00.000Z"
+   }
+  ],
+  [
+   {
+    "rating": 4,
+    "at": "2026-01-01T12:00:00.000Z",
+    "state": 2,
+    "stability": 8.2956,
+    "difficulty": 1,
+    "scheduled_days": 8,
+    "due": "2026-01-09T12:00:00.000Z"
+   },
+   {
+    "rating": 3,
+    "at": "2026-01-09T12:00:00.000Z",
+    "state": 2,
+    "stability": 38.90515015,
+    "difficulty": 1,
+    "scheduled_days": 39,
+    "due": "2026-02-17T12:00:00.000Z"
+   },
+   {
+    "rating": 3,
+    "at": "2026-02-17T12:00:00.000Z",
+    "state": 2,
+    "stability": 153.00007099,
+    "difficulty": 1,
+    "scheduled_days": 153,
+    "due": "2026-07-20T12:00:00.000Z"
+   },
+   {
+    "rating": 3,
+    "at": "2026-07-20T12:00:00.000Z",
+    "state": 2,
+    "stability": 509.55023336,
+    "difficulty": 1,
+    "scheduled_days": 510,
+    "due": "2027-12-12T12:00:00.000Z"
+   },
+   {
+    "rating": 3,
+    "at": "2027-12-12T12:00:00.000Z",
+    "state": 2,
+    "stability": 1481.94423104,
+    "difficulty": 1,
+    "scheduled_days": 1482,
+    "due": "2032-01-02T12:00:00.000Z"
+   },
+   {
+    "rating": 3,
+    "at": "2032-01-02T12:00:00.000Z",
+    "state": 2,
+    "stability": 3847.76446552,
+    "difficulty": 1,
+    "scheduled_days": 3848,
+    "due": "2042-07-16T12:00:00.000Z"
+   },
+   {
+    "rating": 2,
+    "at": "2042-07-16T12:00:00.000Z",
+    "state": 2,
+    "stability": 6999.09501154,
+    "difficulty": 4.01060897,
+    "scheduled_days": 6999,
+    "due": "2061-09-13T12:00:00.000Z"
+   },
+   {
+    "rating": 4,
+    "at": "2061-09-16T12:00:00.000Z",
+    "state": 2,
+    "stability": 18295.47776271,
+    "difficulty": 1.99446196,
+    "scheduled_days": 18295,
+    "due": "2111-10-20T12:00:00.000Z"
+   }
+  ],
+  [
+   {
+    "rating": 2,
+    "at": "2026-01-01T12:00:00.000Z",
+    "state": 1,
+    "stability": 1.2931,
+    "difficulty": 5.11217071,
+    "scheduled_days": 0,
+    "due": "2026-01-01T12:06:00.000Z"
+   },
+   {
+    "rating": 4,
+    "at": "2026-01-01T12:06:00.000Z",
+    "state": 2,
+    "stability": 2.29815136,
+    "difficulty": 3.4641143,
+    "scheduled_days": 2,
+    "due": "2026-01-03T12:06:00.000Z"
+   },
+   {
+    "rating": 3,
+    "at": "2026-01-06T12:06:00.000Z",
+    "state": 2,
+    "stability": 15.74349117,
+    "difficulty": 3.45587856,
+    "scheduled_days": 16,
+    "due": "2026-01-22T12:06:00.000Z"
+   },
+   {
+    "rating": 3,
+    "at": "2026-01-25T12:06:00.000Z",
+    "state": 2,
+    "stability": 61.84828444,
+    "difficulty": 3.44765105,
+    "scheduled_days": 62,
+    "due": "2026-03-28T12:06:00.000Z"
+   },
+   {
+    "rating": 4,
+    "at": "2026-03-31T12:06:00.000Z",
+    "state": 2,
+    "stability": 307.44728511,
+    "difficulty": 1.24338974,
+    "scheduled_days": 307,
+    "due": "2027-02-01T12:06:00.000Z"
+   },
+   {
+    "rating": 3,
+    "at": "2027-02-01T12:06:00.000Z",
+    "state": 2,
+    "stability": 929.10855898,
+    "difficulty": 1.23737472,
+    "scheduled_days": 929,
+    "due": "2029-08-18T12:06:00.000Z"
+   },
+   {
+    "rating": 2,
+    "at": "2029-08-21T12:06:00.000Z",
+    "state": 2,
+    "stability": 1872.47303831,
+    "difficulty": 4.16818937,
+    "scheduled_days": 1872,
+    "due": "2034-10-06T12:06:00.000Z"
+   },
+   {
+    "rating": 2,
+    "at": "2034-10-06T12:06:00.000Z",
+    "state": 2,
+    "stability": 3053.47524534,
+    "difficulty": 6.11380071,
+    "scheduled_days": 3053,
+    "due": "2043-02-14T12:06:00.000Z"
+   }
+  ],
+  [
+   {
+    "rating": 2,
+    "at": "2026-01-01T12:00:00.000Z",
+    "state": 1,
+    "stability": 1.2931,
+    "difficulty": 5.11217071,
+    "scheduled_days": 0,
+    "due": "2026-01-01T12:06:00.000Z"
+   },
+   {
+    "rating": 1,
+    "at": "2026-01-01T12:06:00.000Z",
+    "state": 1,
+    "stability": 0.45140292,
+    "difficulty": 8.37863212,
+    "scheduled_days": 0,
+    "due": "2026-01-01T12:07:00.000Z"
+   },
+   {
+    "rating": 3,
+    "at": "2026-01-04T12:07:00.000Z",
+    "state": 1,
+    "stability": 2.53423199,
+    "difficulty": 8.36548186,
+    "scheduled_days": 0,
+    "due": "2026-01-04T12:17:00.000Z"
+   },
+   {
+    "rating": 1,
+    "at": "2026-01-05T12:17:00.000Z",
+    "state": 1,
+    "stability": 0.55582214,
+    "difficulty": 9.44797337,
+    "scheduled_days": 0,
+    "due": "2026-01-05T12:18:00.000Z"
+   },
+   {
+    "rating": 4,
+    "at": "2026-01-05T12:18:00.000Z",
+    "state": 2,
+    "stability": 1.0442656,
+    "difficulty": 9.24874016,
+    "scheduled_days": 1,
+    "due": "2026-01-06T12:18:00.000Z"
+   },
+   {
+    "rating": 3,
+    "at": "2026-01-06T12:18:00.000Z",
+    "state": 2,
+    "stability": 1.99249778,
+    "difficulty": 9.23471979,
+    "scheduled_days": 3,
+    "due": "2026-01-09T12:18:00.000Z"
+   },
+   {
+    "rating": 2,
+    "at": "2026-01-12T12:18:00.000Z",
+    "state": 2,
+    "stability": 4.00560591,
+    "difficulty": 9.47719971,
+    "scheduled_days": 4,
+    "due": "2026-01-16T12:18:00.000Z"
+   },
+   {
+    "rating": 4,
+    "at": "2026-01-16T12:18:00.000Z",
+    "state": 2,
+    "stability": 8.88521696,
+    "difficulty": 9.28773258,
+    "scheduled_days": 9,
+    "due": "2026-01-25T12:18:00.000Z"
+   }
+  ],
+  [
+   {
+    "rating": 3,
+    "at": "2026-01-01T12:00:00.000Z",
+    "state": 1,
+    "stability": 2.3065,
+    "difficulty": 2.11810397,
+    "scheduled_days": 0,
+    "due": "2026-01-01T12:10:00.000Z"
+   },
+   {
+    "rating": 2,
+    "at": "2026-01-04T12:10:00.000Z",
+    "state": 1,
+    "stability": 9.23487052,
+    "difficulty": 4.75285849,
+    "scheduled_days": 0,
+    "due": "2026-01-04T12:16:00.000Z"
+   },
+   {
+    "rating": 4,
+    "at": "2026-01-05T12:16:00.000Z",
+    "state": 2,
+    "stability": 15.23309558,
+    "difficulty": 2.98473668,
+    "scheduled_days": 15,
+    "due": "2026-01-20T12:16:00.000Z"
+   },
+   {
+    "rating": 3,
+    "at": "2026-01-20T12:16:00.000Z",
+    "state": 2,
+    "stability": 56.56232374,
+    "difficulty": 2.97698031,
+    "scheduled_days": 57,
+    "due": "2026-03-18T12:16:00.000Z"
+   },
+   {
+    "rating": 3,
+    "at": "2026-03-19T12:16:00.000Z",
+    "state": 2,
+    "stability": 183.63761863,
+    "difficulty": 2.9692317,
+    "scheduled_days": 184,
+    "due": "2026-09-19T12:16:00.000Z"
+   },
+   {
+    "rating": 3,
+    "at": "2026-09-20T12:16:00.000Z",
+    "state": 2,
+    "stability": 518.7834745,
+    "difficulty": 2.96149084,
+    "scheduled_days": 519,
+    "due": "2028-02-21T12:16:00.000Z"
+   },
+   {
+    "rating": 4,
+    "at": "2028-02-21T12:16:00.000Z",
+    "state": 2,
+    "stability": 2004.33536961,
+    "difficulty": 1,
+    "scheduled_days": 2004,
+    "due": "2033-08-17T12:16:00.000Z"
+   },
+   {
+    "rating": 1,
+    "at": "2033-08-17T12:16:00.000Z",
+    "state": 3,
+    "stability": 11.1631625,
+    "difficulty": 7.02698957,
+    "scheduled_days": 0,
+    "due": "2033-08-17T12:26:00.000Z"
+   }
+  ],
+  [
+   {
+    "rating": 2,
+    "at": "2026-01-01T12:00:00.000Z",
+    "state": 1,
+    "stability": 1.2931,
+    "difficulty": 5.11217071,
+    "scheduled_days": 0,
+    "due": "2026-01-01T12:06:00.000Z"
+   },
+   {
+    "rating": 3,
+    "at": "2026-01-01T12:06:00.000Z",
+    "state": 1,
+    "stability": 1.33589976,
+    "difficulty": 5.10228691,
+    "scheduled_days": 0,
+    "due": "2026-01-01T12:16:00.000Z"
+   },
+   {
+    "rating": 1,
+    "at": "2026-01-01T12:16:00.000Z",
+    "state": 1,
+    "stability": 0.46534558,
+    "difficulty": 8.37538339,
+    "scheduled_days": 0,
+    "due": "2026-01-01T12:17:00.000Z"
+   },
+   {
+    "rating": 3,
+    "at": "2026-01-01T12:17:00.000Z",
+    "state": 1,
+    "stability": 0.51418939,
+    "difficulty": 8.36223638,
+    "scheduled_days": 0,
+    "due": "2026-01-01T12:27:00.000Z"
+   },
+   {
+    "rating": 3,
+    "at": "2026-01-04T12:27:00.000Z",
+    "state": 2,
+    "stability": 2.72722381,
+    "difficulty": 8.34910251,
+    "scheduled_days": 3,
+    "due": "2026-01-07T12:27:00.000Z"
+   },
+   {
+    "rating": 3,
+    "at": "2026-01-07T12:27:00.000Z",
+    "state": 2,
+    "stability": 6.25241572,
+    "difficulty": 8.33598178,
+    "scheduled_days": 6,
+    "due": "2026-01-13T12:27:00.000Z"
+   },
+   {
+    "rating": 2,
+    "at": "2026-01-13T12:27:00.000Z",
+    "state": 2,
+    "stability": 10.11318458,
+    "difficulty": 8.88057553,
+    "scheduled_days": 10,
+    "due": "2026-01-23T12:27:00.000Z"
+   },
+   {
+    "rating": 3,
+    "at": "2026-01-23T12:27:00.000Z",
+    "state": 2,
+    "stability": 17.90416772,
+    "difficulty": 8.86692332,
+    "scheduled_days": 18,
+    "due": "2026-02-10T12:27:00.000Z"
+   }
+  ],
+  [
+   {
+    "rating": 3,
+    "at": "2026-01-01T12:00:00.000Z",
+    "state": 1,
+    "stability": 2.3065,
+    "difficulty": 2.11810397,
+    "scheduled_days": 0,
+    "due": "2026-01-01T12:10:00.000Z"
+   },
+   {
+    "rating": 3,
+    "at": "2026-01-01T12:10:00.000Z",
+    "state": 2,
+    "stability": 2.3065,
+    "difficulty": 2.11121424,
+    "scheduled_days": 2,
+    "due": "2026-01-03T12:10:00.000Z"
+   },
+   {
+    "rating": 3,
+    "at": "2026-01-03T12:10:00.000Z",
+    "state": 2,
+    "stability": 10.97104786,
+    "difficulty": 2.1043314,
+    "scheduled_days": 11,
+    "due": "2026-01-14T12:10:00.000Z"
+   },
+   {
+    "rating": 1,
+    "at": "2026-01-14T12:10:00.000Z",
+    "state": 3,
+    "stability": 1.5390125,
+    "difficulty": 7.38997579,
+    "scheduled_days": 0,
+    "due": "2026-01-14T12:20:00.000Z"
+   },
+   {
+    "rating": 3,
+    "at": "2026-01-17T12:20:00.000Z",
+    "state": 2,
+    "stability": 5.86064544,
+    "difficulty": 7.37781418,
+    "scheduled_days": 6,
+    "due": "2026-01-23T12:20:00.000Z"
+   },
+   {
+    "rating": 2,
+    "at": "2026-01-23T12:20:00.000Z",
+    "state": 2,
+    "stability": 11.07034985,
+    "difficulty": 8.24449923,
+    "scheduled_days": 11,
+    "due": "2026-02-03T12:20:00.000Z"
+   },
+   {
+    "rating": 2,
+    "at": "2026-02-03T12:20:00.000Z",
+    "state": 2,
+    "stability": 17.66188404,
+    "difficulty": 8.81984515,
+    "scheduled_days": 18,
+    "due": "2026-02-21T12:20:00.000Z"
+   },
+   {
+    "rating": 3,
+    "at": "2026-02-21T12:20:00.000Z",
+    "state": 2,
+    "stability": 30.69474866,
+    "difficulty": 8.80625367,
+    "scheduled_days": 31,
+    "due": "2026-03-24T12:20:00.000Z"
+   }
+  ],
+  [
+   {
+    "rating": 4,
+    "at": "2026-01-01T12:00:00.000Z",
+    "state": 2,
+    "stability": 8.2956,
+    "difficulty": 1,
+    "scheduled_days": 8,
+    "due": "2026-01-09T12:00:00.000Z"
+   },
+   {
+    "rating": 3,
+    "at": "2026-01-09T12:00:00.000Z",
+    "state": 2,
+    "stability": 38.90515015,
+    "difficulty": 1,
+    "scheduled_days": 39,
+    "due": "2026-02-17T12:00:00.000Z"
+   },
+   {
+    "rating": 1,
+    "at": "2026-02-17T12:00:00.000Z",
+    "state": 3,
+    "stability": 2.8623267,
+    "difficulty": 7.02698957,
+    "scheduled_days": 0,
+    "due": "2026-02-17T12:10:00.000Z"
+   },
+   {
+    "rating": 3,
+    "at": "2026-02-17T12:10:00.000Z",
+    "state": 2,
+    "stability": 2.8623267,
+    "difficulty": 7.01519095,
+    "scheduled_days": 3,
+    "due": "2026-02-20T12:10:00.000Z"
+   },
+   {
+    "rating": 1,
+    "at": "2026-02-20T12:10:00.000Z",
+    "state": 3,
+    "stability": 0.66560142,
+    "difficulty": 9.00414193,
+    "scheduled_days": 0,
+    "due": "2026-02-20T12:20:00.000Z"
+   },
+   {
+    "rating": 1,
+    "at": "2026-02-21T12:20:00.000Z",
+    "state": 3,
+    "stability": 0.2306385,
+    "difficulty": 9.65789659,
+    "scheduled_days": 0,
+    "due": "2026-02-21T12:30:00.000Z"
+   },
+   {
+    "rating": 4,
+    "at": "2026-02-21T12:30:00.000Z",
+    "state": 2,
+    "stability": 0.45913754,
+    "difficulty": 9.52880994,
+    "scheduled_days": 1,
+    "due": "2026-02-22T12:30:00.000Z"
+   },
+   {
+    "rating": 3,
+    "at": "2026-02-22T12:30:00.000Z",
+    "state": 2,
+    "stability": 1.14536339,
+    "difficulty": 9.5145095,
+    "scheduled_days": 2,
+    "due": "2026-02-24T12:30:00.000Z"
+   }
+  ],
+  [
+   {
+    "rating": 2,
+    "at": "2026-01-01T12:00:00.000Z",
+    "state": 1,
+    "stability": 1.2931,
+    "difficulty": 5.11217071,
+    "scheduled_days": 0,
+    "due": "2026-01-01T12:06:00.000Z"
+   },
+   {
+    "rating": 2,
+    "at": "2026-01-01T12:06:00.000Z",
+    "state": 1,
+    "stability": 1.2931,
+    "difficulty": 6.74045952,
+    "scheduled_days": 0,
+    "due": "2026-01-01T12:12:00.000Z"
+   },
+   {
+    "rating": 3,
+    "at": "2026-01-01T12:12:00.000Z",
+    "state": 1,
+    "stability": 1.33589976,
+    "difficulty": 6.72894743,
+    "scheduled_days": 0,
+    "due": "2026-01-01T12:22:00.000Z"
+   },
+   {
+    "rating": 4,
+    "at": "2026-01-01T12:22:00.000Z",
+    "state": 2,
+    "stability": 2.36913529,
+    "difficulty": 5.62114246,
+    "scheduled_days": 2,
+    "due": "2026-01-03T12:22:00.000Z"
+   },
+   {
+    "rating": 2,
+    "at": "2026-01-06T12:22:00.000Z",
+    "state": 2,
+    "stability": 8.1846834,
+    "difficulty": 7.07833868,
+    "scheduled_days": 8,
+    "due": "2026-01-14T12:22:00.000Z"
+   },
+   {
+    "rating": 2,
+    "at": "2026-01-14T12:22:00.000Z",
+    "state": 2,
+    "stability": 15.39285518,
+    "difficulty": 8.04569344,
+    "scheduled_days": 15,
+    "due": "2026-01-29T12:22:00.000Z"
+   },
+   {
+    "rating": 1,
+    "at": "2026-02-01T12:22:00.000Z",
+    "state": 3,
+    "stability": 1.70249295,
+    "difficulty": 9.34286109,
+    "scheduled_days": 0,
+    "due": "2026-02-01T12:32:00.000Z"
+   },
+   {
+    "rating": 3,
+    "at": "2026-02-01T12:32:00.000Z",
+    "state": 2,
+    "stability": 1.72729717,
+    "difficulty": 9.3287466,
+    "scheduled_days": 2,
+    "due": "2026-02-03T12:32:00.000Z"
+   }
+  ]
+ ]
+}

@@ -1,0 +1,31 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+# == Schema Information
+#
+# Table name: roles
+# Database name: primary
+#
+#  id          :integer          not null, primary key
+#  description :text
+#  hierarchy   :integer          default(0)
+#  name        :string           not null
+#  created_at  :datetime         not null
+#  updated_at  :datetime         not null
+#
+# Indexes
+#
+#  index_roles_on_name  (name) UNIQUE
+#
+admin:
+  name: admin
+  description: Administrator
+  hierarchy: 10
+  created_at: <%= Time.current %>
+  updated_at: <%= Time.current %>
+
+user:
+  name: user
+  description: Regular user
+  hierarchy: 1
+  created_at: <%= Time.current %>
+  updated_at: <%= Time.current %>

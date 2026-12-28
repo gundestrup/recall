@@ -1,0 +1,7 @@
+<%= render layout: "devise/shared/auth_layout", locals: { title: t("two_factors.codes.title") } do %>
+  <p class="notification is-warning is-light"><%= t("two_factors.codes.keep") %></p>
+  <pre id="backup-codes"><%= @codes.join("\n") %></pre>
+  <p class="has-text-centered mt-4">
+    <%= action_button(:back, t("two_factors.codes.done"), edit_user_registration_path, size: :sm) %>
+  </p>
+<% end %>

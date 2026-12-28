@@ -1,99 +1,120 @@
+# frozen_string_literal: true
+
 class CategoriesController < ApplicationController
-  before_filter :login_required , :except => [ :show, :index ]
-  #layout  'scaffold'
-  
-  def index      
-      @categories = Category.find(:all)
-      respond_to do |format|        
-        format.xml  { render :xml => @categories.to_xml(:include => [:piles], :except => :user_id) }
-        format.json  { render :json => @categories.to_json(:include => [:piles], :except => :user_id) }      
-        format.mobile
-      end
-  end
+  cache_publicly only: %i[index show]
 
-  # GETs should be safe (see http://www.w3.org/2001/tag/doc/whenToUseGet.html)
-  verify :method => :post, :only => [ :create, :update ],
-         :redirect_to => { :action => :list }
+  before_action :set_category, only: [ :show, :edit, :update, :destroy, :toggle_publish ]
+  before_action :authorize_category!, only: [ :show, :edit, :update, :destroy, :toggle_publish ]
 
-  def list
+  def index
+    return if params[:search].present? && handle_universal_search
 
-    if current_user.admin?
-        @categories = Category.paginate :per_page => 10, :page => params[:page],
-            :conditions => ["name LIKE ?", "%#{params[:search]}%"]
-    else
-      redirect_to :controller => account, :action => 'index'
-      flash[:notice] = 'Sorry you are not an admin.'
+    @pile = Pile.friendly.find(params[:pile_id]) if params[:pile_id].present?
+    categories = Category.accessible_by(current_ability).includes(:category_type).alphabetical
+    @pagy, @categories = pagy(:offset, categories, limit: 10)
+
+    respond_to do |format|
+      format.html
+      format.json { render json: @categories.as_json(except: [ :created_at, :updated_at ]) }
     end
   end
 
   def show
-    @category = Category.find(:first, :conditions => ['id = ?',params[:id]])
-      if @category == nil
-            redirect_to :controller => "search"
-            flash[:notice] = "Error, no categories found"
-      end
-    session[:cat] = @category
-    @data = session[:cat]
-    
-    @latest_pile = Pile.find(:all, :conditions => ['category_id = ?', params[:id]])
+    piles = @category.piles.accessible_by(current_ability).includes(:user, :category).popular_first
+    @pagy, @piles = pagy(:offset, piles, limit: 20)
+
     respond_to do |format|
-        format.html
-        format.xml  { render :xml => @category.to_xml(:include => {:piles => { :include => [:cards] }}, :except => :user_id) }
-        format.json  { render :json => @category.to_json(:include => {:piles => { :include => [:cards] }}, :except => :user_id) }
-        format.rss  { render :layout => false }
-        #format.atom  { render :layout => false }        
-        format.mobile 
-      end      
-
-  end
-
-  def new
-    if current_user.admin?
-        @category = Category.new
-    else
-        redirect_to :controller => account, :action => 'index'
-        flash[:notice] = 'Sorry you are not an admin.'
+      format.html
+      format.json { render json: category_as_json(@category) }
     end
   end
 
+  def new
+    @category = Category.new
+    authorize! :create, @category
+  end
+
   def create
-    @category = Category.new(params[:category])
+    @category = Category.new(category_params)
+    authorize! :create, @category
+
+    pile = Pile.friendly.find(params[:pile_id]) if params[:pile_id].present?
+
     if @category.save
-      flash[:notice] = 'Category was successfully created.'
-      redirect_to :action => 'list'
+      if pile
+        pile.update!(category: @category)
+        redirect_to category_pile_path(@category, pile), notice: t("flash.categories.added_to_pile")
+      else
+        redirect_to categories_path, notice: t("flash.categories.created")
+      end
     else
-      render :action => 'new'
+      flash.now[:alert] = t("flash.categories.create_failed")
+      render :new, status: :unprocessable_content
     end
   end
 
   def edit
-
-      if current_user.admin?
-        @category = Category.find(params[:id])
-    else
-      redirect_to :action => 'list'
-      flash[:notice] = 'Sorry you are not an admin.'
-    end
   end
 
   def update
-    @category = Category.find(params[:id])
-    if @category.update_attributes(params[:category])
-      flash[:notice] = 'Category was successfully updated.'
-      redirect_to :action => 'show', :id => @category
+    if @category.update(category_params)
+      redirect_to category_path(@category), notice: t("flash.categories.updated")
     else
-      render :action => 'edit'
+      flash.now[:alert] = t("flash.categories.update_failed")
+      render :edit, status: :unprocessable_content
     end
   end
 
-  def destroy    
-      if current_user.admin?
-      Category.find(params[:id]).destroy
-      redirect_to :action => 'list'
-    else
-      redirect_to :action => 'list'
-      flash[:notice] = 'Sorry you are not an admin.'
+  def destroy
+    @category.destroy
+    redirect_to categories_path, notice: t("flash.categories.deleted")
+  end
+
+  def toggle_publish
+    @category.toggle_published!
+
+    respond_to do |format|
+      format.turbo_stream do
+        render turbo_stream: turbo_stream.replace(
+          "category_#{@category.id}_publish_toggle",
+          partial: "shared/publish_toggle",
+          locals: {
+            resource: @category,
+            url: toggle_publish_category_path(@category),
+            can_update: true,
+          }
+        )
+      end
+      format.html { redirect_to category_path(@category), notice: t("flash.categories.status_updated") }
     end
-  end  
-  
+  end
+
+  private
+
+  def set_category
+    @category = Category.friendly.find(params[:id])
+  end
+
+  def authorize_category!
+    action = action_name == "toggle_publish" ? :update : action_name.to_sym
+    authorize! action, @category
+  end
+
+  # Nested piles and cards are filtered by the visitor's abilities, not read off the associations.
+  def category_as_json(category)
+    piles = category.piles.accessible_by(current_ability).to_a
+    cards = Card.accessible_by(current_ability).where(pile_id: piles.map(&:id)).by_position.group_by(&:pile_id)
+
+    category.as_json(except: [ :created_at, :updated_at ]).merge(
+      "piles" => piles.map do |pile|
+        pile.as_json(except: [ :user_id, :created_at, :updated_at ]).merge(
+          "cards" => cards.fetch(pile.id, []).as_json(except: [ :created_at, :updated_at ])
+        )
+      end
+    )
+  end
+
+  def category_params
+    params.require(:category).permit(:name, :category_type_id, :published)
+  end
 end

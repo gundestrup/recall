@@ -1,0 +1,40 @@
+<% show_actions = false unless local_assigns.key?(:show_actions) %>
+<%# Counters change without touching updated_at, so they are part of the key. %>
+<% cache [ "category-row", category, category.piles_count, category.cards_count, show_actions, local_assigns.fetch(:can_update, false), I18n.locale, url_options[:locale] ] do %>
+  <tr id="<%= dom_id(category) %>" class="category-card">
+    <td>
+      <div class="is-flex is-align-items-center">
+        <%= icon_tag(:category, class: "has-text-info mr-2") %>
+        <%= link_to category.name, category_path(category), class: "has-text-weight-semibold" %>
+      </div>
+    </td>
+    <td>
+      <span class="tag is-light count-tag mr-1" title="<%= t("counts.piles", count: category.piles_count) %>">
+        <%= icon_tag(:pile, class: "is-small") %>
+        <span><%= t("counts.piles", count: category.piles_count) %></span>
+      </span>
+      <span class="tag is-light count-tag" title="<%= t("counts.cards", count: category.cards_count) %>">
+        <%= icon_tag(:cards, class: "is-small") %>
+        <span><%= t("counts.cards", count: category.cards_count) %></span>
+      </span>
+    </td>
+    <td>
+      <%= render "shared/publish_toggle", resource: category, url: toggle_publish_category_path(category),
+                 can_update: local_assigns.fetch(:can_update, false) %>
+    </td>
+    <td>
+      <%# The row is shared between visitors, so the link shows no personal count. %>
+      <% if category.cards_count.positive? %>
+        <%= action_button(:learn, t("piles.show.learn"), learn_category_path(category), size: :xs, color: "is-primary is-light", title: t(".learn_category", name: category.name), aria: { label: t(".learn_category", name: category.name) }) %>
+      <% end %>
+    </td>
+    <% if show_actions %>
+      <td class="has-text-right">
+        <div class="buttons is-right are-small mb-0">
+          <%= action_icon_button(:edit, edit_category_path(category), size: :xs, title: t("actions.edit")) %>
+          <%= action_icon_button(:delete, category_path(category), size: :xs, title: t("actions.delete"), method: :delete, confirm: t(".delete_confirm", name: category.name)) %>
+        </div>
+      </td>
+    <% end %>
+  </tr>
+<% end %>

@@ -1,0 +1,18 @@
+<div id="flash-messages" class="flash-messages" aria-live="polite">
+  <% flash.each do |type, message| %>
+    <% next if message.blank? %>
+    <% notification_class = case type.to_sym
+       when :alert, :error then "is-danger"
+       when :notice then "is-success"
+       when :warning then "is-warning"
+       else "is-info"
+       end %>
+
+    <div class="notification <%= notification_class %> is-light mb-3"
+         data-controller="flash"
+         data-flash-timeout-value="<%= flash_timeout(type) %>">
+      <%= tag.button type: "button", class: "delete", aria: { label: t(".dismiss") }, data: tooltip_data(action: "flash#close") %>
+      <%= message %>
+    </div>
+  <% end %>
+</div>

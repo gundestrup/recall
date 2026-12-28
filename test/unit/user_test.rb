@@ -1,109 +1,91 @@
-require File.dirname(__FILE__) + '/../test_helper'
+require "test_helper"
 
-class UserTest < ActiveRecord::TestCase
-  # Be sure to include AuthenticatedTestHelper in test/test_helper.rb instead.
-  # Then, you can remove it from this and the functional test.
-  include AuthenticatedTestHelper
-  fixtures :users
+# == Schema Information
+#
+# Table name: users
+# Database name: primary
+#
+#  id                        :integer          not null, primary key
+#  admin                     :boolean          default(FALSE)
+#  cards_count               :integer          default(0), not null
+#  confirmation_sent_at      :datetime
+#  confirmation_token        :string
+#  confirmed_at              :datetime
+#  consumed_timestep         :integer
+#  current_sign_in_at        :datetime
+#  current_sign_in_ip        :string
+#  email                     :string           not null
+#  encrypted_password        :string           default(""), not null
+#  failed_attempts           :integer          default(0), not null
+#  last_sign_in_at           :datetime
+#  last_sign_in_ip           :string
+#  locale                    :string
+#  locked_at                 :datetime
+#  name                      :string           not null
+#  otp_backup_codes          :text
+#  otp_required_for_login    :boolean          default(FALSE), not null
+#  otp_secret                :string
+#  piles_count               :integer          default(0), not null
+#  provider                  :string
+#  remember_created_at       :datetime
+#  remember_token            :string
+#  remember_token_expires_at :datetime
+#  reset_password_sent_at    :datetime
+#  reset_password_token      :string
+#  sign_in_count             :integer          default(0), not null
+#  slug                      :string
+#  title                     :string           not null
+#  uid                       :string
+#  unconfirmed_email         :string
+#  unlock_token              :string
+#  created_at                :datetime
+#  updated_at                :datetime
+#
+# Indexes
+#
+#  index_users_on_cards_count           (cards_count)
+#  index_users_on_confirmation_token    (confirmation_token) UNIQUE
+#  index_users_on_email                 (email) UNIQUE
+#  index_users_on_piles_count           (piles_count)
+#  index_users_on_provider_and_uid      (provider,uid) UNIQUE
+#  index_users_on_reset_password_token  (reset_password_token) UNIQUE
+#  index_users_on_slug                  (slug) UNIQUE
+#  index_users_on_unlock_token          (unlock_token) UNIQUE
+#
+class UserTest < ActiveSupport::TestCase
+  test "admin access recognizes the boolean flag and admin role" do
+    assert users(:one).admin?
+    refute users(:two).admin?
 
-  def test_should_create_user
-    assert_difference 'User.count' do
-      user = create_user
-      assert !user.new_record?, "#{user.errors.full_messages.to_sentence}"
-    end
+    user = users(:two)
+    user.roles << roles(:admin)
+
+    assert user.reload.admin?
   end
 
-  def test_should_initialize_activation_code_upon_creation
-    user = create_user
-    user.reload
-    assert_not_nil user.activation_code
+  test "display name falls back to email when name is missing" do
+    user = users(:two)
+    user.name = nil
+
+    assert_equal user.email, user.display_name
   end
 
-  def test_should_require_login
-    assert_no_difference 'User.count' do
-      u = create_user(:login => nil)
-      assert u.errors.on(:login)
-    end
+  test "ownership follows a user's piles and cards" do
+    user = users(:two)
+
+    assert user.owns?(piles(:two))
+    refute user.owns?(piles(:one))
+    assert user.owns?(cards(:two))
   end
 
-  def test_should_require_password
-    assert_no_difference 'User.count' do
-      u = create_user(:password => nil)
-      assert u.errors.on(:password)
-    end
-  end
+  test "passwords must be at least 12 characters" do
+    user = users(:two)
+    user.password = user.password_confirmation = "12345678901"
 
-  def test_should_require_password_confirmation
-    assert_no_difference 'User.count' do
-      u = create_user(:password_confirmation => nil)
-      assert u.errors.on(:password_confirmation)
-    end
-  end
+    assert_not user.valid?
+    assert_includes user.errors[:password], "is too short (minimum is 12 characters)"
 
-  def test_should_require_email
-    assert_no_difference 'User.count' do
-      u = create_user(:email => nil)
-      assert u.errors.on(:email)
-    end
-  end
-
-  def test_should_reset_password
-    users(:quentin).update_attributes(:password => 'new password', :password_confirmation => 'new password')
-    assert_equal users(:quentin), User.authenticate('quentin', 'new password')
-  end
-
-  def test_should_not_rehash_password
-    users(:quentin).update_attributes(:login => 'quentin2')
-    assert_equal users(:quentin), User.authenticate('quentin2', 'test')
-  end
-
-  def test_should_authenticate_user
-    assert_equal users(:quentin), User.authenticate('quentin', 'test')
-  end
-
-  def test_should_set_remember_token
-    users(:quentin).remember_me
-    assert_not_nil users(:quentin).remember_token
-    assert_not_nil users(:quentin).remember_token_expires_at
-  end
-
-  def test_should_unset_remember_token
-    users(:quentin).remember_me
-    assert_not_nil users(:quentin).remember_token
-    users(:quentin).forget_me
-    assert_nil users(:quentin).remember_token
-  end
-
-  def test_should_remember_me_for_one_week
-    before = 1.week.from_now.utc
-    users(:quentin).remember_me_for 1.week
-    after = 1.week.from_now.utc
-    assert_not_nil users(:quentin).remember_token
-    assert_not_nil users(:quentin).remember_token_expires_at
-    assert users(:quentin).remember_token_expires_at.between?(before, after)
-  end
-
-  def test_should_remember_me_until_one_week
-    time = 1.week.from_now.utc
-    users(:quentin).remember_me_until time
-    assert_not_nil users(:quentin).remember_token
-    assert_not_nil users(:quentin).remember_token_expires_at
-    assert_equal users(:quentin).remember_token_expires_at, time
-  end
-
-  def test_should_remember_me_default_two_weeks
-    before = 2.weeks.from_now.utc
-    users(:quentin).remember_me
-    after = 2.weeks.from_now.utc
-    assert_not_nil users(:quentin).remember_token
-    assert_not_nil users(:quentin).remember_token_expires_at
-    assert users(:quentin).remember_token_expires_at.between?(before, after)
-  end
-
-protected
-  def create_user(options = {})
-    record = User.new({ :login => 'quire', :email => 'quire@example.com', :password => 'quire', :password_confirmation => 'quire' }.merge(options))
-    record.save
-    record
+    user.password = user.password_confirmation = "123456789012"
+    assert user.valid?
   end
 end

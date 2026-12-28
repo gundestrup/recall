@@ -1,0 +1,56 @@
+<% content_for :title, t(".title") %>
+
+<div class="container is-max-widescreen">
+  <div class="level">
+    <div class="level-left">
+      <div>
+        <h1 class="title is-2 is-flex is-align-items-center">
+          <%= icon_tag(:category, class: "has-text-info mr-2") %>
+          <span><%= t(".heading") %></span>
+        </h1>
+        <p class="subtitle"><%= t(".subtitle") %></p>
+      </div>
+    </div>
+    <% if can?(:create, CategoryType) %>
+      <div class="level-right">
+        <%= action_button(:add, t(".new_category_type"), new_category_type_path) %>
+      </div>
+    <% end %>
+  </div>
+
+  <% realtime_streams_for(CategoryType).each do |stream| %>
+    <%= turbo_stream_from stream %>
+  <% end %>
+
+  <%= render "shared/search_form", search_url: category_types_path, placeholder: t(".search_placeholder") %>
+
+  <% if @category_types.empty? %>
+    <div class="notification is-info is-light">
+      <p class="title is-5"><%= t(".empty_heading") %></p>
+      <p><%= t(".empty_body") %></p>
+      <% if can?(:create, CategoryType) %>
+        <%= action_button(:add, t(".create_category_type"), new_category_type_path, class: "mt-4") %>
+      <% end %>
+    </div>
+  <% else %>
+    <div class="box p-0">
+      <div class="table-container">
+        <table class="table is-fullwidth is-striped is-hoverable mb-0">
+          <thead>
+            <tr>
+              <th><%= t(".headers.name") %></th>
+              <th><%= t(".headers.categories") %></th>
+              <th><%= t(".headers.status") %></th>
+              <th><span class="is-sr-only"><%= t(".headers.actions") %></span></th>
+            </tr>
+          </thead>
+          <tbody id="category-types-list">
+            <%= render partial: "category_types/category_type_row", collection: @category_types, as: :category_type %>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  <% end %>
+
+  <%= render "shared/pagination", pagy: @pagy %>
+</div>

@@ -1,23 +1,78 @@
-quentin:
-  id: 1
-  login: quentin
-  email: quentin@example.com
-  title: miss
-  last_visit: <%= 2.days.ago.to_s :db %>
-  admin: 1
-  salt: 7e3041ebc2fc05a40c60028e2c4901a81035d3cd
-  crypted_password: 00742970dc9e6319f8019fd54864d3ea740f04b1 # test
-  #crypted_password: "ce2/iFrNtQ8=\n" # quentin, use only if you're using 2-way encryption
-  created_at: <%= 5.days.ago.to_s :db %>
-  # activated_at: <%= 5.days.ago.to_s :db %> # only if you're activating new signups
-aaron:
-  id: 2
-  login: aaron
-  email: aaron@example.com
-  title: mister
-  last_visit: <%= 1.days.ago.to_s :db %>
-  admin: 0
-  salt: 7e3041ebc2fc05a40c60028e2c4901a81035d3cd
-  crypted_password: 00742970dc9e6319f8019fd54864d3ea740f04b1 # test
-  # activation_code: aaronscode # only if you're activating new signups
-  created_at: <%= 1.days.ago.to_s :db %>
+# == Schema Information
+#
+# Table name: users
+# Database name: primary
+#
+#  id                        :integer          not null, primary key
+#  admin                     :boolean          default(FALSE)
+#  cards_count               :integer          default(0), not null
+#  confirmation_sent_at      :datetime
+#  confirmation_token        :string
+#  confirmed_at              :datetime
+#  consumed_timestep         :integer
+#  current_sign_in_at        :datetime
+#  current_sign_in_ip        :string
+#  email                     :string           not null
+#  encrypted_password        :string           default(""), not null
+#  failed_attempts           :integer          default(0), not null
+#  last_sign_in_at           :datetime
+#  last_sign_in_ip           :string
+#  locale                    :string
+#  locked_at                 :datetime
+#  name                      :string           not null
+#  otp_backup_codes          :text
+#  otp_required_for_login    :boolean          default(FALSE), not null
+#  otp_secret                :string
+#  piles_count               :integer          default(0), not null
+#  provider                  :string
+#  remember_created_at       :datetime
+#  remember_token            :string
+#  remember_token_expires_at :datetime
+#  reset_password_sent_at    :datetime
+#  reset_password_token      :string
+#  sign_in_count             :integer          default(0), not null
+#  slug                      :string
+#  title                     :string           not null
+#  uid                       :string
+#  unconfirmed_email         :string
+#  unlock_token              :string
+#  created_at                :datetime
+#  updated_at                :datetime
+#
+# Indexes
+#
+#  index_users_on_cards_count           (cards_count)
+#  index_users_on_confirmation_token    (confirmation_token) UNIQUE
+#  index_users_on_email                 (email) UNIQUE
+#  index_users_on_piles_count           (piles_count)
+#  index_users_on_provider_and_uid      (provider,uid) UNIQUE
+#  index_users_on_reset_password_token  (reset_password_token) UNIQUE
+#  index_users_on_slug                  (slug) UNIQUE
+#  index_users_on_unlock_token          (unlock_token) UNIQUE
+#
+one:
+  name: Admin User
+  email: admin@example.com
+  title: Dr
+  slug: admin-user
+  admin: true
+  encrypted_password: <%= Devise::Encryptor.digest(User, "password1234") %>
+  confirmed_at: <%= Time.zone.parse("2020-01-01") %>
+
+two:
+  name: Study User
+  email: user@example.com
+  title: Student
+  slug: study-user
+  admin: false
+  encrypted_password: <%= Devise::Encryptor.digest(User, "password1234") %>
+  confirmed_at: <%= Time.zone.parse("2020-01-01") %>
+
+three:
+  name: Other User
+  email: other@example.com
+  title: Student
+  slug: other-user
+  admin: false
+  encrypted_password: <%= Devise::Encryptor.digest(User, "password1234") %>
+  confirmed_at: <%= Time.zone.parse("2020-01-01") %>

@@ -1,0 +1,53 @@
+<tr id="user_row_<%= user.id %>">
+  <td>
+    <div class="is-flex is-align-items-center">
+      <%= icon_tag(:account, class: "is-small has-text-info mr-2") %>
+      <div>
+        <strong><%= link_to user.display_name, admin_user_path(user) %></strong>
+        <p class="is-size-7 has-text-grey"><%= user.email %></p>
+      </div>
+    </div>
+  </td>
+  <td>
+    <span class="tag <%= user.admin? ? "is-danger is-light" : "is-light" %>">
+      <%= user.admin? ? t(".admin") : t(".user") %>
+    </span>
+  </td>
+  <td>
+    <span class="tag <%= user.confirmed? ? "is-success is-light" : "is-warning is-light" %>">
+      <%= user.confirmed? ? t(".activated") : t(".not_activated") %>
+    </span>
+  </td>
+  <td>
+    <div class="tags">
+      <span class="tag is-light count-tag" title="<%= t("counts.piles", count: user.piles_count) %>">
+        <%= icon_tag(:pile, class: "is-small") %>
+        <span><%= user.piles_count %></span>
+      </span>
+      <span class="tag is-light count-tag" title="<%= t("counts.cards", count: user.cards_count) %>">
+        <%= icon_tag(:cards, class: "is-small") %>
+        <span><%= user.cards_count %></span>
+      </span>
+    </div>
+  </td>
+  <td><%= user.last_sign_in_at ? l(user.last_sign_in_at, format: :short) : t(".never") %></td>
+  <td><%= l(user.created_at, format: :short) %></td>
+  <td>
+    <div class="buttons is-right are-small mb-0">
+      <% if !user.admin? || user != current_user %>
+        <% confirm_message = user.admin? ? t(".remove_admin_confirm", email: user.email) : t(".make_admin_confirm", email: user.email) %>
+        <%= action_icon_button(:admin, toggle_admin_admin_user_path(user), size: :xs,
+                               title: confirm_message,
+                               method: :patch, confirm: confirm_message,
+                               data: { turbo_stream: true }) %>
+      <% end %>
+
+      <% if user != current_user %>
+        <%= action_icon_button(:delete, admin_user_path(user), size: :xs,
+                               title: t(".delete_user_title", email: user.email),
+                               method: :delete, confirm: t(".delete_user_confirm", email: user.email),
+                               data: { turbo_stream: true }) %>
+      <% end %>
+    </div>
+  </td>
+</tr>

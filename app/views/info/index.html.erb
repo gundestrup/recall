@@ -1,50 +1,66 @@
-<h1><%=t :Welcome_to_ReCALL %></h1>
-<p>Use the menu to signup, and then navigate,<br/>
-    via search -> List to find piles in a category</p>
-<p>To find card to learn click here</p>
-<%= link_to '<img src="/images/buttons/Search.png" width="100" height="36" alt="Search" />',:controller => 'search' %><br />
-<p class="boxsmall">
-<b><big><font color = "red" >
-    Please note, ReCALL is in beta mode.<br />
-    Beta means, work in progress.<br/>
-    If you find a problem/error,<br/>
-    so please contact the webmaster via mail<br />
- <a href="mailto:webmaster (AT) mednote (DOT) dk"><img
-        src="/images/webmasterATmednoteDK_r.png" alt="Webmaster e-mail" height="21" width="220" /></a>
-</font></big></b><br/>
-    </p>
-<table class="box" align="right">
-    <tr>
-        <td>
-            <b>Most popular piles</b>
-        </td>
-    </tr>
-    <% for pile in @popular_pile %>
-        <tr>
-            <td>
-                <%= link_to pile.name, :controller => "piles", :action => 'show', :id => pile.id %>(<%= pile.popularity %>)
-                <br/>
-                <small>(<%=  pile.category.name %>)</small>
-            </td>
-        </tr>
+<% content_for :title, t(".title") %>
 
+<section class="hero is-primary is-small mb-5">
+  <div class="hero-body">
+    <h1 class="title"><%= t(".welcome") %></h1>
+    <p class="subtitle"><%= t(".subtitle") %></p>
+    <div class="buttons">
+      <%= action_button(:search, t(".search_piles"), search_index_path, color: "is-light") %>
+      <%= action_button(:category, t(".browse_categories"), categories_path, color: "is-dark is-outlined") %>
+    </div>
+  </div>
+</section>
 
+<div class="columns is-multiline">
+  <div class="column is-half">
+    <div class="card">
+      <header class="card-header">
+        <h2 class="card-header-title"><%= t(".most_popular_piles") %></h2>
+      </header>
+      <div class="card-content">
+        <% if @popular_piles.present? %>
+          <div class="content">
+            <% @popular_piles.each do |pile| %>
+              <div class="is-flex is-justify-content-space-between is-align-items-center py-2">
+                <div>
+                  <%= link_to pile.name, category_pile_path(pile.category, pile), class: "has-text-weight-semibold" %>
+                  <br>
+                  <small><%= pile.category.name %></small>
+                </div>
+                <span class="tag is-primary is-light"><%= t("counts.uses", count: pile.popularity) %></span>
+              </div>
+            <% end %>
+          </div>
+        <% else %>
+          <p><%= t(".no_popular_piles") %></p>
+        <% end %>
+      </div>
+    </div>
+  </div>
 
-    <% end %>
-</table>
-<table border="0" class="box">
-    <tr>
-        <td>
-            <b>Newest Piles</b>
-        </td>
-    </tr>
-<% for pile in @latest_pile %>
-<tr>
-    <td>
-        <%= link_to pile.name, :controller => "piles", :action => 'show', :id => pile %>(<%= Card.count(:all, :conditions => ["pile_id = ?", pile.id]) %>)
-        <br/>
-        <small>(<%=  pile.category.name %>)</small>
-    </td>
-</tr>
-<% end %>
-</table>
+  <div class="column is-half">
+    <div class="card">
+      <header class="card-header">
+        <h2 class="card-header-title"><%= t(".newest_piles") %></h2>
+      </header>
+      <div class="card-content">
+        <% if @latest_piles.present? %>
+          <div class="content">
+            <% @latest_piles.each do |pile| %>
+              <div class="is-flex is-justify-content-space-between is-align-items-center py-2">
+                <div>
+                  <%= link_to pile.name, category_pile_path(pile.category, pile), class: "has-text-weight-semibold" %>
+                  <br>
+                  <small><%= pile.category.name %></small>
+                </div>
+                <span class="tag is-link is-light"><%= t("counts.cards", count: pile.cards_count) %></span>
+              </div>
+            <% end %>
+          </div>
+        <% else %>
+          <p><%= t(".no_latest_piles") %></p>
+        <% end %>
+      </div>
+    </div>
+  </div>
+</div>

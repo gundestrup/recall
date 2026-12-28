@@ -1,0 +1,28 @@
+# One container. The SQLite database files (primary, cache, queue, cable) live in ./storage, which is mounted
+# as a volume and must survive deploys. Back it up with `sqlite3 storage/recall_production.sqlite3 ".backup <file>"`
+# or a tool such as Litestream; copying the file while the app writes is not safe.
+services:
+  app:
+    build: .
+    ports:
+      - "${HTTP_PORT:-3000}:3000"
+    environment:
+      - RAILS_ENV=production
+      - APP_HOST=${APP_HOST:-irecall.dk}
+      - ALLOWED_HOSTS=${ALLOWED_HOSTS:-}
+      - APP_PROTOCOL=${APP_PROTOCOL:-https}
+      - SECRET_KEY_BASE=${SECRET_KEY_BASE}
+      # Sign-up needs a working mail server: accounts are confirmed by email
+      - DEFAULT_FROM_EMAIL=${DEFAULT_FROM_EMAIL:-no-reply@irecall.dk}
+      - SMTP_ADDRESS=${SMTP_ADDRESS:-}
+      - SMTP_PORT=${SMTP_PORT:-587}
+      - SMTP_DOMAIN=${SMTP_DOMAIN:-}
+      - SMTP_USERNAME=${SMTP_USERNAME:-}
+      - SMTP_PASSWORD=${SMTP_PASSWORD:-}
+      # Solid Queue runs inside Puma
+      - SOLID_QUEUE_IN_PUMA=${SOLID_QUEUE_IN_PUMA:-true}
+    volumes:
+      - ./storage:/rails/storage
+      - ./log:/rails/log
+      - ./backups:/backups
+    restart: unless-stopped

@@ -1,98 +1,91 @@
+<!-- Generated from docs/templates/index.md.erb. Edit the template, then run `make update-readmes`. -->
+
 # Documentation Index
 
-Welcome to the recall documentation center! This directory contains comprehensive documentation for all aspects of the application.
+Welcome to the recall documentation center! This directory contains documentation for all aspects of the application.
 
 ## 📚 Documentation Structure
 
 ### 🔧 Development & Setup
-- [**Testing Documentation**](testing.md) - Comprehensive test coverage and testing strategies
-- [**Development Guide**](../README.development.md) - Local development setup and workflow
-- [**Gems & Dependencies**](gems.md) - Key Ruby gems and their usage
-- [**Helper Methods**](helpers.md) - Application helper methods and utilities
-- [**Icon System**](icon.md) - Icon usage guidelines and implementation
-- [**Stimulus Framework**](stimulus.md) - JavaScript framework documentation
-- [**Template System**](template.md) - Documentation template system guide
+
+- [**Testing Documentation**](tests.md) — test workflow, isolation, coverage and current results
+- [**Development Guide**](../README.development.md) — local development setup and workflow
+- [**Gems & Dependencies**](gems.md) — key Ruby gems and versions
+- [**Helper Methods**](helpers.md) — application helper methods and utilities
+- [**Icon System**](icon.md) — Lucide icon usage and configuration
+- [**Stimulus Framework**](stimulus.md) — Stimulus controllers
+- [**Statistics**](statistics.md) — site statistics and how they are cached
+- [**Template System**](template.md) — documentation template system guide
+- [**Binstubs & Rake Tasks**](scripts-and-tasks.md) — binstubs and Rake tasks
 
 ### ⚙️ Configuration & Deployment
-- [**Environment Configuration**](configuration.md) - All environment variables and setup instructions
-- [**Database Backup Guide**](backup.md) - Database backup management and administration
+
+- [**Environment Configuration**](configuration.md) — environment variables and setup
+- [**Database**](database.md) — SQLite, FTS5, schema and seeds
+- [**Solid Queue Configuration**](solid-queue.md) — background jobs
+- [**Caching**](caching.md) — HTTP, fragment and low-level caching rules
+- [**Database Backup Guide**](backup.md) — SQLite backup, restore and copying data
 
 ### 🔐 Security & Quality
-- [**Authentication Guide**](authentication.md) - User authentication and authorization systems
-- [**Code Quality & Security**](quality.md) - Code quality standards and security practices
-- [**Test Statistics**](statistics.md) - Test coverage and performance statistics
+
+- [**Authentication Guide**](authentication.md) — Devise, CanCanCan, rate limiting and health endpoint security
+- [**Import/Export Authorization**](import-export-authorization.md) — export and import permissions
+- [**Code Quality & Security**](quality.md) — quality tools, standards and CI checks
+- [**Security Policy**](../SECURITY.md) — reporting and security policies
 
 ### 📖 Additional Resources
-- [**Security Policy**](../SECURITY.md) - Security reporting and policies
-- [**Contributing Guide**](../CONTRIBUTING.md) - How to contribute to the project
-- [**License**](../LICENSE) - AGPL-3.0-or-later
+
+- [**Contributing Guide**](../CONTRIBUTING.md) — how to contribute to the project
+- **Decision Records** — why things are the way they are
+  - [Gems, sitemap, rate limits and SQLite](decisions/2026-12-gems-sitemap-rate-limit.md)
+  - [Spaced repetition with FSRS](decisions/2026-12-spaced-repetition-fsrs.md)
+  - [Agent skills and documentation](decisions/2026-12-agent-skills-and-documentation.md)
+- [**Changelog**](../CHANGELOG.md) — what has changed
+- [**TODO**](../README.todo.md) — planned work
+- [**Main README**](../README.md) — project overview
+- [**License**](../LICENSE) — AGPL-3.0-or-later
 
 ## 🚀 Quick Navigation
 
 ### For New Users
-1. Start with the [main README](../README.md) for project overview
-2. Check [Development Guide](../README.development.md) for setup instructions
+
+1. Start with the [main README](../README.md) for the project overview
+2. Check the [Development Guide](../README.development.md) for setup instructions
 3. Review [Environment Configuration](configuration.md) for configuration
 
 ### For Developers
-1. [Testing Documentation](testing.md) - Testing strategies and coverage
-2. [Code Quality & Security](quality.md) - Development standards
-3. [Authentication Guide](authentication.md) - User management
+
+1. [Testing Documentation](tests.md) — testing workflow and coverage
+2. [Code Quality & Security](quality.md) — development standards
+3. [Authentication Guide](authentication.md) — user management and authorization
+4. [Database](database.md) — SQLite and search
 
 ### For System Administrators
-1. [Environment Configuration](configuration.md) - Production setup
-2. [Database Backup Guide](backup.md) - Backup and recovery
-3. [Security Policy](../SECURITY.md) - Security procedures
 
-## 📋 Documentation Overview
-
-| Document | Audience | Purpose |
-|----------|----------|---------|
-| **[Testing](testing.md)** | Developers | Test coverage and strategies |
-| **[Configuration](configuration.md)** | All | Environment variables setup |
-| **[Backup](backup.md)** | Admins | Database backup management |
-| **[Authentication](authentication.md)** | Developers | User auth systems |
-| **[Quality](quality.md)** | Developers | Code standards |
-| **[Statistics](statistics.md)** | All | Test metrics and coverage |
-| **[Gems](gems.md)** | Developers | Ruby gems documentation |
-| **[Helpers](helpers.md)** | Developers | Helper methods guide |
-| **[Icons](icon.md)** | Developers | Icon system usage |
-| **[Stimulus](stimulus.md)** | Developers | JavaScript framework |
-| **[Template System](template.md)** | Developers | Documentation templates |
-
-## 🔍 Finding Information
-
-**By Topic:**
-- **Setup**: Development Guide → Environment Configuration
-- **Testing**: Testing Documentation → Test Statistics
-- **Security**: Authentication Guide → Code Quality & Security
-- **Database**: Database Backup Guide → Environment Configuration
-
-**By Role:**
-- **New Developer**: Main README → Development Guide → Testing Documentation
-- **System Admin**: Environment Configuration → Database Backup Guide → Security Policy
-- **Contributor**: Contributing Guide → Code Quality & Security → Testing Documentation
+1. [Environment Configuration](configuration.md) — production setup
+2. [Database Backup Guide](backup.md) — backup and recovery
+3. [Solid Queue Configuration](solid-queue.md) — background jobs
+4. [Security Policy](../SECURITY.md) — security procedures
 
 ## 📝 Contributing to Documentation
 
 When contributing to documentation:
 
-1. **Use Clear Structure**: Follow the existing format and organization
-2. **Include Examples**: Provide code examples and practical use cases
-3. **Keep Updated**: Ensure documentation matches current implementation
-4. **Test Links**: Verify all internal links work correctly
-5. **Use Consistent Formatting**: Follow markdown conventions
+1. **Use clear structure**: follow the existing format and organization
+2. **Include examples**: provide code examples and practical use cases
+3. **Keep updated**: ensure documentation matches the current implementation
+4. **Test links**: verify all internal links work correctly
+5. **Use consistent formatting**: follow markdown conventions
+6. **Update templates**: docs generated from `docs/templates/` must be changed in the template, then regenerated with `make update-readmes`
 
 ## 🆘 Getting Help
 
-If you need help with the application:
-
-1. **Check Documentation**: Start with the relevant guide above
-2. **Search Issues**: Look for existing GitHub issues
-3. **Create Issue**: Open a new issue with detailed description
-4. **Contact Maintainers**: Reach out to project maintainers
+1. **Check documentation**: start with the relevant guide above
+2. **Search issues**: look for existing GitHub issues
+3. **Create an issue**: open a new issue with a detailed description
+4. **Contact maintainers**: reach out to project maintainers
 
 ---
 
-*Last updated: September 21, 2026 at 06:08 AM UTC*
+*Last updated: December 28, 2026 at 11:18 PM UTC*
 *Application: recall*

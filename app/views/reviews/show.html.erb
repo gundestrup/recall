@@ -1,0 +1,35 @@
+<% content_for :title, t(".title") %>
+<% card = @review_queue.next_card %>
+<% back_path = user_path(current_user) %>
+
+<div data-controller="card-reveal keyboard-navigation"
+     data-action="keydown@document->card-reveal#handleKeydown keydown@document->keyboard-navigation#handleKeydown"
+     data-keyboard-navigation-up-url-value="<%= back_path %>">
+  <div class="level">
+    <div class="level-left">
+      <div>
+        <h1 class="title is-3 is-flex is-align-items-center">
+          <%= icon_tag(:learn, class: "has-text-info mr-2") %>
+          <span><%= t(".heading") %></span>
+        </h1>
+        <% if card %>
+          <p class="subtitle is-6"><%= link_to card.pile.name, category_pile_path(card.pile.category, card.pile) %></p>
+        <% end %>
+      </div>
+    </div>
+    <div class="level-right">
+      <span class="tag is-light"><%= t("piles.study.due_count", count: @review_queue.due_count) %></span>
+    </div>
+  </div>
+
+  <% if card %>
+    <%= render "piles/learning_card", card: card, keyboard_help: t("card_reviews.form.keyboard_help_html") %>
+    <%= render "card_reviews/form", card: card, return_params: { return_to: "review" } %>
+  <% else %>
+    <%= render "card_reviews/done", queue: @review_queue, message: @review_queue.next_review_at ? t(".done") : t(".not_started") %>
+  <% end %>
+
+  <div class="buttons mt-4">
+    <%= action_button(:back, t("users.learning.heading"), back_path) %>
+  </div>
+</div>

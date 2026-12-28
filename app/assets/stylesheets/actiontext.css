@@ -1,0 +1,77 @@
+/* Loaded after trix.css, the default styles that come with the Trix gem. */
+
+/*
+ * We need to override trix.css’s image gallery styles to accommodate the
+ * <action-text-attachment> element we wrap around attachments. Otherwise,
+ * images in galleries will be squished by the max-width: 33%; rule.
+*/
+.trix-content .attachment-gallery > action-text-attachment,
+.trix-content .attachment-gallery > .attachment {
+  flex: 1 0 33%;
+  padding: 0 0.5em;
+  max-width: 33%;
+}
+
+.trix-content .attachment-gallery.attachment-gallery--2 > action-text-attachment,
+.trix-content .attachment-gallery.attachment-gallery--2 > .attachment, .trix-content .attachment-gallery.attachment-gallery--4 > action-text-attachment,
+.trix-content .attachment-gallery.attachment-gallery--4 > .attachment {
+  flex-basis: 50%;
+  max-width: 50%;
+}
+
+.trix-content action-text-attachment .attachment {
+  padding: 0 !important;
+  max-width: 100% !important;
+}
+
+/* Custom styling for limited toolbar */
+trix-editor {
+  border: 1px solid var(--bulma-border);
+  border-radius: var(--bulma-radius);
+  min-height: 120px;
+  font-family: var(--bulma-family-primary);
+}
+
+trix-toolbar .trix-button-group {
+  border: 1px solid var(--bulma-border);
+  border-radius: var(--bulma-radius);
+  background: var(--bulma-scheme-main);
+}
+
+trix-toolbar .trix-button {
+  border-right: 1px solid var(--bulma-border);
+  color: var(--bulma-text);
+  font-weight: 500;
+}
+
+trix-toolbar .trix-button:hover {
+  background: var(--bulma-scheme-main-bis);
+  color: var(--bulma-text-strong);
+}
+
+trix-toolbar .trix-button.trix-active {
+  background: var(--bulma-info);
+  color: var(--bulma-info-invert);
+}
+
+/* Style the remaining buttons better */
+trix-toolbar .trix-button--icon-bold::before,
+trix-toolbar .trix-button--icon-italic::before,
+trix-toolbar .trix-button--icon-bullet-list::before,
+trix-toolbar .trix-button--icon-heading-1::before {
+  opacity: 0.7;
+}
+
+trix-toolbar .trix-button:hover .trix-button--icon-bold::before,
+trix-toolbar .trix-button:hover .trix-button--icon-italic::before,
+trix-toolbar .trix-button:hover .trix-button--icon-bullet-list::before,
+trix-toolbar .trix-button:hover .trix-button--icon-heading-1::before {
+  opacity: 1;
+}
+
+trix-toolbar .trix-button.trix-active .trix-button--icon-bold::before,
+trix-toolbar .trix-button.trix-active .trix-button--icon-italic::before,
+trix-toolbar .trix-button.trix-active .trix-button--icon-bullet-list::before,
+trix-toolbar .trix-button.trix-active .trix-button--icon-heading-1::before {
+  opacity: 1;
+}

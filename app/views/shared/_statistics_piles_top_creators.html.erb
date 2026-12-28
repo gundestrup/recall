@@ -1,0 +1,20 @@
+<div class="table-container">
+<table class="table is-fullwidth is-narrow">
+  <thead>
+    <tr>
+      <th><%= t(".rank") %></th>
+      <th><%= t(".creator") %></th>
+      <th><%= t(".popularity") %></th>
+    </tr>
+  </thead>
+  <tbody>
+    <% creators.each_with_index do |creator_data, index| %>
+      <tr>
+        <th scope="row"><span class="tag is-light"><%= index + 1 %></span></th>
+        <td><%= link_to creator_data[:user].display_name, admin_user_path(creator_data[:user]) %></td>
+        <td><%= number_with_delimiter(creator_data[:total_popularity]) %></td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
+</div>

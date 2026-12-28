@@ -1,0 +1,117 @@
+# RuboCop Configuration for Recall Application
+# 
+# This configuration uses rubocop-rails-omakase as a base, which provides
+# sensible defaults for Rails applications with a focus on readability.
+# See: https://github.com/rails/rubocop-rails-omakase
+
+inherit_gem: 
+  rubocop-rails-omakase: rubocop.yml
+
+# Required plugins for comprehensive Rails analysis
+plugins:
+  - rubocop-performance
+  - rubocop-rails
+
+# Omakase turns most of these off; they replace the separate performance tool.
+Performance:
+  Enabled: true
+
+# Global settings
+AllCops:
+  TargetRubyVersion: 3.4
+  TargetRailsVersion: 8.1
+  NewCops: enable
+  SuggestExtensions: false
+  
+  # Exclude generated and third-party files
+  Exclude:
+    - 'db/schema.rb'
+    - 'db/migrate/**/*'
+    - 'db/error_dashboard_migrate/**/*'
+    - 'bin/**/*'
+    - 'vendor/**/*'
+    - 'node_modules/**/*'
+    - 'tmp/**/*'
+    - 'log/**/*'
+    - 'public/**/*'
+    - 'config/environments/**/*'
+    - 'config/initializers/devise.rb'
+    - 'config/puma.rb'
+
+# Project-specific overrides
+# These override omakase defaults for project-specific needs
+
+# Metrics: Allow slightly longer methods for complex Rails actions
+Metrics/MethodLength:
+  Max: 25  # Omakase default is 15, but Rails controllers sometimes need more
+  Exclude:
+    - 'db/seeds/**/*'
+    - 'lib/tasks/**/*'
+
+# Metrics: Allow longer blocks for Rails DSL (routes, migrations, etc.)
+Metrics/BlockLength:
+  Exclude:
+    - 'config/routes.rb'
+    - 'config/environments/**/*'
+    - 'db/seeds/**/*'
+    - 'lib/tasks/**/*'
+    - 'test/**/*'
+    - 'spec/**/*'
+
+# Metrics: Allow more complex classes for controllers and models
+Metrics/ClassLength:
+  Max: 150
+  Exclude:
+    - 'test/**/*'
+    - 'spec/**/*'
+
+# Style: Allow both single and double quotes (Rails convention)
+Style/StringLiterals:
+  Enabled: false
+
+# Style: Allow trailing commas in multiline arrays/hashes (better diffs)
+Style/TrailingCommaInArrayLiteral:
+  EnforcedStyleForMultiline: comma
+
+Style/TrailingCommaInHashLiteral:
+  EnforcedStyleForMultiline: comma
+
+# Layout: Allow longer lines for readability (omakase uses 120)
+Layout/LineLength:
+  Max: 120
+  Exclude:
+    - 'config/routes.rb'
+    - 'db/migrate/**/*'
+
+# Rails: Ensure Rails-specific best practices
+Rails/UnknownEnv:
+  Environments:
+    - development
+    - test
+    - production
+    - test_upgrade  # Custom environment for migration testing
+
+# Rails: Allow dynamic find_by methods (Rails convention)
+Rails/DynamicFindBy:
+  Enabled: false
+
+# Rails: Allow has_and_belongs_to_many (sometimes appropriate)
+Rails/HasAndBelongsToMany:
+  Enabled: false
+
+# Performance: Ensure performance cops are enabled
+Performance/Casecmp:
+  Enabled: true
+
+Performance/StringInclude:
+  Enabled: true
+
+# Naming: Allow longer variable names for clarity
+Naming/VariableNumber:
+  Enabled: false
+
+# Documentation: Don't require documentation for every class (too strict)
+Style/Documentation:
+  Enabled: false
+
+# Custom overrides can be added below as needed by the team

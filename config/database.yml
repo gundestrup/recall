@@ -1,0 +1,60 @@
+# SQLite. The files live in storage/, which must survive deploys (mount it as a volume).
+# Production keeps the Solid Cache, Queue and Cable tables in their own files, so their writes
+# never wait for the application's.
+default: &default
+  adapter: sqlite3
+  max_connections: <%= ENV["RAILS_MAX_THREADS"].to_i.then { |count| count.positive? ? count : 5 } %>
+  timeout: 5000
+
+development:
+  primary:
+    <<: *default
+    database: storage/recall_development.sqlite3
+  queue:
+    <<: *default
+    database: storage/recall_development_queue.sqlite3
+    migrations_paths: db/queue_migrate
+    schema_dump: queue_schema.rb
+  error_dashboard:
+    <<: *default
+    database: storage/recall_development_errors.sqlite3
+    migrations_paths: db/error_dashboard_migrate
+    schema_dump: error_dashboard_schema.rb
+
+# Warning: The database defined as "test" will be erased and
+# re-generated from the schema when you run "rake".
+# Do not set this db to the same as development or production.
+test:
+  primary:
+    <<: *default
+    database: storage/recall_test.sqlite3
+  error_dashboard:
+    <<: *default
+    database: storage/recall_test_errors.sqlite3
+    migrations_paths: db/error_dashboard_migrate
+    schema_dump: error_dashboard_schema.rb
+
+production:
+  primary:
+    <<: *default
+    database: <%= ENV.fetch("DATABASE_PATH") { "storage/recall_production.sqlite3" } %>
+  cache:
+    <<: *default
+    database: storage/recall_production_cache.sqlite3
+    migrations_paths: db/cache_migrate
+    schema_dump: cache_schema.rb
+  queue:
+    <<: *default
+    database: storage/recall_production_queue.sqlite3
+    migrations_paths: db/queue_migrate
+    schema_dump: queue_schema.rb
+  cable:
+    <<: *default
+    database: storage/recall_production_cable.sqlite3
+    migrations_paths: db/cable_migrate
+    schema_dump: cable_schema.rb
+  error_dashboard:
+    <<: *default
+    database: storage/recall_production_errors.sqlite3
+    migrations_paths: db/error_dashboard_migrate
+    schema_dump: error_dashboard_schema.rb

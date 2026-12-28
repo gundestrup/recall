@@ -1,0 +1,65 @@
+name: Release
+
+# Pushing a tag such as v1.2.0 publishes that release: see Releases in CONTRIBUTING.md.
+on:
+  push:
+    tags: ["v[0-9]+.[0-9]+.[0-9]+"]
+
+permissions:
+  contents: read
+
+jobs:
+  version:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0 # to know what is on the default branch
+
+      - name: The tag, VERSION and the changelog agree
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          if [ "$(cat VERSION)" != "$version" ]; then
+            echo "::error::VERSION is $(cat VERSION), but the tag is $GITHUB_REF_NAME"; exit 1
+          fi
+          if ! grep -qE "^## \[${version//./\\.}\] - [0-9]{4}-[0-9]{2}-[0-9]{2}$" CHANGELOG.md; then
+            echo "::error::CHANGELOG.md has no dated heading for $version"; exit 1
+          fi
+
+      - name: The tag is on the default branch
+        env:
+          BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          if ! git merge-base --is-ancestor HEAD "origin/$BRANCH"; then
+            echo "::error::$GITHUB_REF_NAME is not on $BRANCH"; exit 1
+          fi
+
+  ci:
+    needs: version
+    uses: ./.github/workflows/ci.yml
+    secrets: inherit # the Codecov token
+
+  publish:
+    needs: ci
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      # Links to files in the repository need a full address in the notes.
+      - name: Take the notes from the changelog
+        run: |
+          awk -v heading="## [${GITHUB_REF_NAME#v}] - " '
+            /^## \[/ { wanted = index($0, heading) == 1; next }
+            /^\[[^]]+\]: / { wanted = 0 }
+            wanted' CHANGELOG.md |
+            sed -E "s~\]\(([^)#:]+(#[^)]*)?)\)~](https://github.com/$GITHUB_REPOSITORY/blob/$GITHUB_REF_NAME/\1)~g" > "$RUNNER_TEMP/notes.md"
+          cat "$RUNNER_TEMP/notes.md"
+
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" --verify-tag --title "Recall ${GITHUB_REF_NAME#v}" \
+            --notes-file "$RUNNER_TEMP/notes.md"

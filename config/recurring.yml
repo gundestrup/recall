@@ -1,0 +1,29 @@
+# examples:
+#   periodic_cleanup:
+#     class: CleanSoftDeletedRecordsJob
+#     queue: background
+#     args: [ 1000, { batch_size: 500 } ]
+#     schedule: every hour
+#   periodic_cleanup_with_command:
+#     command: "SoftDeletedRecord.due.delete_all"
+#     priority: 2
+#     schedule: at 5am every day
+
+production:
+  clear_solid_queue_finished_jobs:
+    command: "SolidQueue::Job.clear_finished_in_batches(sleep_between_batches: 0.3)"
+    schedule: every hour at minute 12
+  delete_unconfirmed_accounts:
+    command: "User.delete_unconfirmed"
+    schedule: every day at 3:30am
+  delete_old_errors:
+    class: RailsErrorDashboard::RetentionCleanupJob
+    schedule: every day at 3:45am
+  # SQLite picks better indexes when it has statistics about the tables.
+  update_query_statistics:
+    command: "ActiveRecord::Base.with_connection { |connection| connection.execute('PRAGMA optimize=0x10002') }"
+    schedule: every day at 4am
+  # Refits FSRS-6 weights to each user's review history once they have enough of it.
+  fit_fsrs_parameters:
+    class: FitFsrsParametersJob
+    schedule: every Sunday at 4:30am

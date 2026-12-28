@@ -1,0 +1,30 @@
+<% content_for :title, t(".title") %>
+
+<h1 class="title is-2"><%= t(".heading") %></h1>
+
+<div class="content box">
+  <p><%= t(".intro") %></p>
+
+  <h2 class="title is-4"><%= t(".stored_heading") %></h2>
+  <ul>
+    <% [ "account", "sign_ins", "learning", "content", "logs", "errors", "old_site", ("turnstile" if Turnstile.enabled?) ].compact.each do |item| %>
+      <li><%= t(".#{item}") %></li>
+    <% end %>
+  </ul>
+
+  <h2 class="title is-4"><%= t(".cookies_heading") %></h2>
+  <p><%= t(".cookies") %></p>
+
+  <h2 class="title is-4"><%= t(".time_heading") %></h2>
+  <ul>
+    <li><%= t(".time_account") %></li>
+    <li><%= t(".time_unconfirmed", count: User::CONFIRMATION_DEADLINE.in_days.to_i) %></li>
+    <li><%= t(".time_backups") %></li>
+  </ul>
+
+  <h2 class="title is-4"><%= t(".delete_heading") %></h2>
+  <p><%= t(".delete") %></p>
+  <% if ENV["CONTACT_EMAIL"].present? %>
+    <p><%= t(".contact") %> <%= mail_to ENV["CONTACT_EMAIL"] %></p>
+  <% end %>
+</div>

@@ -1,0 +1,27 @@
+{
+  "ignored_warnings": [
+    {
+      "warning_type": "File Access",
+      "fingerprint": "3be79bc0be7e853ca1d50ce2d6e6b281142b77bf3783887f13028c5073973995",
+      "check_name": "SendFile",
+      "message": "Parameter value used in file name",
+      "file": "app/controllers/admin/admin_controller.rb",
+      "line": 358,
+      "code": "send_file(safe_log_path((params[:log_file] or \"development.log\")), :filename => ((params[:log_file] or \"development.log\")), :type => \"text/plain\", :disposition => \"attachment\")",
+      "confidence": "Weak",
+      "note": "False positive: safe_log_path only accepts a plain file name ending in .log that resolves to a file inside log/, and the page is for admins only."
+    },
+    {
+      "warning_type": "File Access",
+      "fingerprint": "6d69273be669f495b64463a8e5c7047e51e7b899f55670957c11c081cc81c16b",
+      "check_name": "FileAccess",
+      "message": "Parameter value used in file name",
+      "file": "app/controllers/admin/admin_controller.rb",
+      "line": 414,
+      "code": "File.delete(safe_log_path(params[:log_file]))",
+      "confidence": "Weak",
+      "note": "False positive: safe_log_path only accepts a plain file name ending in .log that resolves to a file inside log/, and the page is for admins only."
+    }
+  ],
+  "brakeman_version": "8.1.1"
+}

@@ -1,0 +1,26 @@
+<%# locals: (card:, keyboard_help:) -%>
+<div class="card learning-card">
+  <header class="card-header"><h2 class="card-header-title"><%= card.head %></h2></header>
+  <div class="card-content">
+    <div class="columns">
+      <div class="column">
+        <h3 class="title is-5"><%= t(".question") %></h3>
+        <div class="content trix-content"><%= card.front %></div>
+      </div>
+      <div class="column" data-card-reveal-target="answer">
+        <h3 class="title is-5"><%= t(".answer") %></h3>
+        <div class="content trix-content"><%= card.back %></div>
+        <% if card.note.present? %>
+          <p class="mt-4"><strong><%= t(".reference") %>:</strong> <%= card.note %></p>
+        <% end %>
+      </div>
+    </div>
+
+    <div class="has-text-centered" data-card-reveal-target="question">
+      <button type="button" class="button is-primary is-medium" data-action="card-reveal#show">
+        <%= icon_label(:reveal_answer, t(".reveal_answer")) %>
+      </button>
+      <p class="help mt-2"><%= keyboard_help %></p>
+    </div>
+  </div>
+</div>

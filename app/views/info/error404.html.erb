@@ -1,7 +1,13 @@
-<h1>Error 404</h1>
-Sorry you have tried to access the page "<%= params[:path] %>"<br/>
-<%= @referer %> <br/>
-<br/>
-The page does not exsist
+<% content_for :title, t(".title") %>
 
-If this was an error, please contact the webmaster
+<div class="box has-text-centered py-6">
+  <h1 class="title is-2"><%= t(".heading") %></h1>
+  <h2 class="subtitle"><%= t(".subtitle") %></h2>
+  <% if @missing_path.present? %>
+    <p><%= t(".missing_page_prefix") %> <code><%= @missing_path %></code> <%= t(".missing_page_suffix") %></p>
+  <% end %>
+  <div class="buttons is-centered">
+    <%= action_button(:home, t(".go_home"), root_path) %>
+    <%= action_button(:search, t(".search"), search_index_path, color: "is-link is-light") %>
+  </div>
+</div>

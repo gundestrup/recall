@@ -1,33 +1,51 @@
-<h1>Listing piles</h1>
-<% form_tag({:controller => controller.controller_name, :action => controller.action_name}, :method => 'get') do %>
-    <p>
-        <%= text_field_tag :search, params[:search] %>
-        <%= submit_tag "Search", :name => nil %>
-    </p>
+<% content_for :title, t(".title", category: @category.name) %>
+<%= realtime_streams(@category) %>
 
-<% end %>
-<%= link_to '<img src="/images/icons/edit_add.png" width="35" height="35" class="img" />', :action => 'new_pile' %>
-<table>
-	<tr>
-		<td>Name</td>
-      <% if logged_in? && current_user.admin? %>
-            <td>&nbsp;</td>
-            <td>&nbsp;</td>
-          <% end %>
-		<td>Created on</td>
-	</tr>
+<nav class="breadcrumb" aria-label="breadcrumbs">
+  <ul>
+    <li><%= link_to t("navigation.categories"), categories_path %></li>
+    <li><%= link_to @category.name, category_path(@category) %></li>
+    <li class="is-active"><a aria-current="page"><%= t("navigation.piles") %></a></li>
+  </ul>
+</nav>
 
-<% for pile in @piles %>
-  <tr>
-		<td><%= link_to pile.name, :action => 'show', :id => pile %></td>
-        <% if logged_in? && current_user.admin? %>
-            <td><%= link_to '<img src="/images/icons/edit.png" width="25" height="25" alt="Edit" class="img" />', :action => 'edit', :id => pile %></td>
-            <td><%= link_to '<img src="/images/icons/editdelete.png" width="25" height="25" alt="Destroy" class="img" />', { :action => 'destroy', :id => pile }, :confirm => 'Are you sure?', :method => :post %></td>
+<div class="level mb-5">
+  <div class="level-left">
+    <div>
+      <h1 class="title is-2 is-flex is-align-items-center">
+        <%= icon_tag(:pile, class: "has-text-info mr-2") %>
+        <span><%= t(".heading", category: @category.name) %></span>
+      </h1>
+      <p class="subtitle"><%= t(".subtitle") %></p>
+    </div>
+  </div>
+  <% if user_signed_in? && can?(:create, @category.piles.build) %>
+    <div class="level-right">
+      <%= action_button(:add, t(".new_pile"), new_category_pile_path(@category)) %>
+    </div>
+  <% end %>
+</div>
+
+<% if @piles.present? %>
+  <div class="table-container box">
+    <table class="table is-fullwidth is-striped is-hoverable">
+      <thead>
+        <tr>
+          <th><%= t(".headers.name") %></th>
+          <th><%= t(".headers.author") %></th>
+          <th><%= t(".headers.cards") %></th>
+          <th><%= t(".headers.usage") %></th>
+          <th><%= t(".headers.status") %></th>
+        </tr>
+      </thead>
+      <tbody id="piles-list">
+        <% @piles.each do |pile| %>
+          <%= render "piles/pile_row", pile: pile, can_update: can?(:update, pile) %>
         <% end %>
-		<td><%= pile.created_at %></td>
-	</tr>
+      </tbody>
+    </table>
+  </div>
+  <%= render "shared/pagination", pagy: @pagy %>
+<% else %>
+  <div class="notification is-info is-light"><%= t(".empty") %></div>
 <% end %>
-</table>
-
-<%= will_paginate @piles %>
-<br />

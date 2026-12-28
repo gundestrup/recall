@@ -1,0 +1,26 @@
+<% content_for :title, "#{@user.display_name} - #{t(".admin")}" %>
+
+<div class="container is-max-widescreen">
+  <nav class="breadcrumb" aria-label="breadcrumbs">
+    <ul>
+      <li><%= link_to t(".admin"), admin_root_path %></li>
+      <li><%= link_to t(".users"), admin_users_path %></li>
+      <li class="is-active"><a aria-current="page"><%= @user.display_name %></a></li>
+    </ul>
+  </nav>
+
+  <%= render layout: "shared/user_profile", locals: { user: @user } do %>
+    <% if !@user.admin? || @user != current_user %>
+      <% confirm_message = @user.admin? ? t("admin.users.user_row.remove_admin_confirm", email: @user.email) : t("admin.users.user_row.make_admin_confirm", email: @user.email) %>
+      <%= action_icon_button(:admin, toggle_admin_admin_user_path(@user), size: :xs,
+                             title: confirm_message,
+                             method: :patch, confirm: confirm_message) %>
+    <% end %>
+
+    <% if @user != current_user %>
+      <%= action_icon_button(:delete, admin_user_path(@user), size: :xs,
+                             title: t("admin.users.user_row.delete_user_title", email: @user.email),
+                             method: :delete, confirm: t("admin.users.user_row.delete_user_confirm", email: @user.email)) %>
+    <% end %>
+  <% end %>
+</div>

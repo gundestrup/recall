@@ -1,28 +1,61 @@
-ENV["RAILS_ENV"] = "test"
-require File.expand_path(File.dirname(__FILE__) + "/../config/environment")
-require 'test_help'
+# frozen_string_literal: true
+
+ENV["RAILS_ENV"] ||= "test"
+
+if ENV["COVERAGE"].nil? || ENV["COVERAGE"] == "1"
+  require "simplecov"
+
+  SimpleCov.start("rails") do
+    command_name "test-#{Process.pid}"
+    merge_timeout 86_400
+    enable_coverage :branch
+    # CI sends coverage.xml to Codecov.
+    if ENV["CI"]
+      require "simplecov-cobertura"
+      formatter SimpleCov::Formatter::MultiFormatter.new([ SimpleCov::Formatter::HTMLFormatter, SimpleCov::Formatter::CoberturaFormatter ])
+    end
+  end
+end
+
+require_relative "../config/environment"
+require "rails/test_help"
+require_relative "support/shared_test_helper"
+require_relative "support/swap_method_helper"
+
+# Fixtures are inserted with SQL, which skips the callbacks that keep the full-text indexes up to date. The indexes
+# are rebuilt each time a test class loads its fixtures (before the test transaction starts, so the rows persist).
+module RebuildSearchIndexesAfterFixtures
+  def load_fixtures(config)
+    loaded = super
+    %w[CategoryType Category Pile Card].each do |name|
+      model = name.constantize
+      model.connection.execute("DELETE FROM #{model.search_configuration.search_table_name}")
+      scope = model == Card ? model.includes(:rich_text_front, :rich_text_back) : model.all
+      scope.find_each(&:reindex)
+    end
+    loaded
+  end
+end
+ActiveRecord::TestFixtures.prepend(RebuildSearchIndexesAfterFixtures)
 
 class ActiveSupport::TestCase
-  # Transactional fixtures accelerate your tests by wrapping each test method
-  # in a transaction that's rolled back on completion.  This ensures that the
-  # test database remains unchanged so your fixtures don't have to be reloaded
-  # between every test method.  Fewer database queries means faster tests.
-  #
-  # Read Mike Clark's excellent walkthrough at
-  #   http://clarkware.com/cgi/blosxom/2005/10/24#Rails10FastTesting
-  #
-  # Every Active Record database supports transactions except MyISAM tables
-  # in MySQL.  Turn off transactional fixtures in this case; however, if you
-  # don't care one way or the other, switching from MyISAM to InnoDB tables
-  # is recommended.
-  self.use_transactional_fixtures = true
+  include SwapMethodHelper
 
-  # Instantiated fixtures are slow, but give you @david where otherwise you
-  # would need people(:david).  If you don't want to migrate your existing
-  # test cases which use the @david style and don't mind the speed hit (each
-  # instantiated fixtures translates to a database query per test method),
-  # then set this back to true.
-  self.use_instantiated_fixtures  = false
+  # One database per worker (recall_test.sqlite3_0, recall_test.sqlite3_1, ...). Set PARALLEL_WORKERS=1 to run in order.
+  parallelize(workers: ENV.fetch("PARALLEL_WORKERS", :number_of_processors).then { |n| n.is_a?(String) ? n.to_i : n })
 
-  # Add more helper methods to be used by all tests here...
+  parallelize_setup do |worker|
+    SimpleCov.command_name "test-worker-#{worker}" if defined?(SimpleCov)
+  end
+
+  parallelize_teardown do |_worker|
+    SimpleCov.result if defined?(SimpleCov)
+  end
+
+  # A request can switch the locale; it must not leak into the next test running in the same worker.
+  setup { I18n.locale = I18n.default_locale }
+  teardown { I18n.locale = I18n.default_locale }
+
+  fixtures :users, :roles, :user_roles, :categories, :category_types,
+    :piles, :cards, :user_preferences, :user_learnings, :"action_text/rich_texts"
 end

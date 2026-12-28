@@ -1,151 +1,1057 @@
---- 
+---
 en:
   Welcome_to_ReCALL: Welcome to ReCALL
-
-  activerecord: 
-    errors: 
-      messages: 
-        accepted: must be accepted
-        taken: has already been taken
-        not_a_number: is not a number
-        greater_than_or_equal_to: must be greater than or equal to {{count}}
-        blank: can't be blank
-        confirmation: doesn't match confirmation
-        exclusion: is reserved
-        less_than_or_equal_to: must be less than or equal to {{count}}
-        odd: must be odd
-        invalid: is invalid
-        too_short: is too short (minimum is {{count}} characters)
-        wrong_length: is the wrong length (should be {{count}} characters)
-        empty: can't be empty
-        less_than: must be less than {{count}}
-        too_long: is too long (maximum is {{count}} characters)
-        even: must be even
-        inclusion: is not included in the list
-        equal_to: must be equal to {{count}}
-        greater_than: must be greater than {{count}}
-      template: 
-        body: "There were problems with the following fields:"
-        header: 
-          one: 1 error prohibited this {{model}} from being saved
-          other: "{{count}} errors prohibited this {{model}} from being saved"
-      models: 
-  time: 
-    am: am
-    formats: 
-      default: "%a, %d %b %Y %H:%M:%S %z"
-      long: "%B %d, %Y %H:%M"
-      short: "%d %b %H:%M"
-    pm: pm
-  number: 
-    format: 
-      separator: .
-      delimiter: ","
-      precision: 3
-    human: 
-      format: 
-        delimiter: ""
-        precision: 1
-    precision: 
-      format: 
-        delimiter: ""
-    percentage: 
-      format: 
-        delimiter: ""
-    currency: 
-      format: 
-        format: "%u%n"
-        unit: $
-        separator: .
-        delimiter: ","
-        precision: 2
-  date: 
-    order: 
-    - :year
-    - :month
-    - :day
-    abbr_day_names: 
-    - Sun
-    - Mon
-    - Tue
-    - Wed
-    - Thu
-    - Fri
-    - Sat
-    formats: 
-      default: "%Y-%m-%d"
-      long: "%B %d, %Y"
-      short: "%b %d"
-    day_names: 
-    - Sunday
-    - Monday
-    - Tuesday
-    - Wednesday
-    - Thursday
-    - Friday
-    - Saturday
-    abbr_month_names: 
-    - 
-    - Jan
-    - Feb
-    - Mar
-    - Apr
-    - May
-    - Jun
-    - Jul
-    - Aug
-    - Sep
-    - Oct
-    - Nov
-    - Dec
-    month_names: 
-    - 
-    - January
-    - February
-    - March
-    - April
-    - May
-    - June
-    - July
-    - August
-    - September
-    - October
-    - November
-    - December
-  support: 
-    array: 
-      skip_last_comma: false
-      sentence_connector: and
-  datetime: 
-    distance_in_words: 
-      less_than_x_minutes: 
-        one: less than a minute
-        other: less than {{count}} minutes
-      x_days: 
-        one: 1 day
-        other: "{{count}} days"
-      x_minutes: 
-        one: 1 minute
-        other: "{{count}} minutes"
-      x_seconds: 
-        one: 1 second
-        other: "{{count}} seconds"
-      about_x_hours: 
-        one: about 1 hour
-        other: about {{count}} hours
-      less_than_x_seconds: 
-        one: less than 1 second
-        other: less than {{count}} seconds
-      x_months: 
-        one: 1 month
-        other: "{{count}} months"
-      about_x_months: 
-        one: about 1 month
-        other: about {{count}} months
-      about_x_years: 
-        one: about 1 year
-        other: about {{count}} years
-      over_x_years: 
-        one: over 1 year
-        other: over {{count}} years
-      half_a_minute: half a minute
+  account_mailer:
+    already_registered:
+      forgot: 'If you have forgotten your password, choose a new one here:'
+      greeting: Hello %{recipient}!
+      message: 'Someone tried to sign up with your email address. You already have an account, so nothing has changed. Sign in here:'
+      not_you: If this was not you, you can ignore this email.
+      reset: Choose a new password
+      sign_in: Sign in
+      subject: 'ReCALL: you already have an account'
+  actions:
+    cancel: Cancel
+    clear: Clear
+    delete: Delete
+    edit: Edit
+    save: Save
+    search: Search
+  activerecord:
+    attributes:
+      card:
+        friendly_id: Head
+      category:
+        friendly_id: Name
+      category_type:
+        friendly_id: Name
+      pile:
+        friendly_id: Name
+      user:
+        friendly_id: Name
+      user_preference:
+        cards_per_session: New cards per day
+        fsrs_weights: FSRS parameters
+  admin:
+    admin:
+      index:
+        api_keys: API keys
+        application_log_files: Application log files
+        background_jobs: Background Jobs
+        browse_categories: Browse categories
+        database: Database
+        errors: Errors
+        heading: Admin Dashboard
+        health:
+          error: error
+          healthy: healthy
+          unhealthy: unhealthy
+          warning: warning
+        jobs_and_failed: "%{jobs} jobs; %{failed} failed"
+        logs: Logs
+        manage_cards: Manage cards
+        manage_categories: Manage categories
+        manage_logs: Manage logs
+        manage_piles: Manage piles
+        manage_users: Manage users
+        no_scheduled_tasks: No recurring tasks are configured.
+        not_enabled: Not enabled
+        optimized: "%{percent}% optimized"
+        performance_details: Performance details
+        queue_status:
+          active: active
+          error: error
+          inactive: inactive
+        quick_actions: Quick Actions
+        scheduled_tasks: Scheduled Tasks
+        search_content: Search content
+        signup_closed: Closed
+        signup_heading: Sign-up
+        signup_open: Open
+        signup_turn_off: Close sign-up
+        signup_turn_on: Open sign-up
+        size_and_connections: 'Size: %{size}; connections: %{connections}'
+        solid_queue_not_configured: Solid Queue is not configured.
+        stats:
+          cards: Cards
+          categories: Categories
+          piles: Piles
+          users: Users
+        status_unavailable: Status unavailable
+        system_maintenance: System maintenance
+        system_status: System %{status}
+        system_status_heading: System Status
+        title: Admin Dashboard - ReCALL
+        top_creators: Top Creators
+        unavailable: Unavailable
+        unknown: Unknown
+        welcome: Welcome back, %{name}.
+      user:
+        admin: Admin
+        users: Users
+      yjit_performance:
+        about_yjit: About YJIT
+        about_yjit_1: YJIT is Ruby's just-in-time compiler. The ratio indicates the share of execution handled by compiled code; invalidations count compiled paths discarded after runtime assumptions changed.
+        about_yjit_2: The numbers are read live from the running process; nothing is stored between restarts.
+        back_to_admin: Back to Admin
+        freed_pages: Freed Pages
+        heading: YJIT Performance
+        invalidations: Invalidations
+        live_pages: Live Pages
+        metrics:
+          code_size: Code Size
+          compiled_blocks: Compiled Blocks
+          compiled_iseqs: Compiled ISeqs
+          yjit_ratio: YJIT Ratio
+        not_enabled_default: This Ruby runtime does not expose YJIT metrics.
+        not_enabled_heading: YJIT is not enabled
+        requirement_html: YJIT requires Ruby 3.3 or later and a runtime built with YJIT support. Enable it with <code>RUBY_YJIT_ENABLE=1</code> before starting Rails.
+        runtime_details: Runtime Details
+        subtitle: Current runtime metrics.
+        title: YJIT Performance - ReCALL
+    api_keys:
+      index:
+        back: Back to admin
+        confirm_revoke: Revoke the key for %{name}? Programs using it lose access.
+        copy_now: Copy the key for %{name} now. It is not shown again.
+        create: Create key
+        created: Created
+        ends_in: Ends in
+        intro: Keys let a program read from ReCALL. No API is open yet, so a key does nothing until one is.
+        last_used: Last used
+        name: What the key is for
+        never: Never
+        new_key: New key
+        none: There are no keys.
+        revoke: Revoke
+        revoked: Revoked %{date}
+        state: State
+        title: API keys
+    maintenance:
+      index:
+        confirm_before_running: Confirm below before running.
+        confirm_task: I understand and want to run this task.
+        delete: Delete
+        delete_confirm: Delete %{name}?
+        headers:
+          actions: Actions
+          file: File
+          modified: Modified
+          size: Size
+        heading: System Maintenance
+        log_files: Log Files
+        maintenance_tasks: Maintenance Tasks
+        manage_logs: Manage Logs
+        no_log_files: No log files found.
+        potentially_destructive: Potentially destructive.
+        recent_task_results: Recent Task Results
+        run_confirm: Run %{name}?
+        run_task: Run Task
+        subtitle: Run approved maintenance tasks and inspect application logs.
+        title: System Maintenance - ReCALL
+        truncate: Truncate
+        truncate_confirm: Truncate %{name}?
+        view: View
+        view_logs: View Logs
+      logs:
+        back_to_maintenance: Back to Maintenance
+        delete_confirm: Delete %{name}?
+        delete_log: Delete Log
+        download: Download
+        errors: Errors
+        file_path: File Path
+        file_size: File Size
+        heading: Log Files
+        info: Info
+        last_lines: Last %{count} lines
+        last_modified: Last Modified
+        lines: Lines
+        log_content: Log Content
+        log_statistics: Log Statistics
+        no_log_content: No log content is available or the file is empty.
+        recent_log_entries: Recent log entries
+        select_log_file: Select log file
+        subtitle: Inspect, download, or manage application logs.
+        title: Log Files - ReCALL
+        truncate_confirm: Truncate %{name}?
+        truncate_log: Truncate Log
+        view_log: View Log
+        warnings: Warnings
+    users:
+      index:
+        found: Found %{count} users matching “%{query}”.
+        headers:
+          actions: Actions
+          admin_status: Admin Status
+          content: Content
+          created: Created
+          last_login: Last Login
+          status: Status
+          user: User
+        heading: User Management
+        search_placeholder: Search by email or name...
+        subtitle: Manage accounts and administrative access.
+        title: User Management - ReCALL
+      user_row:
+        activated: Activated
+        admin: Admin
+        delete_user_confirm: Delete %{email} and all of their content?
+        delete_user_title: Delete user %{email}
+        make_admin_confirm: Make %{email} an admin?
+        never: Never
+        not_activated: Not activated
+        remove_admin_confirm: Remove admin privileges from %{email}?
+        toggle_admin: Toggle admin status
+        user: User
+  card_reviews:
+    done:
+      held_back:
+        one: "%{count} new card is saved for tomorrow."
+        other: "%{count} new cards are saved for tomorrow."
+      more_new: Learn more new cards now
+      next_review: 'Time until the next card: %{time}.'
+    form:
+      how_well: How well did you remember it?
+      keyboard_help_html: Press <kbd>↓</kbd> to reveal, <kbd>1</kbd>–<kbd>4</kbd> to rate, and <kbd>↑</kbd> to return.
+      ratings:
+        again: Again
+        easy: Easy
+        good: Good
+        hard: Hard
+  cards:
+    card_row:
+      delete_confirm: Are you sure you want to delete this card?
+    edit:
+      heading: Edit Card
+      title: Edit Card - ReCALL
+    editors:
+      refused: Only PNG, JPEG, GIF and WebP pictures of at most %{limit} can be added.
+    form:
+      back: Back
+      back_placeholder: Answer or response
+      create: Create Card
+      errors_heading:
+        one: 1 error prevented this card from being saved
+        other: "%{count} errors prevented this card from being saved"
+      front: Front
+      front_placeholder: Question or prompt
+      head: Head
+      note: Reference note
+      published: Published
+      update: Update Card
+    index:
+      empty: No cards found.
+      headers:
+        actions: Actions
+        created: Created
+        head: Head
+        number: "#"
+        preview: Preview
+        status: Status
+      heading: Cards in %{pile}
+      new_card: New Card
+      search_placeholder: Search cards
+      title: Cards in %{pile} - ReCALL
+    new:
+      heading: New Card in %{pile}
+      title: New Card - ReCALL
+    show:
+      back: Back
+      back_to_pile: Back to pile
+      delete_confirm: Are you sure you want to delete this card?
+      front: Front
+      note: Note
+  categories:
+    categories_table:
+      empty_body: Try another search or create a new category.
+      empty_heading: No categories found
+      headers:
+        actions: Actions
+        category: Category
+        created: Created
+        statistics: Statistics
+        status: Status
+    category_row:
+      delete_confirm: Are you sure you want to delete %{name}?
+      learn_category: Learn %{name}
+    edit:
+      heading: Edit Category
+      title: Edit Category - ReCALL
+    form:
+      category_type: Category type
+      category_type_prompt: Select a category type
+      create: Create Category
+      errors_heading:
+        one: 1 error prevented this category from being saved
+        other: "%{count} errors prevented this category from being saved"
+      name: Name
+      published: Published
+      update: Update Category
+    index:
+      heading: Categories
+      new_category: New Category
+      search_placeholder: Search categories
+      subtitle: Browse public flashcard categories.
+      title: Categories - ReCALL
+    new:
+      heading: New Category
+      title: New Category - ReCALL
+    show:
+      headers:
+        author: Author
+        cards: Cards
+        created: Created
+        name: Name
+        status: Status
+        usage: Usage
+      new_pile: New Pile
+      no_piles: No piles are available in this category yet.
+      piles: Piles
+      practice: Practice all
+      title: 'Category: %{name} - ReCALL'
+  category_learning:
+    learn:
+      back_to_category: Back to category
+      done: You are done with this category for now.
+    practice:
+      again: Shuffle and start again
+      empty: This category has no published cards.
+      help: All cards in random order. Nothing is saved, so practice does not change when cards come back in Learn.
+      practice: Practice all
+      title: Practice %{category} - ReCALL
+  category_types:
+    category_type_row:
+      delete: Delete
+      delete_confirm: Delete this category type and its categories?
+      edit: Edit
+      view: View
+    edit:
+      heading: Editing Category Type
+      subtitle: Update this category type.
+      title: Edit Category Type - ReCALL
+      update: Update Category Type
+      view: View
+    form:
+      name_placeholder: e.g., Biology, First Aid, History
+      published: Published and visible to regular users
+    index:
+      create_category_type: Create Category Type
+      empty_body: Create a category type to organize related categories.
+      empty_heading: No category types found
+      headers:
+        actions: Actions
+        categories: Categories
+        created: Created
+        name: Name
+        status: Status
+      heading: Category Types
+      new_category_type: New Category Type
+      search_placeholder: Search category types...
+      subtitle: Organize categories into useful subjects.
+      title: Category Types - ReCALL
+    new:
+      create: Create Category Type
+      heading: New Category Type
+      subtitle: Create a category type to organize related subjects.
+      title: New Category Type - ReCALL
+    show:
+      back: Back to Category Types
+      categories_count: Categories Count
+      categories_count_value:
+        one: "%{count} category"
+        other: "%{count} categories"
+      category_types: Category Types
+      created: Created
+      draft: Draft
+      draft_not_visible: Draft - not visible to users
+      last_updated: Last Updated
+      published: Published
+      published_visible: Published and visible to users
+      status: Status
+      title: "%{name} - ReCALL"
+  counts:
+    cards:
+      one: "%{count} card"
+      other: "%{count} cards"
+    categories:
+      one: "%{count} category"
+      other: "%{count} categories"
+    piles:
+      one: "%{count} pile"
+      other: "%{count} piles"
+    uses:
+      one: "%{count} use"
+      other: "%{count} uses"
+  devise:
+    confirmations:
+      new:
+        resend_confirmation_instructions: Resend confirmation instructions
+      send_paranoid_instructions: If your email address exists in our database, you will receive an email with instructions for how to confirm your email address in a few minutes.
+    mailer:
+      email_changed:
+        not_you: If this was not you, sign in and change your password, or write to us.
+      password_change:
+        not_you: 'If this was not you, choose a new password now:'
+        not_you_action: Choose a new password
+      reset_password_instructions:
+        subject: 'ReCALL: choose a new password'
+        valid_for: The link works for %{hours} hours.
+    passwords:
+      edit:
+        change_my_password: Change my password
+        change_your_password: Change your password
+        confirm_new_password: Confirm new password
+        new_password: New password
+      new:
+        forgot_your_password: Forgot your password?
+        send_me_reset_password_instructions: Send me reset password instructions
+      send_instructions: Send instructions
+      send_paranoid_instructions: If your email address exists in our database, you will receive a password recovery link at your email address in a few minutes.
+    registrations:
+      edit:
+        are_you_sure: Are you sure?
+        back_to_recall: Back to ReCALL
+        cancel_my_account: Cancel my account
+        cards_per_session_hint: How many new cards to show each day in each pile or category.
+        currently_waiting_confirmation_for_email: Currently waiting confirmation for %{email}
+        fsrs_weights_hint: The standard FSRS-6 weights are filled in. Change them only if you know your learning history; clear the field to return to the standard.
+        learning_settings: Learning
+        leave_blank_if_you_don_t_want_to_change_it: Leave blank if you don't want to change it
+        password_to_delete: Your password, to delete the account
+        title: Edit account
+        two_factor: Two-step sign-in
+        two_factor_manage: Manage two-step sign-in
+        two_factor_off: It is off. You can turn it on if you want extra protection.
+        two_factor_on: It is on.
+        unhappy: Unhappy?
+        update: Update
+        we_need_your_current_password_to_confirm_your_changes: We need your current password to confirm your changes
+      new:
+        confirm_password: Confirm password
+        leave_empty: Leave this field empty
+        sign_up: Sign up
+    sessions:
+      new:
+        choose_password: Choose a new password
+        code: Code (two-step sign-in)
+        code_hint: Only if you have turned it on. Otherwise leave it empty.
+        old_account: Did you have an account on the old ReCALL site? It is here too, but it needs a new password.
+        remember_me: Remember me
+        sign_in: Sign in
+    shared:
+      links:
+        didn_t_receive_confirmation_instructions: Didn't receive confirmation instructions?
+        didn_t_receive_unlock_instructions: Didn't receive unlock instructions?
+        forgot_your_password: Forgot your password?
+        sign_in: Sign in
+        sign_in_with: Sign in with %{provider}
+        sign_up: Sign up
+      minimum_password_length: 'Minimum password length: %{count} characters'
+    unlocks:
+      new:
+        resend_unlock_instructions: Resend unlock instructions
+      send_paranoid_instructions: If your account exists, you will receive an email with instructions for how to unlock it in a few minutes.
+  errors:
+    icon_config:
+      missing_bg_color: Icon configuration is missing a background color
+      missing_category: Icon configuration is missing a category
+      missing_lucide: Icon configuration is missing a Lucide icon
+      missing_text_color: Icon configuration is missing a text color
+      missing_tooltip: Icon configuration is missing a tooltip
+    messages:
+      not_saved: Not saved
+    size_config:
+      missing_container_size: Size configuration is missing a container size
+      missing_description: Size configuration is missing a description
+      missing_icon_size: Size configuration is missing an icon size
+      missing_usage: Size configuration is missing a usage
+    user_preference:
+      invalid_fsrs_weights: FSRS parameters must be 21 finite numbers
+  feeds:
+    feed:
+      description: Latest piles from ReCALL learning platform
+      latest_in: Latest in %{category}
+      latest_piles: Latest Piles
+      no_description: No description
+    index:
+      category: Category
+      category_description: Subscribe to updates for a specific category.
+      category_feeds: Category Feeds
+      empty: Empty
+      feeds: Feeds
+      global_description: Latest piles from all published categories.
+      global_feed: Global Feed
+      heading: Feeds
+      json: JSON
+      no_categories: No published categories are available.
+      piles: Piles
+      rss: RSS
+      subtitle: Subscribe to published learning content.
+      title: Feeds - ReCALL
+      xml: XML
+  flash:
+    admin:
+      api_key_revoked: The key has been revoked.
+      signup_disabled: Sign-up is now closed.
+      signup_enabled: Sign-up is now open.
+    admin_maintenance:
+      cannot_delete_current: Cannot delete current log files
+      delete_failed: 'Failed to delete log file: %{message}'
+      invalid_log: Invalid log file specified
+      invalid_task: Invalid task specified
+      log_deleted: Log file '%{name}' deleted successfully
+      log_missing: Log file does not exist
+      log_truncated: Log file '%{name}' truncated successfully
+      requires_confirmation: This task requires confirmation
+      task_completed: Task '%{name}' completed successfully
+      task_failed: 'Task ''%{name}'' failed: %{message}'
+      truncate_failed: 'Failed to truncate log file: %{message}'
+    admin_users:
+      cannot_delete_last: Cannot delete the last admin user
+      cannot_remove_last: Cannot remove the last admin
+      delete_failed: 'Failed to delete user: %{message}'
+      deleted: User %{email} was successfully deleted
+      made_admin: User %{email} was made admin
+      removed_admin: User %{email} was removed from admin
+      update_failed: Failed to update user
+      updated: User %{email} was successfully updated
+    cards:
+      created: Card was successfully created.
+      destroyed: Card was successfully destroyed.
+      status_updated: Card status updated.
+      updated: Card was successfully updated.
+    categories:
+      added_to_pile: Category was successfully added to pile.
+      create_failed: Category could not be created.
+      created: Category was successfully created.
+      deleted: Category deleted.
+      status_updated: Category status updated.
+      update_failed: Category could not be updated.
+      updated: Category was successfully updated.
+    category_types:
+      created: Category type was successfully created.
+      destroyed: Category type was successfully destroyed.
+      status_updated: Category type status updated.
+      updated: Category type was successfully updated.
+    piles:
+      created: Pile was successfully created.
+      destroyed: Pile was successfully destroyed.
+      export_denied: You are not authorized to export this pile.
+      export_failed: 'Export failed: %{message}'
+      file_too_large: The file is larger than %{limit}.
+      import_failed: Import failed.
+      import_failed_with_message: 'Import failed: %{message}'
+      import_permission: You must be logged in and own a published pile in a public category to import cards.
+      import_renamed: "%{count} cards had duplicate names and were renamed."
+      import_skipped: "%{count} cards were skipped."
+      import_success: Successfully imported %{count} cards.
+      invalid_csv: 'Invalid CSV format: %{message}'
+      no_file: No file selected for import.
+      renamed_cards: 'New names: %{names}.'
+      status_updated: Pile status updated.
+      updated: Pile was successfully updated.
+    two_factor:
+      'off': Two-step sign-in is off.
+      wrong: The password or the code was not right.
+      wrong_password: The password was not right.
+    user_preferences:
+      updated: Learning settings were updated.
+    users:
+      delete_needs_password: The password was not right, so your account has not been deleted.
+      last_admin: You are the only admin. Make someone else an admin before you cancel your account.
+      sign_up_closed: Sign-up is closed at the moment.
+      sign_up_not_verified: We could not check that you are a person. Please try again.
+      sign_up_refused: The account was not created, because a hidden field was filled in. Please try again without a program that fills in forms.
+  info:
+    about:
+      built_with: It is written in Ruby using Ruby on Rails, Hotwire, Bulma, and SQLite.
+      free_software: ReCALL is free software. User accounts are private, while published piles are public learning resources.
+      heading: Who is behind ReCALL?
+      intro: ReCALL is created by Svend Gundestrup as a learning tool for medical students and anyone else who benefits from spaced repetition and flashcards.
+      license_link: Read the GNU Affero General Public License v3.0
+      title: About - ReCALL
+    error404:
+      go_home: Go home
+      heading: Error 404
+      missing_page_prefix: The page
+      missing_page_suffix: could not be found.
+      search: Search
+      subtitle: Page Not Found
+      title: Page Not Found - ReCALL
+    getting_started:
+      about_learning: Read how ReCALL plans your learning
+      contents: On this page
+      create_heading: Create your own cards
+      create_step_1: Sign in or create an account.
+      create_step_2: Open a public category.
+      create_step_3: Create a pile, then add cards with a question, answer, and optional reference note.
+      create_step_4: Use import when you already have cards in CSV, JSON, or XML format.
+      heading: Getting Started with ReCALL
+      icon_add: Create a pile or card.
+      icon_categories: Browse categories.
+      icon_delete: Delete content you own.
+      icon_edit: Edit content you own.
+      icon_learn: Start learning a pile.
+      icon_piles: Open a pile of cards.
+      icon_search: Search categories, piles, and cards.
+      icons_heading: Icons & Features
+      import_export_heading: Import and export
+      import_export_html: Piles can be imported and exported as CSV, JSON, or XML. CSV files use the headers <code>head,front,back,note</code>; only <code>head</code> and <code>front</code> are required.
+      learn_heading: Learn an existing pile
+      learn_step_1: Search or browse categories.
+      learn_step_2: Open a pile.
+      learn_step_3_html: Choose <strong>Learn</strong>.
+      learn_step_4: Reveal the answer when you are ready, then move to the next card.
+      publication: Categories, piles, and cards can be published or unpublished. Public visitors only see content whose whole publication chain is published.
+      publication_heading: Publication
+      shortcut_back: return to the pile
+      shortcut_next: next card
+      shortcut_previous: previous card
+      shortcut_rate: rate how well you remembered the card, when you are signed in
+      shortcut_reveal: reveal the answer
+      shortcuts_heading: Keyboard shortcuts
+      title: Getting Started - ReCALL
+    history:
+      current: The current version is a clean Rails 8 rewrite using SQLite, Hotwire, Bulma, Action Text, Solid Queue, Solid Cache, and Solid Cable.
+      goal: 'Its goal remains unchanged: make it easy to create, share, and learn flashcard piles.'
+      heading: ReCALL History
+      origin: ReCALL began as a small Rails flashcard application and has been modernized through several generations of Rails.
+      timeline:
+      - date: '2006-10-23'
+        badge: Start
+        text: Start of ReCALL, known as FlashCard. The first version is created by php
+      - date: '2007-01-31'
+        badge: Migration
+        text: Changing form php to Ruby on Rails
+      - date: '2007-03-18'
+        text: Getting close, to an app, with login mechanism
+      - date: '2007-04-16'
+        text: Implementing a WYSIWYG editor
+      - date: End of April 2007
+        badge: Rename
+        text: Name change from FlashCard to ReCALL
+      - date: '2007-05-03'
+        text: Tabs are implemented
+      - date: Summer of 2007
+        badge: Launch
+        text: ReCALL are now online for beta testing
+      - date: Spring of 2008
+        badge: Infrastructure
+        text: Changing hosting firm to Site5.
+        items:
+        - Also updated application to RoR 2.0.2
+        - Changed to other login mechanism
+      - date: Summer of 2008
+        badge: Features
+        text: 'Updated ReCALL changes:'
+        items:
+        - Ferret (search engine) card search
+        - Import of CSV (Comma Separated Values)
+        - Export of CSV (Comma Separated Values)
+        - Updated statistics page, with a "popular" counter
+        - Updated pages, so that the number of piles/cards is shown
+        - Updated the page about who is supporting ReCALL
+        - Update ReCALL to work with Rails 2.1.0
+        - Update ReCALL with a AJAX card creator
+      - date: '2009-02-11'
+        items:
+        - Updated the app to Rails 2.2.2
+        - Updates some AJAX errors
+        - Created a drag & drop, sort options for cards in a pile
+        - Laid the foundation to translate ReCALL to Danish
+      - date: '2009-07-01'
+        badge: Cleanup
+        items:
+        - Removed ferret search, because of problems
+        - cleaned up
+      - date: '2011-02-14'
+        text: Updates to newest rails, did some spring cleaning, to optimise performance
+      - date: 2026-12
+        badge: Rebuild
+        text: Clean rewrite on Rails 8.1 and Ruby 3.4.
+        items:
+        - SQLite with FTS5 search
+        - Hotwire (Turbo + Stimulus), Bulma with Dart Sass, Importmap, Lucide icons
+        - Solid Queue, Solid Cache and Solid Cable
+        - Guest HTTP caching, keyed fragment caching and cached statistics
+        - Real-time card and pile updates over Turbo Streams
+        - Full Minitest suite, including system tests
+      - date: Future?
+        badge: Open
+        text: suggestions are welcome
+      timeline_heading: Project Timeline
+      title: History - ReCALL
+    index:
+      browse_categories: Browse categories
+      most_popular_piles: Most Popular Piles
+      newest_piles: Newest Piles
+      no_latest_piles: No piles have been created yet.
+      no_popular_piles: No piles have been published yet.
+      rss_description: Newest piles
+      rss_title: Piles
+      search_piles: Search piles
+      subtitle: Learn anything with simple, searchable flashcard piles.
+      title: ReCALL - Because you can
+      welcome: Welcome to ReCALL
+    learning:
+      again_html: "<strong>Again</strong> (red): you had forgotten it. It comes back within minutes."
+      browse_categories: Browse categories
+      category_html: "<strong>Learn a category</strong> mixes the cards from all its piles: first those that are due, then new ones in random order. Choose Learn next to a category."
+      choose_heading: Choose how to learn
+      daily_limit: New cards are limited to %{count} a day for each pile or category, because every new card brings reviews in the days after it. You can always ask for more.
+      easy_html: "<strong>Easy</strong> (blue): you knew it at once. It waits the longest."
+      features:
+        browse: Browse the cards of a pile
+        due: See how many cards are waiting for you
+        overview: See your weakest piles and most difficult cards
+        practice: Practice a whole category at random
+        rate: Rate cards and have each one return at the right time
+        review: Review due cards from all your piles in one go
+      formulas: the current formulas
+      good_html: "<strong>Good</strong> (green): you remembered it. The wait grows each time."
+      guest: Without an account
+      hard_html: "<strong>Hard</strong> (yellow): you remembered it with effort. The wait is shorter than for Good."
+      heading: How learning works
+      intro: ReCALL uses spaced repetition. You see a card again shortly before you are likely to forget it, so your time goes to the cards that need it.
+      my_learning: Go to My learning
+      'no': 'No'
+      pile_html: "<strong>Learn a pile</strong> shows the cards that are due, then new cards in the order of the pile. Open a pile and choose Learn."
+      practice_html: "<strong>Practice all</strong> shuffles every card in a category. Nothing is saved, so it does not change your plan. Useful just before an exam."
+      progress_green_html: "<strong>Green</strong>: 85% or more. You know this pile well."
+      progress_heading: Follow your progress
+      progress_image: My learning with a green, a yellow and a red pile
+      progress_intro: My learning on your profile page shows how much of each pile you are expected to remember today. The weakest piles come first.
+      progress_red_html: "<strong>Red</strong>: less than 60%. Start here."
+      progress_yellow_html: "<strong>Yellow</strong>: from 60% to 85%. It is time for a review."
+      rate_intro: Try to answer, reveal the answer, then say how well you remembered it. Each button shows when the card will return.
+      ratings_image: A card with the four rating buttons in red, yellow, green and blue
+      review_html: "<strong>Review due cards</strong> collects the cards that are due from all your piles, without new ones. You find it on your profile page."
+      schedule: The plan is made by FSRS, an open method that estimates how well you remember each card. It aims to bring a card back when you still have a 90% chance of remembering it.
+      signed_in: Signed in
+      signed_in_heading: What you gain by signing in
+      sources_html: FSRS builds on the paper %{paper} by Ye, Su and Cao (KDD 2022). The method has been developed since; see %{formulas}.
+      strategy_heading: The learning strategy
+      title: Learning - ReCALL
+      'yes': 'Yes'
+    license:
+      back_to_about: Back to About
+      heading: GNU Affero General Public License v3.0
+      intro_1: 'ReCALL is free software: you can redistribute it and/or modify it under the terms of the GNU Affero General Public License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version.'
+      intro_2: The GNU Affero General Public License is a free, copyleft license for software and other kinds of works.
+      logo_alt: AGPL v3 License
+      title: License - ReCALL
+    privacy:
+      account: 'Your account: email address, name, title, language and learning settings. The password is only stored in a scrambled form that cannot be read. With two-step sign-in, a secret key for your app is stored encrypted.'
+      contact: 'Questions about your data:'
+      content: 'What you make: piles, cards and pictures. Published piles can be read by everyone and show your name, which can also appear in the statistics.'
+      cookies: 'ReCALL only uses cookies that are needed: one keeps you signed in while you use the site, and one remembers you if you ask it to. Your choice of light or dark theme is kept in your browser.'
+      cookies_heading: Cookies
+      delete: Sign in, open your account settings and choose to cancel your account. Your piles, cards and learning history are deleted with it.
+      delete_heading: How to have it deleted
+      errors: When the app fails, it records the error, the page, your IP address, browser and, if you are signed in, your account. Only administrators can read it, and it is deleted when the error has not happened for 30 days.
+      heading: Privacy
+      intro: This page tells what ReCALL stores about you, for how long, and how to have it deleted. There is no advertising and no tracking by others.
+      learning: 'Your learning history: the cards you have studied, when, and how you rated them.'
+      logs: The server logs note the IP address and the pages asked for. Old logs are overwritten.
+      old_site: Accounts and piles from the old ReCALL site were moved here. Old passwords were not.
+      sign_ins: 'Sign-ins: how often you have signed in, the time and IP address of the last two.'
+      stored_heading: What is stored
+      time_account: Your account and what belongs to it are kept until you delete the account.
+      time_backups: Deleted data can remain in backups until they are replaced by newer ones.
+      time_heading: For how long
+      time_unconfirmed: An account whose email address is not confirmed within %{count} days is deleted.
+      title: Privacy - ReCALL
+      turnstile: When you sign up, Cloudflare Turnstile checks that you are not a program. Cloudflare then receives your IP address and details about your browser.
+    statistics:
+      cards: Cards
+      categories: Categories
+      heading: Statistics
+      most_popular_piles: Most Popular Piles
+      newest_cards: Newest Cards
+      newest_piles: Newest Piles
+      overview: Overview
+      piles: Piles
+      popularity: 'Popularity: %{count}'
+      title: Statistics - ReCALL
+      top_card_creators: Top Card Creators
+      top_pile_creators: Top Pile Creators
+      updated_cards: Updated Cards
+      users: Users
+  layouts:
+    application:
+      rss_title: New piles in ReCALL
+      title: ReCALL - Because you can
+  locales:
+    automatic: Automatic (browser language)
+    name:
+      da: Dansk
+      en: English
+    preference: Preferred language
+    preference_hint: Used when you are signed in. Automatic follows your browser and falls back to English.
+    switch: Language
+  navigation:
+    cards: Cards
+    categories: Categories
+    piles: Piles
+  piles:
+    add_card_form:
+      add_new_card: Add New Card
+      back: Back
+      back_placeholder: Answer or response
+      close: Close
+      front: Front
+      front_placeholder: Question or prompt
+      head: Head
+      head_placeholder: Brief title or keyword
+      notes: Notes
+      notes_placeholder: Reference or hint
+      save_card: Save card
+    add_card_section:
+      add_new_card: Add new card to this pile
+    edit:
+      heading: Edit Pile
+      title: Edit Pile - ReCALL
+    form:
+      create: Create Pile
+      description: Description
+      errors_heading:
+        one: 1 error prevented this pile from being saved
+        other: "%{count} errors prevented this pile from being saved"
+      name: Name
+      published: Published
+      update: Update Pile
+    importexport:
+      csv: CSV
+      export_cards: Export cards
+      import_cards: Import cards
+      json: JSON
+      xml: XML
+    index:
+      empty: No piles are available yet.
+      headers:
+        author: Author
+        cards: Cards
+        created: Created
+        name: Name
+        status: Status
+        usage: Usage
+      heading: Piles in %{category}
+      new_pile: New Pile
+      subtitle: Choose a pile to view or learn.
+      title: Piles in %{category} - ReCALL
+    learning_breadcrumb:
+      learn: Learn
+    learning_card:
+      answer: Answer
+      question: Question
+      reference: Reference
+      reveal_answer: Reveal answer
+    learning_page:
+      back_to_pile: Back to pile
+      card_of: Card %{page} of %{pages}
+      empty: This pile has no published cards to learn.
+      keyboard_help_html: Press <kbd>↓</kbd> to reveal, <kbd>←</kbd>/<kbd>→</kbd> to navigate, and <kbd>↑</kbd> to return.
+      next: Next →
+      previous: "← Previous"
+      title: Learning %{pile} - ReCALL
+    new:
+      heading: New Pile in %{category}
+      title: New Pile - ReCALL
+    show:
+      by: by %{author}
+      cards: Cards
+      delete_confirm: Are you sure you want to delete %{name}?
+      edit_pile: Edit pile
+      empty: This pile has no cards yet.
+      headers:
+        actions: Actions
+        created: Created
+        head: Head
+        number: "#"
+        preview: Preview
+        status: Status
+      import_export: Import / Export
+      learn: Learn
+    study:
+      browse: Browse all cards
+      done: You are done with this pile for now.
+      due_count:
+        one: "%{count} to review"
+        other: "%{count} to review"
+      new_count:
+        one: "%{count} new"
+        other: "%{count} new"
+  rate_limited:
+    body: Please try again later.
+    title: Too Many Requests
+  reviews:
+    show:
+      button:
+        one: Review %{count} due card
+        other: Review %{count} due cards
+      done: You have no more cards to review right now.
+      heading: Review all piles
+      not_started: Open a pile and choose Learn to start your first cards.
+      title: Review - ReCALL
+  search:
+    index:
+      browse_categories: Browse Categories
+      card: Card
+      category: Category
+      heading: Search
+      limited: Only the first %{count} of each kind are shown. Add a word to narrow the search.
+      location: Location
+      name: Name
+      no_results_body: Try a different search term or browse the public categories.
+      no_results_heading: No results found
+      pile: Pile
+      placeholder: Search for categories, piles, or cards...
+      results_heading:
+        one: "%{count} result for “%{query}”"
+        other: "%{count} results for “%{query}”"
+      submit: Search
+      subtitle: Find categories, piles, and cards.
+      title: Search - ReCALL
+      type: Type
+  shared:
+    dark_mode_toggle:
+      label: Toggle dark mode
+    flash_messages:
+      dismiss: Dismiss
+    footer:
+      about: About
+      history: History
+      privacy: Privacy
+      rss: RSS
+    form_errors:
+      heading:
+        one: 1 error prevented this record from being saved
+        other: "%{count} errors prevented this record from being saved"
+    header:
+      admin: Admin
+      categories: Categories
+      getting_started: Getting started
+      learning: Learning
+      menu: Menu
+      search: Search
+      sign_in: Sign in
+      sign_out: Sign out
+      sign_up: Sign up
+      statistics: Statistics
+    publish_toggle:
+      saving: Saving...
+    search_form:
+      search: Search
+    statistics_cards_top_creators:
+      cards: Cards
+      creator: Creator
+      rank: Rank
+    statistics_piles_top_creators:
+      creator: Creator
+      popularity: Popularity
+      rank: Rank
+    user_profile:
+      account: Account
+      admin: Admin
+      cards: Cards
+      headers:
+        cards: Cards
+        category: Category
+        created: Created
+        pile: Pile
+        status: Status
+      joined: Joined
+      no_piles: This user has not created any piles.
+      not_provided: Not provided
+      piles: Piles
+      sort_by: Sort by %{column}
+      title_label: Title
+      user: User
+  status_badges:
+    draft: Draft
+    published: Published
+    unpublished: Unpublished
+  tooltips:
+    about: About this application
+    account: User account
+    activity: Background job activity
+    add: Add new item
+    admin: Admin user
+    alert_circle: Error message
+    alert_triangle: Warning message
+    back: Go back
+    cancel: Cancel operation
+    cards: Flashcards
+    category: Categories
+    check_circle: Success message
+    corner_down_right: Corner down right navigation
+    delete: Delete this item
+    edit: Edit this item
+    export: Export content
+    flame: Hot or popular content
+    forward: Go forward
+    getting_started: Getting started guide
+    heart: Healthy status
+    help: Get help or assistance
+    history: View history and recent activity
+    home: Go to home page
+    import: Import content
+    info: Information message
+    learn: Start learning mode
+    log_in: Sign in to your account
+    log_out: Sign out of your account
+    mail: Send email or access email features
+    move_down: Move down
+    move_up: Move up
+    pile: Card piles
+    reveal_answer: Reveal answer
+    rss: Subscribe to RSS feeds
+    save: Save changes
+    save_new: Create new resource
+    search: Search for content
+    settings: Access account settings
+    show: View details
+    statistics: View statistics and analytics
+    unlock: Unlock your account
+    x: Close or dismiss
+  two_factors:
+    codes:
+      done: I have saved them
+      keep: 'Two-step sign-in is on. Save these codes somewhere safe now: they are not shown again. Each one works once, if you lose your phone.'
+      title: Your backup codes
+    show:
+      back: Back to account settings
+      code: Code from the app
+      current_password: Your password
+      intro: With two-step sign-in you need your password and a code from an app on your phone. It is your choice.
+      'on': Two-step sign-in is on.
+      or_type: 'Or type this key into the app:'
+      scan: 'Scan this with an authenticator app, such as the one built into your phone:'
+      title: Two-step sign-in
+      turn_off: Turn off
+      turn_on: Turn on
+  users:
+    learning:
+      difficult_cards: Difficult cards
+      empty: Nothing here yet. Open a pile, choose Learn and rate a few cards.
+      headers:
+        card: Card
+        due: To review
+        forgotten: Forgotten
+        mastered: Mastered
+        pile: Pile
+        recall: Remembered
+        unseen: New
+      heading: My learning
+      private: Only you can see this.
+      recall_help: The share of the cards you have rated that you are expected to remember today. The weakest piles come first; cards you have not started are counted as new.
+      times:
+        one: "%{count} time"
+        other: "%{count} times"
+      weakest_piles: Weakest piles
+    show:
+      edit_profile: Edit profile
+      title: "%{name}"
+  validation:
+    invalid_action: Invalid action
+    invalid_size: Invalid size

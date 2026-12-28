@@ -81,18 +81,8 @@ puts "=" * 50
 rubocop_passed = run_rubocop_with_fix
 exit 1 unless rubocop_passed
 
-# Performance checks (warnings ok)
-run_command("RuboCop Performance", "bundle exec rubocop --only Performance", critical: false)
-run_command("Fasterer", "bundle exec fasterer", critical: false)
-
-# Code quality (warnings ok)
-run_command("Rails Best Practices", "bundle exec rails_best_practices", critical: false)
+# Code smells (warnings ok)
 run_command("Reek", "bundle exec reek", critical: false)
-run_command("Flog", "bundle exec flog app/", critical: false)
-run_command("Flay", "bundle exec flay app/", critical: false)
-
-# N+1 queries (warnings ok)
-run_command("Bullet", "./bin/bullet-checker", critical: false)
 
 # Annotations (warnings ok)
 run_command("Annotations", "./bin/check-annotations", critical: false)

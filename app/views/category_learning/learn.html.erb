@@ -1,0 +1,32 @@
+<% content_for :title, t("piles.learning_page.title", pile: @category.name) %>
+<% card = @study_queue.next_card %>
+
+<%= render "category_learning/breadcrumb", category: @category, current: t("piles.show.learn") %>
+
+<div data-controller="card-reveal keyboard-navigation"
+     data-action="keydown@document->card-reveal#handleKeydown keydown@document->keyboard-navigation#handleKeydown"
+     data-keyboard-navigation-up-url-value="<%= category_path(@category) %>">
+  <div class="level">
+    <div class="level-left"><%= render "category_learning/heading", category: @category, card: card %></div>
+    <div class="level-right">
+      <div class="tags">
+        <span class="tag is-light"><%= t("piles.study.due_count", count: @study_queue.due_count) %></span>
+        <span class="tag is-light"><%= t("piles.study.new_count", count: @study_queue.unseen_count) %></span>
+      </div>
+    </div>
+  </div>
+
+  <% if card %>
+    <%= render "piles/learning_card", card: card, keyboard_help: t("card_reviews.form.keyboard_help_html") %>
+    <%= render "card_reviews/form", card: card, return_params: { return_to: "category", more_new: params[:more_new].present? ? 1 : nil } %>
+  <% elsif @study_queue.empty? %>
+    <div class="notification is-info is-light"><%= t("category_learning.practice.empty") %></div>
+  <% else %>
+    <%= render "card_reviews/done", queue: @study_queue, message: t(".done"), more_path: learn_category_path(@category, more_new: 1) %>
+  <% end %>
+
+  <div class="buttons mt-4">
+    <%= action_button(:back, t(".back_to_category"), category_path(@category)) %>
+    <%= action_button(:cards, t("categories.show.practice"), practice_category_path(@category), color: "is-light") %>
+  </div>
+</div>

@@ -15,6 +15,11 @@
 /config/master.key
 /config/credentials/*.key
 
+# Local TLS certificate and private key must never be baked into an image.
+/ssl/
+**/*.pem
+**/*.key
+
 # Ignore all logfiles and tempfiles.
 /log/*
 /tmp/*
@@ -31,6 +36,10 @@
 /tmp/storage/*
 !/tmp/storage/.keep
 
+# Databases and backups must never be baked into an image.
+**/*.sqlite*
+/backups/
+
 # Ignore assets.
 /node_modules/
 /app/assets/builds/*
@@ -42,8 +51,18 @@
 
 # Ignore development files
 /.devcontainer
+/.idea/
+/.ruby-lsp/
+/.vscode/
+/coverage/
+
+# Ignore deployment settings
+/.kamal/
+/config/deploy.yml
 
 # Ignore documentation and AI/editor configuration
+/.agents
+/.claude
 /.devin
 /.windsurf
 /CLAUDE.md
@@ -54,6 +73,10 @@
 /README.development.md
 /README.todo.md
 /SECURITY.md
+
+# Private data from the old site must never be baked into an image (see docs/database.md).
+/db/seeds/current/
+/db/seeds/2009/
 
 # Ignore test files
 /test

@@ -1,123 +1,1071 @@
-# Danish translation file for standard Ruby on Rails internationalization
-# by Lars Hoeg (http://www.lenio.dk/)
-
+---
 da:
   Welcome_to_ReCALL: Velkommen til ReCALL
-
-  date:
-    formats:
-      default: "%d.%m.%Y"
-      short: "%e. %b %Y"
-      long: "%e. %B %Y"
-
-    day_names: [søndag, mandag, tirsdag, onsdag, torsdag, fredag, lørdag]
-    abbr_day_names: [sø, ma, ti, 'on', to, fr, lø]
-    month_names: [~, januar, februar, marts, april, maj, juni, juli, august, september, oktober, november, december]
-    abbr_month_names: [~, jan, feb, mar, apr, maj, jun, jul, aug, sep, okt, nov, dec]
-    order: [ :day, :month, :year ]
-
-  time:
-    formats:
-      default: "%e. %B %Y, %H:%M"
-      short: "%e. %b %Y, %H:%M"
-      long: "%A, %e. %B %Y, %H:%M"
-    am: ""
-    pm: ""
-
-  support:
-    array:
-      sentence_connector: "og"
-      skip_last_comma: true
-
-  datetime:
-    distance_in_words:
-      half_a_minute: "et halvt minut"
-      less_than_x_seconds:
-        one: "mindre end et sekund"
-        other: "mindre end {{count}} sekunder"
-      x_seconds:
-        one: "et sekund"
-        other: "{{count}} sekunder"
-      less_than_x_minutes:
-        one: "mindre end et minut"
-        other: "mindre end {{count}} minutter"
-      x_minutes:
-        one: "et minut"
-        other: "{{count}} minutter"
-      about_x_hours:
-        one: "cirka en time"
-        other: "cirka {{count}} timer"
-      x_days:
-        one: "en dag"
-        other: "{{count}} dage"
-      about_x_months:
-        one: "cirka en måned"
-        other: "cirka {{count}} måneder"
-      x_months:
-        one: "en måned"
-        other: "{{count}} måneder"
-      about_x_years:
-        one: "cirka et år"
-        other: "cirka {{count}} år"
-      over_x_years:
-        one: "mere end et år"
-        other: "mere end {{count}} år"
-
-  number:
-    format:
-      separator: ","
-      delimiter: "."
-      precision: 3
-    currency:
-      format:
-        format: "%u %n"
-        unit: "DKK"
-        separator: ","
-        delimiter: "."
-        precision: 2
-    precision:
-      format:
-        # separator:
-        delimiter: ""
-        # precision:
-    human:
-      format:
-        # separator:
-        delimiter: ""
-        precision: 1
-      storage_units: [Bytes, KB, MB, GB, TB]
-    percentage:
-      format:
-        # separator:
-        delimiter: ""
-        # precision:
-
+  account_mailer:
+    already_registered:
+      forgot: 'Har du glemt din adgangskode, kan du vælge en ny her:'
+      greeting: Hej %{recipient}
+      message: 'Nogen har prøvet at oprette en konto med din e-mailadresse. Du har allerede en konto, så intet er ændret. Log ind her:'
+      not_you: Hvis det ikke var dig, kan du se bort fra denne e-mail.
+      reset: Vælg en ny adgangskode
+      sign_in: Log ind
+      subject: 'ReCALL: du har allerede en konto'
+  actions:
+    cancel: Annuller
+    clear: Ryd
+    delete: Slet
+    edit: Rediger
+    save: Gem
+    search: Søg
   activerecord:
-    errors:
-      messages:
-        inclusion: "er ikke i listen"
-        exclusion: "er reserveret"
-        invalid: "er ikke gyldig"
-        confirmation: "stemmer ikke overens"
-        accepted: "skal accepteres"
-        empty: "må ikke udelades"
-        blank: "skal udfyldes"
-        too_long: "er for lang (maksimum {{count}} tegn)"
-        too_short: "er for kort (minimum {{count}} tegn)"
-        wrong_length: "har forkert længde (skulle være {{count}} tegn)"
-        taken: "er allerede brugt"
-        not_a_number: "er ikke et tal"
-        greater_than: "skal være større end {{count}}"
-        greater_than_or_equal_to: "skal være større end eller lig med {{count}}"
-        equal_to: "skal være lig med {{count}}"
-        less_than: "skal være mindre end {{count}}"
-        less_than_or_equal_to: "skal være mindre end eller lig med {{count}}"
-        odd: "skal være ulige"
-        even: "skal være lige"
-
-      template:
-        header:
-          one: "En fejl forhindrede {{model}} i at blive gemt"
-          other: "{{count}} fejl forhindrede denne {{model}} i at blive gemt"
-        body: "Der var problemer med følgende felter:"
- 
+    attributes:
+      card:
+        friendly_id: Overskrift
+        head: Overskrift
+        note: Note
+        pile: Bunke
+      category:
+        category_type: Kategoritype
+        friendly_id: Navn
+        name: Navn
+      category_type:
+        friendly_id: Navn
+        name: Navn
+      pile:
+        category: Kategori
+        description: Beskrivelse
+        friendly_id: Navn
+        name: Navn
+        popularity: Popularitet
+        user: Ejer
+      user:
+        friendly_id: Navn
+        locale: Sprog
+        name: Navn
+        title: Titel
+      user_preference:
+        cards_per_session: Nye kort pr. dag
+        fsrs_weights: FSRS-parametre
+  admin:
+    admin:
+      index:
+        api_keys: API-nøgler
+        application_log_files: Applikationens logfiler
+        background_jobs: Baggrundsjob
+        browse_categories: Gennemse kategorier
+        database: Database
+        errors: Fejl
+        heading: Administration
+        health:
+          error: fejl
+          healthy: sund
+          unhealthy: usund
+          warning: advarsel
+        jobs_and_failed: "%{jobs} job; %{failed} mislykkedes"
+        logs: Logfiler
+        manage_cards: Administrer kort
+        manage_categories: Administrer kategorier
+        manage_logs: Administrer logfiler
+        manage_piles: Administrer bunker
+        manage_users: Administrer brugere
+        no_scheduled_tasks: Der er ingen tilbagevendende opgaver.
+        not_enabled: Ikke aktiveret
+        optimized: "%{percent}% optimeret"
+        performance_details: Ydelsesdetaljer
+        queue_status:
+          active: aktiv
+          error: fejl
+          inactive: inaktiv
+        quick_actions: Hurtige handlinger
+        scheduled_tasks: Planlagte opgaver
+        search_content: Søg i indhold
+        signup_closed: Lukket
+        signup_heading: Nye brugere
+        signup_open: Åbent
+        signup_turn_off: Luk for nye brugere
+        signup_turn_on: Åbn for nye brugere
+        size_and_connections: 'Størrelse: %{size}; forbindelser: %{connections}'
+        solid_queue_not_configured: Solid Queue er ikke konfigureret.
+        stats:
+          cards: Kort
+          categories: Kategorier
+          piles: Bunker
+          users: Brugere
+        status_unavailable: Status utilgængelig
+        system_maintenance: Systemvedligeholdelse
+        system_status: 'Systemstatus: %{status}'
+        system_status_heading: Systemstatus
+        title: Administration - ReCALL
+        top_creators: Mest aktive brugere
+        unavailable: Utilgængelig
+        unknown: Ukendt
+        welcome: Velkommen tilbage, %{name}.
+      user:
+        admin: Administrator
+        users: Brugere
+      yjit_performance:
+        about_yjit: Om YJIT
+        about_yjit_1: YJIT er Rubys just-in-time-kompiler. Forholdet viser andelen af udførelsen, der håndteres af kompileret kode. Ugyldiggørelser er kompilerede stier, der blev kasseret, fordi runtime-antagelser ændrede sig.
+        about_yjit_2: Tallene læses direkte fra den kørende proces; intet gemmes mellem genstarter.
+        back_to_admin: Tilbage til administration
+        freed_pages: Frigjorte sider
+        heading: YJIT-ydeevne
+        invalidations: Ugyldiggørelser
+        live_pages: Aktive sider
+        metrics:
+          code_size: Kodestørrelse
+          compiled_blocks: Kompilerede blokke
+          compiled_iseqs: Kompilerede ISeqs
+          yjit_ratio: YJIT-forhold
+        not_enabled_default: Denne Ruby-runtime eksponerer ikke YJIT-målinger.
+        not_enabled_heading: YJIT er ikke aktiveret
+        requirement_html: YJIT kræver Ruby 3.3 eller nyere og en runtime bygget med YJIT-understøttelse. Aktivér det med <code>RUBY_YJIT_ENABLE=1</code>, før Rails startes.
+        runtime_details: Runtime-detaljer
+        subtitle: Aktuelle runtime-målinger.
+        title: YJIT-ydeevne - ReCALL
+    api_keys:
+      index:
+        back: Tilbage til administration
+        confirm_revoke: Tilbagekald nøglen til %{name}? Programmer, der bruger den, mister adgangen.
+        copy_now: Kopiér nøglen til %{name} nu. Den vises ikke igen.
+        create: Opret nøgle
+        created: Oprettet
+        ends_in: Slutter på
+        intro: Med en nøgle kan et program læse fra ReCALL. Der er endnu ikke åbnet for noget API, så en nøgle gør ingenting, før det sker.
+        last_used: Sidst brugt
+        name: Hvad nøglen bruges til
+        never: Aldrig
+        new_key: Ny nøgle
+        none: Der er ingen nøgler.
+        revoke: Tilbagekald
+        revoked: Tilbagekaldt %{date}
+        state: Status
+        title: API-nøgler
+    maintenance:
+      index:
+        confirm_before_running: Bekræft nedenfor, før du kører.
+        confirm_task: Jeg forstår, og jeg vil køre denne opgave.
+        delete: Slet
+        delete_confirm: Slet %{name}?
+        headers:
+          actions: Handlinger
+          file: Fil
+          modified: Ændret
+          size: Størrelse
+        heading: Systemvedligeholdelse
+        log_files: Logfiler
+        maintenance_tasks: Vedligeholdelsesopgaver
+        manage_logs: Administrer logfiler
+        no_log_files: Ingen logfiler fundet.
+        potentially_destructive: Potentielt destruktiv.
+        recent_task_results: Seneste opgaveresultater
+        run_confirm: Kør %{name}?
+        run_task: Kør opgave
+        subtitle: Kør godkendte vedligeholdelsesopgaver, og inspicér applikationens logfiler.
+        title: Systemvedligeholdelse - ReCALL
+        truncate: Tøm
+        truncate_confirm: Tøm %{name}?
+        view: Vis
+        view_logs: Vis logfiler
+      logs:
+        back_to_maintenance: Tilbage til vedligeholdelse
+        delete_confirm: Slet %{name}?
+        delete_log: Slet logfil
+        download: Download
+        errors: Fejl
+        file_path: Filsti
+        file_size: Filstørrelse
+        heading: Logfiler
+        info: Info
+        last_lines: Sidste %{count} linjer
+        last_modified: Sidst ændret
+        lines: Linjer
+        log_content: Loggens indhold
+        log_statistics: Logstatistik
+        no_log_content: Der er intet indhold i logfilen, eller filen er tom.
+        recent_log_entries: Seneste logposter
+        select_log_file: Vælg logfil
+        subtitle: Inspicér, download eller administrer applikationens logfiler.
+        title: Logfiler - ReCALL
+        truncate_confirm: Tøm %{name}?
+        truncate_log: Tøm logfil
+        view_log: Vis logfil
+        warnings: Advarsler
+    users:
+      index:
+        found: Fandt %{count} brugere, der matcher “%{query}”.
+        headers:
+          actions: Handlinger
+          admin_status: Administratorstatus
+          content: Indhold
+          created: Oprettet
+          last_login: Seneste login
+          status: Status
+          user: Bruger
+        heading: Brugeradministration
+        search_placeholder: Søg efter e-mail eller navn...
+        subtitle: Administrer konti og administrativ adgang.
+        title: Brugeradministration - ReCALL
+      user_row:
+        activated: Aktiveret
+        admin: Administrator
+        delete_user_confirm: Slet %{email} og alt deres indhold?
+        delete_user_title: Slet bruger %{email}
+        make_admin_confirm: Gør %{email} til administrator?
+        never: Aldrig
+        not_activated: Ikke aktiveret
+        remove_admin_confirm: Fjern administratorrettigheder fra %{email}?
+        toggle_admin: Skift administratorstatus
+        user: Bruger
+  card_reviews:
+    done:
+      held_back:
+        one: "%{count} nyt kort er gemt til i morgen."
+        other: "%{count} nye kort er gemt til i morgen."
+      more_new: Lær flere nye kort nu
+      next_review: Næste kort om %{time}.
+    form:
+      how_well: Hvor godt huskede du det?
+      keyboard_help_html: Tryk på <kbd>↓</kbd> for at vise svaret, <kbd>1</kbd>–<kbd>4</kbd> for at vurdere, og <kbd>↑</kbd> for at vende tilbage.
+      ratings:
+        again: Igen
+        easy: Let
+        good: Godt
+        hard: Svært
+  cards:
+    card_row:
+      delete_confirm: Er du sikker på, at du vil slette dette kort?
+    edit:
+      heading: Rediger kort
+      title: Rediger kort - ReCALL
+    editors:
+      refused: Kun billeder i formaterne PNG, JPEG, GIF og WebP på højst %{limit} kan tilføjes.
+    form:
+      back: Bagside
+      back_placeholder: Svar eller løsning
+      create: Opret kort
+      errors_heading:
+        one: 1 fejl forhindrede kortet i at blive gemt
+        other: "%{count} fejl forhindrede kortet i at blive gemt"
+      front: Forside
+      front_placeholder: Spørgsmål eller opgave
+      head: Overskrift
+      note: Referencebemærkning
+      published: Publiceret
+      update: Opdater kort
+    index:
+      empty: Ingen kort fundet.
+      headers:
+        actions: Handlinger
+        created: Oprettet
+        head: Overskrift
+        number: "#"
+        preview: Forhåndsvisning
+        status: Status
+      heading: Kort i %{pile}
+      new_card: Nyt kort
+      search_placeholder: Søg i kort
+      title: Kort i %{pile} - ReCALL
+    new:
+      heading: Nyt kort i %{pile}
+      title: Nyt kort - ReCALL
+    show:
+      back: Bagside
+      back_to_pile: Tilbage til bunken
+      delete_confirm: Er du sikker på, at du vil slette dette kort?
+      front: Forside
+      note: Note
+  categories:
+    categories_table:
+      empty_body: Prøv en anden søgning, eller opret en ny kategori.
+      empty_heading: Ingen kategorier fundet
+      headers:
+        actions: Handlinger
+        category: Kategori
+        created: Oprettet
+        statistics: Statistik
+        status: Status
+    category_row:
+      delete_confirm: Er du sikker på, at du vil slette %{name}?
+      learn_category: Lær %{name}
+    edit:
+      heading: Rediger kategori
+      title: Rediger kategori - ReCALL
+    form:
+      category_type: Kategorietype
+      category_type_prompt: Vælg en kategorietype
+      create: Opret kategori
+      errors_heading:
+        one: 1 fejl forhindrede kategorien i at blive gemt
+        other: "%{count} fejl forhindrede kategorien i at blive gemt"
+      name: Navn
+      published: Publiceret
+      update: Opdater kategori
+    index:
+      heading: Kategorier
+      new_category: Ny kategori
+      search_placeholder: Søg i kategorier
+      subtitle: Gennemse offentlige kategorier med flashcards.
+      title: Kategorier - ReCALL
+    new:
+      heading: Ny kategori
+      title: Ny kategori - ReCALL
+    show:
+      headers:
+        author: Oprettet af
+        cards: Kort
+        created: Oprettet
+        name: Navn
+        status: Status
+        usage: Anvendelser
+      new_pile: Ny bunke
+      no_piles: Der er endnu ingen bunker i denne kategori.
+      piles: Bunker
+      practice: Øv alle
+      title: 'Kategori: %{name} - ReCALL'
+  category_learning:
+    learn:
+      back_to_category: Tilbage til kategorien
+      done: Du er færdig med denne kategori for nu.
+    practice:
+      again: Bland og start forfra
+      empty: Denne kategori har ingen publicerede kort.
+      help: Alle kort i tilfældig rækkefølge. Intet gemmes, så øvelsen ændrer ikke, hvornår kortene kommer igen i Lær.
+      practice: Øv alle
+      title: Øv %{category} - ReCALL
+  category_types:
+    category_type_row:
+      delete: Slet
+      delete_confirm: Slet denne kategoritype og dens kategorier?
+      edit: Rediger
+      view: Vis
+    edit:
+      heading: Rediger kategoritype
+      subtitle: Opdater denne kategoritype.
+      title: Rediger kategoritype - ReCALL
+      update: Opdater kategoritype
+      view: Vis
+    form:
+      name_placeholder: f.eks. Biologi, Førstehjælp, Historie
+      published: Publiceret og synlig for almindelige brugere
+    index:
+      create_category_type: Opret kategoritype
+      empty_body: Opret en kategoritype for at organisere relaterede kategorier.
+      empty_heading: Ingen kategorityper fundet
+      headers:
+        actions: Handlinger
+        categories: Kategorier
+        created: Oprettet
+        name: Navn
+        status: Status
+      heading: Kategorityper
+      new_category_type: Ny kategoritype
+      search_placeholder: Søg i kategorityper...
+      subtitle: Organiser kategorier i nyttige emner.
+      title: Kategorityper - ReCALL
+    new:
+      create: Opret kategoritype
+      heading: Ny kategoritype
+      subtitle: Opret en kategoritype for at organisere relaterede emner.
+      title: Ny kategoritype - ReCALL
+    show:
+      back: Tilbage til kategorityper
+      categories_count: Antal kategorier
+      categories_count_value:
+        one: "%{count} kategori"
+        other: "%{count} kategorier"
+      category_types: Kategorityper
+      created: Oprettet
+      draft: Kladde
+      draft_not_visible: Kladde - ikke synlig for brugere
+      last_updated: Sidst opdateret
+      published: Publiceret
+      published_visible: Publiceret og synlig for brugere
+      status: Status
+      title: "%{name} - ReCALL"
+  counts:
+    cards:
+      one: "%{count} kort"
+      other: "%{count} kort"
+    categories:
+      one: "%{count} kategori"
+      other: "%{count} kategorier"
+    piles:
+      one: "%{count} bunke"
+      other: "%{count} bunker"
+    uses:
+      one: "%{count} anvendelse"
+      other: "%{count} anvendelser"
+  devise:
+    confirmations:
+      new:
+        resend_confirmation_instructions: Send bekræftelsesinstruktioner igen
+      send_paranoid_instructions: Hvis din e-mailadresse findes i vores database, sender vi dig om et par minutter en e-mail med instruktioner til at bekræfte den.
+    mailer:
+      email_changed:
+        not_you: Hvis det ikke var dig, så log ind og skift din adgangskode, eller skriv til os.
+      password_change:
+        not_you: 'Hvis det ikke var dig, så vælg en ny adgangskode nu:'
+        not_you_action: Vælg en ny adgangskode
+      reset_password_instructions:
+        subject: 'ReCALL: vælg en ny adgangskode'
+        valid_for: Linket virker i %{hours} timer.
+    passwords:
+      edit:
+        change_my_password: Skift min adgangskode
+        change_your_password: Skift din adgangskode
+        confirm_new_password: Bekræft ny adgangskode
+        new_password: Ny adgangskode
+      new:
+        forgot_your_password: Har du glemt din adgangskode?
+        send_me_reset_password_instructions: Send mig instruktioner til at nulstille adgangskoden
+      send_instructions: Send instruktioner
+      send_paranoid_instructions: Hvis din e-mailadresse findes i vores database, sender vi dig om et par minutter en e-mail med et link til at nulstille din adgangskode.
+    registrations:
+      edit:
+        are_you_sure: Er du sikker?
+        back_to_recall: Tilbage til ReCALL
+        cancel_my_account: Slet min konto
+        cards_per_session_hint: Hvor mange nye kort der skal vises hver dag i hver bunke eller kategori.
+        currently_waiting_confirmation_for_email: Venter på bekræftelse af %{email}
+        fsrs_weights_hint: Standardværdierne for FSRS-6 er udfyldt. Ændr dem kun, hvis du kender din læringshistorik; ryd feltet for at bruge standardværdierne.
+        learning_settings: Læring
+        leave_blank_if_you_don_t_want_to_change_it: Lad feltet stå tomt, hvis du ikke vil ændre den
+        password_to_delete: Din adgangskode, for at slette kontoen
+        title: Rediger konto
+        two_factor: Totrinslogin
+        two_factor_manage: Indstil totrinslogin
+        two_factor_off: Det er slået fra. Du kan slå det til, hvis du vil have ekstra beskyttelse.
+        two_factor_on: Det er slået til.
+        unhappy: Utilfreds?
+        update: Opdater
+        we_need_your_current_password_to_confirm_your_changes: Vi skal bruge din nuværende adgangskode for at bekræfte ændringerne
+      new:
+        confirm_password: Bekræft adgangskode
+        leave_empty: Lad dette felt være tomt
+        sign_up: Opret konto
+    sessions:
+      new:
+        choose_password: Vælg en ny adgangskode
+        code: Kode (totrinslogin)
+        code_hint: Kun hvis du har slået det til. Ellers lad feltet være tomt.
+        old_account: Havde du en konto på det gamle ReCALL? Den findes også her, men den skal have en ny adgangskode.
+        remember_me: Husk mig
+        sign_in: Log ind
+    shared:
+      links:
+        didn_t_receive_confirmation_instructions: Modtog du ikke bekræftelsesinstruktionerne?
+        didn_t_receive_unlock_instructions: Modtog du ikke instruktionerne til oplåsning?
+        forgot_your_password: Har du glemt din adgangskode?
+        sign_in: Log ind
+        sign_in_with: Log ind med %{provider}
+        sign_up: Opret konto
+      minimum_password_length: Mindst %{count} tegn
+    unlocks:
+      new:
+        resend_unlock_instructions: Send instruktioner til oplåsning igen
+      send_paranoid_instructions: Hvis din konto findes, sender vi dig om et par minutter en e-mail med instruktioner til at låse den op.
+  errors:
+    icon_config:
+      missing_bg_color: Ikonopsætningen mangler en baggrundsfarve
+      missing_category: Ikonopsætningen mangler en kategori
+      missing_lucide: Ikonopsætningen mangler et Lucide-ikon
+      missing_text_color: Ikonopsætningen mangler en tekstfarve
+      missing_tooltip: Ikonopsætningen mangler et værktøjstip
+    messages:
+      not_saved: Ikke gemt
+    size_config:
+      missing_container_size: Størrelsesopsætningen mangler en beholderstørrelse
+      missing_description: Størrelsesopsætningen mangler en beskrivelse
+      missing_icon_size: Størrelsesopsætningen mangler en ikonstørrelse
+      missing_usage: Størrelsesopsætningen mangler en anvendelse
+    user_preference:
+      invalid_fsrs_weights: FSRS-parametre skal være 21 endelige tal
+  feeds:
+    feed:
+      description: Nyeste bunker fra læringsplatformen ReCALL
+      latest_in: Nyeste i %{category}
+      latest_piles: Nyeste bunker
+      no_description: Ingen beskrivelse
+    index:
+      category: Kategori
+      category_description: Abonnér på opdateringer for en bestemt kategori.
+      category_feeds: Feeds pr. kategori
+      empty: Tom
+      feeds: Feeds
+      global_description: Nyeste bunker fra alle publicerede kategorier.
+      global_feed: Alle kategorier
+      heading: Feeds
+      json: JSON
+      no_categories: Der er ingen publicerede kategorier.
+      piles: Bunker
+      rss: RSS
+      subtitle: Abonnér på publiceret læringsindhold.
+      title: Feeds - ReCALL
+      xml: XML
+  flash:
+    admin:
+      api_key_revoked: Nøglen er tilbagekaldt.
+      signup_disabled: Der er nu lukket for nye brugere.
+      signup_enabled: Der er nu åbent for nye brugere.
+    admin_maintenance:
+      cannot_delete_current: De aktuelle logfiler kan ikke slettes
+      delete_failed: 'Logfilen kunne ikke slettes: %{message}'
+      invalid_log: Ugyldig logfil angivet
+      invalid_task: Ugyldig opgave angivet
+      log_deleted: Logfilen '%{name}' blev slettet
+      log_missing: Logfilen findes ikke
+      log_truncated: Logfilen '%{name}' blev tømt
+      requires_confirmation: Denne opgave kræver bekræftelse
+      task_completed: Opgaven '%{name}' blev gennemført
+      task_failed: 'Opgaven ''%{name}'' mislykkedes: %{message}'
+      truncate_failed: 'Logfilen kunne ikke tømmes: %{message}'
+    admin_users:
+      cannot_delete_last: Den sidste administrator kan ikke slettes
+      cannot_remove_last: Administratorrettighederne for den sidste administrator kan ikke fjernes
+      delete_failed: 'Brugeren kunne ikke slettes: %{message}'
+      deleted: Brugeren %{email} blev slettet
+      made_admin: Brugeren %{email} blev gjort til administrator
+      removed_admin: Brugeren %{email} blev fjernet som administrator
+      update_failed: Brugeren kunne ikke opdateres
+      updated: Brugeren %{email} blev opdateret
+    cards:
+      created: Kortet blev oprettet.
+      destroyed: Kortet blev slettet.
+      status_updated: Kortets status blev opdateret.
+      updated: Kortet blev opdateret.
+    categories:
+      added_to_pile: Kategorien blev tilføjet til bunken.
+      create_failed: Kategorien kunne ikke oprettes.
+      created: Kategorien blev oprettet.
+      deleted: Kategorien blev slettet.
+      status_updated: Kategoriens status blev opdateret.
+      update_failed: Kategorien kunne ikke opdateres.
+      updated: Kategorien blev opdateret.
+    category_types:
+      created: Kategoritypen blev oprettet.
+      destroyed: Kategoritypen blev slettet.
+      status_updated: Kategoritypens status blev opdateret.
+      updated: Kategoritypen blev opdateret.
+    piles:
+      created: Bunken blev oprettet.
+      destroyed: Bunken blev slettet.
+      export_denied: Du har ikke tilladelse til at eksportere denne bunke.
+      export_failed: 'Eksport mislykkedes: %{message}'
+      file_too_large: Filen er større end %{limit}.
+      import_failed: Import mislykkedes.
+      import_failed_with_message: 'Import mislykkedes: %{message}'
+      import_permission: Du skal være logget ind og eje en publiceret bunke i en offentlig kategori for at importere kort.
+      import_renamed: "%{count} kort havde samme navn og blev omdøbt."
+      import_skipped: "%{count} kort blev sprunget over."
+      import_success: Importerede %{count} kort.
+      invalid_csv: 'Ugyldigt CSV-format: %{message}'
+      no_file: Ingen fil valgt til import.
+      renamed_cards: 'Nye navne: %{names}.'
+      status_updated: Bunkens status blev opdateret.
+      updated: Bunken blev opdateret.
+    two_factor:
+      'off': Totrinslogin er slået fra.
+      wrong: Adgangskoden eller koden var forkert.
+      wrong_password: Adgangskoden var forkert.
+    user_preferences:
+      updated: Læringsindstillingerne blev opdateret.
+    users:
+      delete_needs_password: Adgangskoden var forkert, så din konto er ikke slettet.
+      last_admin: Du er den eneste administrator. Gør en anden til administrator, før du sletter din konto.
+      sign_up_closed: Der er lukket for nye brugere lige nu.
+      sign_up_not_verified: Vi kunne ikke bekræfte, at du er et menneske. Prøv igen.
+      sign_up_refused: Kontoen blev ikke oprettet, fordi et skjult felt var udfyldt. Prøv igen uden et program, der udfylder formularer.
+  info:
+    about:
+      built_with: Det er skrevet i Ruby med Ruby on Rails, Hotwire, Bulma og SQLite.
+      free_software: ReCALL er fri software. Brugerkonti er private, mens publicerede bunker er offentlige læringsressourcer.
+      heading: Hvem står bag ReCALL?
+      intro: ReCALL er skabt af Svend Gundestrup som et læringsværktøj til medicinstuderende og alle andre, der har gavn af repetition med voksende mellemrum og flashcards.
+      license_link: Læs GNU Affero General Public License v3.0
+      title: Om - ReCALL
+    error404:
+      go_home: Gå til forsiden
+      heading: Fejl 404
+      missing_page_prefix: Siden
+      missing_page_suffix: kunne ikke findes.
+      search: Søg
+      subtitle: Siden blev ikke fundet
+      title: Siden blev ikke fundet - ReCALL
+    getting_started:
+      about_learning: Læs, hvordan ReCALL planlægger din læring
+      contents: På denne side
+      create_heading: Opret dine egne kort
+      create_step_1: Log ind, eller opret en konto.
+      create_step_2: Åbn en offentlig kategori.
+      create_step_3: Opret en bunke, og tilføj derefter kort med et spørgsmål, et svar og eventuelt en henvisning.
+      create_step_4: Brug import, når du allerede har kort i CSV-, JSON- eller XML-format.
+      heading: Kom i gang med ReCALL
+      icon_add: Opret en bunke eller et kort.
+      icon_categories: Gennemse kategorier.
+      icon_delete: Slet indhold, du ejer.
+      icon_edit: Rediger indhold, du ejer.
+      icon_learn: Begynd at lære en bunke.
+      icon_piles: Åbn en kortbunke.
+      icon_search: Søg efter kategorier, bunker og kort.
+      icons_heading: Ikoner og funktioner
+      import_export_heading: Import og eksport
+      import_export_html: Bunker kan importeres og eksporteres som CSV, JSON eller XML. CSV-filer bruger kolonneoverskrifterne <code>head,front,back,note</code>; kun <code>head</code> og <code>front</code> er påkrævet.
+      learn_heading: Lær en eksisterende bunke
+      learn_step_1: Søg eller gennemse kategorier.
+      learn_step_2: Åbn en bunke.
+      learn_step_3_html: Vælg <strong>Lær</strong>.
+      learn_step_4: Vis svaret, når du er klar, og gå derefter videre til næste kort.
+      publication: Kategorier, bunker og kort kan publiceres eller afpubliceres. Offentlige besøgende ser kun indhold, hvor hele publiceringskæden er publiceret.
+      publication_heading: Publicering
+      shortcut_back: tilbage til bunken
+      shortcut_next: næste kort
+      shortcut_previous: forrige kort
+      shortcut_rate: vurder, hvor godt du huskede kortet, når du er logget ind
+      shortcut_reveal: vis svaret
+      shortcuts_heading: Tastaturgenveje
+      title: Kom i gang - ReCALL
+    history:
+      current: Den nuværende version er en komplet omskrivning i Rails 8 med SQLite, Hotwire, Bulma, Action Text, Solid Queue, Solid Cache og Solid Cable.
+      goal: 'Målet er uændret: at gøre det nemt at oprette, dele og lære kortbunker.'
+      heading: ReCALLs historie
+      origin: ReCALL startede som en lille Rails-applikation til flashcards og er blevet moderniseret gennem flere generationer af Rails.
+      timeline:
+      - date: '2006-10-23'
+        badge: Start
+        text: Starten på ReCALL, dengang kendt som FlashCard. Den første version var skrevet i PHP
+      - date: '2007-01-31'
+        badge: Migrering
+        text: Skiftede fra PHP til Ruby on Rails
+      - date: '2007-03-18'
+        text: Var tæt på en færdig app med loginfunktion
+      - date: '2007-04-16'
+        text: Implementerede en WYSIWYG-editor
+      - date: Slutningen af april 2007
+        badge: Omdøbning
+        text: Navneændring fra FlashCard til ReCALL
+      - date: '2007-05-03'
+        text: Faner implementeret
+      - date: Sommeren 2007
+        badge: Lancering
+        text: ReCALL gik online til betatest
+      - date: Foråret 2008
+        badge: Infrastruktur
+        text: Skiftede hostingudbyder til Site5.
+        items:
+        - Opdaterede også applikationen til RoR 2.0.2
+        - Skiftede til en anden loginfunktion
+      - date: Sommeren 2008
+        badge: Funktioner
+        text: 'Opdaterede ReCALL-ændringer:'
+        items:
+        - Kortsøgning med Ferret (søgemaskine)
+        - Import af CSV (kommaseparerede værdier)
+        - Eksport af CSV (kommaseparerede værdier)
+        - Opdateret statistikside med en »populær«-tæller
+        - Opdaterede sider, så antallet af bunker/kort vises
+        - Opdaterede siden om hvem der støtter ReCALL
+        - Opdaterede ReCALL til Rails 2.1.0
+        - Opdaterede ReCALL med en AJAX-baseret kortopretter
+      - date: '2009-02-11'
+        items:
+        - Opdaterede appen til Rails 2.2.2
+        - Rettede nogle AJAX-fejl
+        - Implementerede træk-og-slip-sortering for kort i en bunke
+        - Lagde grundlaget for at oversætte ReCALL til dansk
+      - date: '2009-07-01'
+        badge: Oprydning
+        items:
+        - Fjernede Ferret-søgningen på grund af problemer
+        - Ryddede op
+      - date: '2011-02-14'
+        text: Opdaterede til nyeste Rails og ryddede op for at optimere ydeevnen
+      - date: 2026-12
+        badge: Genopbygning
+        text: Komplet omskrivning i Rails 8.1 og Ruby 3.4.
+        items:
+        - SQLite med FTS5-søgning
+        - Hotwire (Turbo + Stimulus), Bulma med Dart Sass, Importmap, Lucide-ikoner
+        - Solid Queue, Solid Cache og Solid Cable
+        - HTTP-caching for gæster, nøglebaseret fragmentcaching og cached statistik
+        - Opdateringer af kort og bunker i realtid via Turbo Streams
+        - Komplet Minitest-suite inklusive systemtests
+      - date: Fremtiden?
+        badge: Åben
+        text: Forslag er velkomne
+      timeline_heading: Projektets tidslinje
+      title: Historie - ReCALL
+    index:
+      browse_categories: Gennemse kategorier
+      most_popular_piles: Mest populære bunker
+      newest_piles: Nyeste bunker
+      no_latest_piles: Der er endnu ikke oprettet nogen bunker.
+      no_popular_piles: Der er endnu ikke offentliggjort nogen bunker.
+      rss_description: Nyeste bunker
+      rss_title: Bunker
+      search_piles: Søg i bunker
+      subtitle: Lær hvad som helst med enkle, søgbare kortbunker.
+      title: ReCALL - Fordi du kan
+      welcome: Velkommen til ReCALL
+    learning:
+      again_html: "<strong>Igen</strong> (rød): du havde glemt det. Det kommer igen inden for få minutter."
+      browse_categories: Gennemse kategorier
+      category_html: "<strong>Lær en kategori</strong> blander kortene fra alle dens bunker: først dem, der skal gentages, derefter nye i tilfældig rækkefølge. Vælg Lær ud for en kategori."
+      choose_heading: Vælg, hvordan du vil lære
+      daily_limit: Der er højst %{count} nye kort om dagen for hver bunke eller kategori, fordi hvert nyt kort giver gentagelser i de følgende dage. Du kan altid bede om flere.
+      easy_html: "<strong>Let</strong> (blå): du vidste det med det samme. Der går længst tid, før det kommer igen."
+      features:
+        browse: Gennemse kortene i en bunke
+        due: Se, hvor mange kort der venter på dig
+        overview: Se dine svageste bunker og sværeste kort
+        practice: Øv en hel kategori i tilfældig rækkefølge
+        rate: Vurder kort, og få hvert af dem igen på det rette tidspunkt
+        review: Gentag kort fra alle dine bunker på én gang
+      formulas: de nuværende formler
+      good_html: "<strong>Godt</strong> (grøn): du huskede det. Ventetiden vokser for hver gang."
+      guest: Uden konto
+      hard_html: "<strong>Svært</strong> (gul): du huskede det med besvær. Ventetiden er kortere end for Godt."
+      heading: Sådan fungerer læring
+      intro: ReCALL bruger repetition med voksende mellemrum. Du ser et kort igen, kort før du sandsynligvis glemmer det, så du bruger tiden på de kort, der har brug for det.
+      my_learning: Gå til Min læring
+      'no': Nej
+      pile_html: "<strong>Lær en bunke</strong> viser de kort, der skal gentages, og derefter nye kort i bunkens rækkefølge. Åbn en bunke, og vælg Lær."
+      practice_html: "<strong>Øv alle</strong> blander alle kort i en kategori. Intet gemmes, så det ændrer ikke din plan. Nyttigt lige før en eksamen."
+      progress_green_html: "<strong>Grøn</strong>: 85 % eller mere. Det kan du rigtig godt."
+      progress_heading: Følg din fremgang
+      progress_image: Min læring med en grøn, en gul og en rød bunke
+      progress_intro: Min læring på din profilside viser, hvor meget af hver bunke du forventes at huske i dag. De svageste bunker står først.
+      progress_red_html: "<strong>Rød</strong>: under 60 %. Begynd her."
+      progress_yellow_html: "<strong>Gul</strong>: fra 60 % til 85 %. Det er tid til at gentage."
+      rate_intro: Prøv at svare, vis svaret, og angiv derefter, hvor godt du huskede det. Hver knap viser, hvornår kortet kommer igen.
+      ratings_image: Et kort med de fire vurderingsknapper i rød, gul, grøn og blå
+      review_html: "<strong>Gentag kort</strong> samler de kort, der skal gentages, fra alle dine bunker, uden nye kort. Du finder det på din profilside."
+      schedule: Planen laves af FSRS, en åben metode, der anslår, hvor godt du husker hvert kort. Målet er, at et kort kommer igen, når du stadig har 90 % chance for at huske det.
+      signed_in: Logget ind
+      signed_in_heading: Det får du ved at logge ind
+      sources_html: FSRS bygger på artiklen %{paper} af Ye, Su og Cao (KDD 2022). Metoden er udviklet siden; se %{formulas}.
+      strategy_heading: Læringsstrategien
+      title: Læring - ReCALL
+      'yes': Ja
+    license:
+      back_to_about: Tilbage til Om
+      heading: GNU Affero General Public License v3.0
+      intro_1: 'ReCALL er fri software: du kan videredistribuere det og/eller ændre det under betingelserne i GNU Affero General Public License, som udgivet af Free Software Foundation, enten version 3 af licensen eller (efter dit valg) enhver senere version.'
+      intro_2: GNU Affero General Public License er en fri copyleft-licens til software og andre former for værker.
+      logo_alt: AGPL v3-licens
+      title: Licens - ReCALL
+    privacy:
+      account: 'Din konto: e-mailadresse, navn, titel, sprog og indstillinger for læring. Adgangskoden gemmes kun i en forvansket form, der ikke kan læses. Med totrinslogin gemmes en hemmelig nøgle til din app krypteret.'
+      contact: 'Spørgsmål om dine data:'
+      content: 'Det du laver: bunker, kort og billeder. Offentliggjorte bunker kan læses af alle og viser dit navn, som også kan stå i statistikken.'
+      cookies: 'ReCALL bruger kun nødvendige cookies: en holder dig logget ind, mens du bruger siden, og en husker dig, hvis du beder om det. Dit valg af lyst eller mørkt tema gemmes i din browser.'
+      cookies_heading: Cookies
+      delete: Log ind, åbn indstillingerne for din konto, og vælg at slette den. Dine bunker, kort og din læringshistorik bliver slettet med den.
+      delete_heading: Sådan får du det slettet
+      errors: Når appen fejler, gemmer den fejlen, siden, din IP-adresse, browser og, hvis du er logget ind, din konto. Kun administratorer kan læse det, og det slettes, når fejlen ikke er sket i 30 dage.
+      heading: Privatliv
+      intro: Her kan du se, hvad ReCALL gemmer om dig, hvor længe, og hvordan du får det slettet. Der er ingen reklamer og ingen sporing fra andre.
+      learning: 'Din læringshistorik: hvilke kort du har øvet, hvornår, og hvordan du vurderede dem.'
+      logs: Serverens logfiler noterer IP-adressen og de sider, der bliver hentet. Gamle logfiler bliver overskrevet.
+      old_site: Konti og bunker fra den gamle ReCALL er flyttet hertil. Gamle adgangskoder er ikke.
+      sign_ins: 'Login: hvor mange gange du har logget ind, tidspunkt og IP-adresse for de to seneste.'
+      stored_heading: Hvad bliver gemt
+      time_account: Din konto og det, der hører til den, gemmes, indtil du sletter kontoen.
+      time_backups: Slettede data kan findes i sikkerhedskopier, indtil de er erstattet af nyere.
+      time_heading: Hvor længe
+      time_unconfirmed: En konto, hvor e-mailadressen ikke bekræftes inden %{count} dage, bliver slettet.
+      title: Privatliv - ReCALL
+      turnstile: Når du opretter en konto, tjekker Cloudflare Turnstile, at du ikke er et program. Cloudflare modtager da din IP-adresse og oplysninger om din browser.
+    statistics:
+      cards: Kort
+      categories: Kategorier
+      heading: Statistik
+      most_popular_piles: Mest populære bunker
+      newest_cards: Nyeste kort
+      newest_piles: Nyeste bunker
+      overview: Overblik
+      piles: Bunker
+      popularity: 'Popularitet: %{count}'
+      title: Statistik - ReCALL
+      top_card_creators: Brugere med flest kort
+      top_pile_creators: Brugere med flest bunker
+      updated_cards: Senest opdaterede kort
+      users: Brugere
+  layouts:
+    application:
+      rss_title: Nye bunker i ReCALL
+      title: ReCALL - Fordi du kan
+  locales:
+    automatic: Automatisk (browserens sprog)
+    name:
+      da: Dansk
+      en: English
+    preference: Foretrukket sprog
+    preference_hint: Bruges, når du er logget ind. Automatisk følger din browser og falder tilbage til engelsk.
+    switch: Sprog
+  navigation:
+    cards: Kort
+    categories: Kategorier
+    piles: Bunker
+  piles:
+    add_card_form:
+      add_new_card: Tilføj nyt kort
+      back: Bagside
+      back_placeholder: Svar eller løsning
+      close: Luk
+      front: Forside
+      front_placeholder: Spørgsmål eller opgave
+      head: Overskrift
+      head_placeholder: Kortets titel eller nøgleord
+      notes: Noter
+      notes_placeholder: Henvisning eller hint
+      save_card: Gem kort
+    add_card_section:
+      add_new_card: Tilføj nyt kort til denne bunke
+    edit:
+      heading: Rediger bunke
+      title: Rediger bunke - ReCALL
+    form:
+      create: Opret bunke
+      description: Beskrivelse
+      errors_heading:
+        one: 1 fejl forhindrede bunken i at blive gemt
+        other: "%{count} fejl forhindrede bunken i at blive gemt"
+      name: Navn
+      published: Publiceret
+      update: Opdater bunke
+    importexport:
+      csv: CSV
+      export_cards: Eksportér kort
+      import_cards: Importér kort
+      json: JSON
+      xml: XML
+    index:
+      empty: Der er endnu ingen bunker.
+      headers:
+        author: Oprettet af
+        cards: Kort
+        created: Oprettet
+        name: Navn
+        status: Status
+        usage: Anvendelser
+      heading: Bunker i %{category}
+      new_pile: Ny bunke
+      subtitle: Vælg en bunke for at se eller lære den.
+      title: Bunker i %{category} - ReCALL
+    learning_breadcrumb:
+      learn: Lær
+    learning_card:
+      answer: Svar
+      question: Spørgsmål
+      reference: Henvisning
+      reveal_answer: Vis svaret
+    learning_page:
+      back_to_pile: Tilbage til bunken
+      card_of: Kort %{page} af %{pages}
+      empty: Denne bunke har ingen publicerede kort at lære.
+      keyboard_help_html: Tryk på <kbd>↓</kbd> for at vise svaret, <kbd>←</kbd>/<kbd>→</kbd> for at navigere, og <kbd>↑</kbd> for at vende tilbage.
+      next: Næste →
+      previous: "← Forrige"
+      title: Læring af %{pile} - ReCALL
+    new:
+      heading: Ny bunke i %{category}
+      title: Ny bunke - ReCALL
+    show:
+      by: af %{author}
+      cards: Kort
+      delete_confirm: Er du sikker på, at du vil slette %{name}?
+      edit_pile: Rediger bunke
+      empty: Denne bunke har endnu ingen kort.
+      headers:
+        actions: Handlinger
+        created: Oprettet
+        head: Overskrift
+        number: "#"
+        preview: Forhåndsvisning
+        status: Status
+      import_export: Import / Eksport
+      learn: Lær
+    study:
+      browse: Gennemse alle kort
+      done: Du er færdig med denne bunke for nu.
+      due_count:
+        one: "%{count} til gentagelse"
+        other: "%{count} til gentagelse"
+      new_count:
+        one: "%{count} nyt"
+        other: "%{count} nye"
+  rate_limited:
+    body: Prøv igen senere.
+    title: For mange forespørgsler
+  reviews:
+    show:
+      button:
+        one: Gentag %{count} kort
+        other: Gentag %{count} kort
+      done: Du har ikke flere kort at gentage lige nu.
+      heading: Gentag kort fra alle bunker
+      not_started: Åbn en bunke, og vælg Lær for at begynde på dine første kort.
+      title: Gentag - ReCALL
+  search:
+    index:
+      browse_categories: Gennemse kategorier
+      card: Kort
+      category: Kategori
+      heading: Søg
+      limited: Kun de første %{count} af hver slags vises. Tilføj et ord for at indsnævre søgningen.
+      location: Placering
+      name: Navn
+      no_results_body: Prøv et andet søgeord, eller gennemse de offentlige kategorier.
+      no_results_heading: Ingen resultater fundet
+      pile: Bunke
+      placeholder: Søg efter kategorier, bunker eller kort...
+      results_heading:
+        one: "%{count} resultat for “%{query}”"
+        other: "%{count} resultater for “%{query}”"
+      submit: Søg
+      subtitle: Find kategorier, bunker og kort.
+      title: Søg - ReCALL
+      type: Type
+  shared:
+    dark_mode_toggle:
+      label: Skift mellem lys og mørk tilstand
+    flash_messages:
+      dismiss: Luk
+    footer:
+      about: Om
+      history: Historie
+      privacy: Privatliv
+      rss: RSS
+    form_errors:
+      heading:
+        one: 1 fejl forhindrede posten i at blive gemt
+        other: "%{count} fejl forhindrede posten i at blive gemt"
+    header:
+      admin: Admin
+      categories: Kategorier
+      getting_started: Kom i gang
+      learning: Læring
+      menu: Menu
+      search: Søg
+      sign_in: Log ind
+      sign_out: Log ud
+      sign_up: Opret konto
+      statistics: Statistik
+    publish_toggle:
+      saving: Gemmer...
+    search_form:
+      search: Søg
+    statistics_cards_top_creators:
+      cards: Kort
+      creator: Oprettet af
+      rank: Placering
+    statistics_piles_top_creators:
+      creator: Oprettet af
+      popularity: Popularitet
+      rank: Placering
+    user_profile:
+      account: Konto
+      admin: Administrator
+      cards: Kort
+      headers:
+        cards: Kort
+        category: Kategori
+        created: Oprettet
+        pile: Bunke
+        status: Status
+      joined: Tilmeldt
+      no_piles: Denne bruger har ikke oprettet nogen bunker.
+      not_provided: Ikke angivet
+      piles: Bunker
+      sort_by: Sortér efter %{column}
+      title_label: Titel
+      user: Bruger
+  status_badges:
+    draft: Kladde
+    published: Publiceret
+    unpublished: Ikke publiceret
+  tooltips:
+    about: Om ReCALL
+    account: Konto
+    activity: Aktivitet i baggrundsjob
+    add: Tilføj nyt element
+    admin: Administrator
+    alert_circle: Fejlmeddelelse
+    alert_triangle: Advarselsmeddelelse
+    back: Gå tilbage
+    cancel: Annuller
+    cards: Kort
+    category: Kategorier
+    check_circle: Succesmeddelelse
+    corner_down_right: Naviger ned og til højre
+    delete: Slet dette element
+    edit: Rediger dette element
+    export: Eksportér indhold
+    flame: Populært indhold
+    forward: Gå videre
+    getting_started: Kom godt i gang
+    heart: Sund status
+    help: Få hjælp
+    history: Vis historik og seneste aktivitet
+    home: Gå til forsiden
+    import: Importér indhold
+    info: Informationsmeddelelse
+    learn: Start læring
+    log_in: Log ind på din konto
+    log_out: Log ud af din konto
+    mail: Send e-mail
+    move_down: Flyt ned
+    move_up: Flyt op
+    pile: Kortbunker
+    reveal_answer: Vis svaret
+    rss: Abonnér på RSS-feeds
+    save: Gem ændringer
+    save_new: Opret nyt element
+    search: Søg efter indhold
+    settings: Åbn kontoindstillinger
+    show: Vis detaljer
+    statistics: Vis statistik og analyser
+    unlock: Lås din konto op
+    x: Luk
+  two_factors:
+    codes:
+      done: Jeg har gemt dem
+      keep: 'Totrinslogin er slået til. Gem disse koder et sikkert sted nu: de vises ikke igen. Hver kode virker én gang, hvis du mister din telefon.'
+      title: Dine reservekoder
+    show:
+      back: Tilbage til kontoindstillinger
+      code: Kode fra appen
+      current_password: Din adgangskode
+      intro: Med totrinslogin skal du bruge din adgangskode og en kode fra en app på din telefon. Det er frivilligt.
+      'on': Totrinslogin er slået til.
+      or_type: 'Eller skriv denne nøgle ind i appen:'
+      scan: 'Scan denne med en godkendelsesapp, for eksempel den, der er indbygget i din telefon:'
+      title: Totrinslogin
+      turn_off: Slå fra
+      turn_on: Slå til
+  users:
+    learning:
+      difficult_cards: Svære kort
+      empty: Her er ikke noget endnu. Åbn en bunke, vælg Lær, og vurder nogle kort.
+      headers:
+        card: Kort
+        due: Til gentagelse
+        forgotten: Glemt
+        mastered: Lært
+        pile: Bunke
+        recall: Husket
+        unseen: Nye
+      heading: Min læring
+      private: Kun du kan se dette.
+      recall_help: Andelen af de kort, du har vurderet, som du forventes at kunne huske i dag. De svageste bunker står først; kort, du ikke er begyndt på, tælles som nye.
+      times:
+        one: "%{count} gang"
+        other: "%{count} gange"
+      weakest_piles: Svageste bunker
+    show:
+      edit_profile: Rediger profil
+      title: "%{name}"
+  validation:
+    invalid_action: Ugyldig handling
+    invalid_size: Ugyldig størrelse

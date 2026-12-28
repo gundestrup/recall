@@ -1,0 +1,45 @@
+# Icon size configuration - defines visual dimensions for different icon sizes
+# Each size includes: icon class, container dimensions, and usage description
+sizes:
+  xs:
+    icon: "icon-size-xs"
+    container: "is-small"
+    button: "is-small"
+    description: "Extra small - for tight spaces like table rows"
+    usage: "table actions, inline buttons, compact interfaces"
+    responsive: "may be hidden on very small screens"
+  sm:
+    icon: "icon-size-sm"
+    container: "is-small"
+    button: "is-small"
+    description: "Small - for navigation items and toolbars"
+    usage: "navigation menu, toolbar buttons, form controls"
+    responsive: "visible on all devices"
+  md:
+    icon: "icon-size-md"
+    container: "is-medium"
+    button: "is-normal"
+    description: "Medium - for standard buttons and actions"
+    usage: "form submit buttons, action buttons, card controls"
+    responsive: "visible on all devices"
+  lg:
+    icon: "icon-size-lg"
+    container: "is-large"
+    button: "is-large"
+    description: "Large - for prominent actions and calls to action"
+    usage: "hero actions, primary buttons, featured elements"
+    responsive: "visible on tablet and desktop"
+  xl:
+    icon: "icon-size-xl"
+    container: "is-large"
+    button: "is-large"
+    description: "Extra large - for hero sections and major actions"
+    usage: "landing page heroes, major CTAs, promotional elements"
+    responsive: "desktop only"
+  xxl:
+    icon: "icon-size-xxl"
+    container: "is-large"
+    button: "is-large"
+    description: "Extra Extra large - for hero sections and major actions"
+    usage: "landing page heroes, major CTAs, promotional elements"
+    responsive: "desktop only"

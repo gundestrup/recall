@@ -1,0 +1,63 @@
+<% content_for :title, t(".title") %>
+
+<div class="container is-max-desktop">
+  <h1 class="title is-2 is-flex is-align-items-center">
+    <%= icon_tag(:rss, class: "has-text-info mr-2") %>
+    <span><%= t(".heading") %></span>
+  </h1>
+  <p class="subtitle"><%= t(".subtitle") %></p>
+
+  <section class="box">
+    <h2 class="title is-4"><%= t(".global_feed") %></h2>
+    <p class="mb-4"><%= t(".global_description") %></p>
+    <div class="buttons">
+      <%= action_button(:rss, t(".rss"), feeds_path(format: :rss), color: "is-primary") %>
+      <%= action_button(:export, t(".json"), feeds_path(format: :json)) %>
+      <%= action_button(:export, t(".xml"), feeds_path(format: :xml), color: "is-success is-light") %>
+    </div>
+  </section>
+
+  <section class="box">
+    <h2 class="title is-4"><%= t(".category_feeds") %></h2>
+    <p class="mb-4"><%= t(".category_description") %></p>
+
+    <% if @categories.present? %>
+      <div class="table-container">
+        <table class="table is-fullwidth is-striped">
+          <thead><tr><th><%= t(".category") %></th><th><%= t(".piles") %></th><th><%= t(".feeds") %></th></tr></thead>
+          <tbody>
+            <% @categories.each do |category| %>
+              <tr>
+                <td>
+                  <div class="is-flex is-align-items-center">
+                    <%= icon_tag(:category, class: "has-text-info mr-2") %>
+                    <%= link_to category.name, category_path(category) %>
+                  </div>
+                </td>
+                <td>
+                  <% if category.piles_count.zero? %>
+                    <%= t(".empty") %>
+                  <% else %>
+                    <span class="tag is-light count-tag" title="<%= t("counts.piles", count: category.piles_count) %>">
+                      <%= icon_tag(:pile, class: "is-small") %>
+                      <span><%= category.piles_count %></span>
+                    </span>
+                  <% end %>
+                </td>
+                <td>
+                  <div class="buttons are-small mb-0">
+                    <%= action_button(:rss, t(".rss"), category_feeds_path(id: category.id, format: :rss), size: :xs, color: "is-primary is-light") %>
+                    <%= action_button(:export, t(".json"), category_feeds_path(id: category.id, format: :json), size: :xs) %>
+                    <%= action_button(:export, t(".xml"), category_feeds_path(id: category.id, format: :xml), size: :xs, color: "is-success is-light") %>
+                  </div>
+                </td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      </div>
+    <% else %>
+      <div class="notification is-info is-light"><%= t(".no_categories") %></div>
+    <% end %>
+  </section>
+</div>

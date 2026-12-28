@@ -1,20 +1,21 @@
+<!-- Generated from docs/templates/README.md.erb. Edit the template, then run `make update-readmes`. -->
+
 # Recall
 
-A modern Rails application for flashcard categories and learning management with comprehensive authentication, authorization, and quality automation.
+A Rails 8.1.4.1 application for flashcard categories, piles and learning management, with authentication, authorization, search and quality automation.
 
 [![CI](https://github.com/gundestrup/recall/actions/workflows/ci.yml/badge.svg)](https://github.com/gundestrup/recall/actions/workflows/ci.yml)
-[![codecov](https://codecov.io/gh/gundestrup/recall/branch/main/graph/badge.svg)](https://codecov.io/gh/gundestrup/recall)
-[![License: AGPL v3](https://img.shields.io/badge/License-AGPL_v3-blue.svg)](LICENSE)
+[![codecov](https://codecov.io/gh/gundestrup/recall/graph/badge.svg)](https://codecov.io/gh/gundestrup/recall)
+[![CodeFactor](https://www.codefactor.io/repository/github/gundestrup/recall/badge)](https://www.codefactor.io/repository/github/gundestrup/recall)
+[![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=gundestrup_recall&metric=alert_status)](https://sonarcloud.io/dashboard?id=gundestrup_recall)
+[![Ruby 3.4](https://img.shields.io/badge/ruby-3.4-cc342d?logo=ruby&logoColor=white)](https://www.ruby-lang.org/)
+[![Rails 8.1](https://img.shields.io/badge/rails-8.1-d30001?logo=rubyonrails&logoColor=white)](https://rubyonrails.org/)
+[![SQLite](https://img.shields.io/badge/database-SQLite-003b57?logo=sqlite&logoColor=white)](https://sqlite.org/)
+[![Style: rubocop-rails-omakase](https://img.shields.io/badge/style-rubocop--rails--omakase-informational)](https://github.com/rails/rubocop-rails-omakase)
+[![License: AGPL-3.0-or-later](https://img.shields.io/badge/license-AGPL--3.0--or--later-blue.svg)](LICENSE)
 <!-- markdownlint-disable MD033 -->
 [<img src="https://devin.ai/assets/askdeepwiki.png" alt="Ask DeepWiki" height="20"/>](https://deepwiki.com/gundestrup/recall)
 <!-- markdownlint-enable MD033 -->
-[![CodeFactor](https://www.codefactor.io/repository/github/gundestrup/recall/badge)](https://www.codefactor.io/repository/github/gundestrup/recall)
-[![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=gundestrup_recall&metric=alert_status)](https://sonarcloud.io/dashboard?id=gundestrup_recall)
-
-## 📊 Project Status
-
-**Status**: ✅ **PRODUCTION READY** - All tests passing! 🎯
-**Template content updated**: August 07, 2026 at 06:25 PM UTC
 
 ## 📚 Table of Contents
 
@@ -22,18 +23,12 @@ A modern Rails application for flashcard categories and learning management with
   - [Prerequisites](#prerequisites)
   - [Installation](#installation)
 - [📊 Features](#-features)
-  - [Database Management](#database-management)
+- [💾 Database & Backup](#-database--backup)
+- [⚙️ Environment Configuration](#️-environment-configuration)
 - [📚 Documentation](#-documentation)
-  - [Core Documentation](#core-documentation)
-  - [Quick Reference](#quick-reference)
-    - [User Permissions](#user-permissions)
-    - [Key Gems Used](#key-gems-used)
-    - [Stimulus Controllers](#stimulus-controllers)
-  - [📝 Template System](#-template-system) ⭐ **NEW**
-  - [⚙️ Environment Configuration](#️-environment-configuration) ⭐ **NEW**
-  - [📚 Extended Documentation](#-extended-documentation) ⭐ **NEW**
 - [🧪 Testing](#-testing)
 - [🛡️ Code Quality & Security](#️-code-quality--security)
+- [🔄 Background Jobs & Health Monitoring](#-background-jobs--health-monitoring)
 - [📄 License](#-license)
 - [🔗 Related Links](#-related-links)
 
@@ -41,331 +36,152 @@ A modern Rails application for flashcard categories and learning management with
 
 ### Prerequisites
 
-- Ruby 3.4.11
-- Rails 8.1.2
-- PostgreSQL 18
-- Node.js 18+ (for asset compilation)
-- Solid Cache (for caching and Action Cable)
+- **Ruby**: 3.4.13 (see `.ruby-version`)
+- **Rails**: 8.1.4.1 (locked by Bundler)
+- **libvips**: resizes card images
+
+SQLite ships with the `sqlite3` gem, and no Node.js or Yarn is required. See the [Development Guide](README.development.md) for details.
 
 ### Installation
 
-1. **Clone the repository**
-   ```bash
-   git clone https://github.com/username/recall.git
-   cd recall
-   ```
+```bash
+git clone https://github.com/gundestrup/recall.git
+cd recall
 
-2. **Install dependencies**
-   ```bash
-   bundle install
-   ```
+bundle install
+bin/rails db:create db:migrate db:seed
+./bin/dev
+```
 
-3. **Setup PostgreSQL development environment**
-   ```bash
-   ./bin/setup-postgres-development
-   ```
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-4. **Setup database**
-   ```bash
-   bin/rails db:create db:migrate db:seed
-   ```
-
-5. **Start the application**
-   ```bash
-   ./bin/dev
-   ```
-
-6. **Visit the application**
-   Open [http://localhost:3000](http://localhost:3000) in your browser.
+The sample data contains no passwords. The [Development Guide](README.development.md#installation) shows how to set one for the seeded admin.
 
 ## 📊 Features
 
-### 🎯 Core Functionality
-- **Flashcard Management**: Create, edit, and organize flashcards
-- **Category System**: Organize flashcards into categories and piles
-- **Learning Mode**: Smart learning algorithm with spaced repetition
-- **Search & Filter**: Powerful search across all content
-- **User Management**: Complete authentication and authorization system
+### Core Functionality
 
-### 🔧 Technical Features
-- **Modern Rails**: Built with Rails 8.1.2 and Ruby 3.4.11
-- **UUID Architecture**: All primary models use UUID for enhanced security and scalability
-- **FriendlyId**: Human-readable URLs with slugs for categories and piles
-- **Action Text**: Rich text editing for flashcard content
-- **Action Cable**: Real-time features and notifications
-- **Stimulus**: Modern JavaScript framework for interactivity
-- **PostgreSQL**: Robust database with full-text search and UUID support
-- **Solid Cache**: Caching and session management
-- **Database Management**: Modern backup and admin tools included
-  - **Databasus**: Web-based backup management with automated scheduling
-  - **WhoDB**: Visual database administration and exploration
+- **Flashcard management**: categories, piles and cards with Action Text rich content
+- **Learning mode**: spaced repetition with FSRS-6 for signed-in users (`FsrsScheduler`, `StudyQueue`), with the standard weights or a user's own override; guests browse the cards in order
+- **Search & filter**: full-text search through SQLite FTS5 (`activerecord-searchable`)
+- **Feeds**: RSS, JSON and XML feeds for published content
+- **Import & export**: CSV, JSON and XML with role-based authorization
+- **User management**: Devise authentication and CanCanCan authorization
+- **Internationalization**: English and Danish (`en`, `da`) with locale switching
 
-### 🛡️ Security & Quality
-- **Authentication**: Devise-based user management with Authtrail audit logging
-- **Authorization**: CanCanCan for role-based permissions
-- **Rate Limiting**: Rack Attack for brute force protection
-- **XSS Protection**: Sanitized output, no unsafe HTML rendering
-- **Read-Only Analytics**: Blazer and PgHero use separate read-only database users
-- **Centralized Configuration**: Environment-based security settings
-- **Security**: Brakeman security scanning and vulnerability checks
-- **Code Quality**: RuboCop, Reek, and automated testing
-- **CI/CD**: GitHub Actions for continuous integration
+### Technical Stack
 
-## 💾 Database Management
+- **Rails**: 8.1.4.1 with Ruby 3.4.13
+- **Database**: SQLite 3 (FTS5) with integer primary keys, friendly_id slugs and counter caches
+- **Background jobs, caching & Action Cable**: Solid Queue, Solid Cache and Solid Cable on separate SQLite files in production
+- **Frontend**: Hotwire (Turbo + Stimulus), Importmap, Bulma, Dart Sass and lucide-rails icons
+- **Caching**: guest-only HTTP caching (`PublicCaching`), keyed fragment caching of list rows and 5-minute cached statistics; see [Caching](docs/caching.md)
+- **Rate limiting**: Rails `rate_limit` through the `RateLimited` concern (no Rack::Attack)
+- **Web server**: Puma; TLS and compression are handled by Caddy and kamal-proxy. `RUBY_YJIT_ENABLE=1` is set in `Procfile.dev` and `config/deploy.yml`
 
-The application includes modern database backup and management tools accessible via Docker:
+### Security & Quality
 
-**🔧 Available Tools:**
-- **Databasus**: Web-based backup management with automated scheduling and retention policies
-  - Access: http://localhost:8090
-  - Features: Scheduled backups, email notifications, one-click restores
-- **WhoDB**: Visual database administration and exploration
-  - Access: http://localhost:8080
-  - Features: Schema visualization, query editor, data export
+- **Authentication**: Devise with confirmable users
+- **Authorization**: CanCanCan abilities in `app/models/ability.rb`
+- **Rate limiting**: sign-in, password reset, sign-up and all requests are throttled
+- **Host & transport security**: `APP_HOST` host authorization, SSL assumptions and secure headers
+- **Static analysis**: RuboCop (Rails Omakase + performance), Reek (advisory) and Brakeman
+- **Dependency scanning**: bundler-audit and importmap audit
+- **CI/CD**: GitHub Actions runs tests, browser system
+  tests, security checks and lint
+- **Coverage**: SimpleCov with branch coverage
 
-**🚀 Quick Start:**
-```bash
-# Start database management tools
-docker compose up -d databasus whodb
+## 💾 Database & Backup
 
-# Access the tools
-# Databasus: http://localhost:8090
-# WhoDB: http://localhost:8080
-```
+Recall keeps its data in SQLite files in `storage/`. Production uses four files: the application database plus Solid Cache, Solid Queue and Solid Cable. See [Database](docs/database.md) for the schema, FTS5 search and seeds, and [Database Backup Guide](docs/backup.md) for backup and restore.
 
-**📖 For detailed setup instructions, backup schedules, and troubleshooting, see the [Database Backup Guide](docs/backup.md).**
+Back up the primary file with SQLite's `.backup` command; never copy a live database file. `storage/` must be a volume that survives deploys.
 
 ## ⚙️ Environment Configuration
 
-The application uses environment variables for all configuration, following 12-factor app methodology. This includes database settings, service ports, security credentials, and external service configurations.
-
-**🔧 Key Configuration Areas:**
-- **Database**: PostgreSQL connection details and credentials
-- **Services**: Application, database, and web server ports
-- **Security**: Rails secrets and authentication keys
-- **External Services**: Email, payment processors, and APIs
-- **Database Management**: Databasus and WhoDB configuration
-
-**📖 For complete environment variable documentation, see the [Environment Configuration Guide](docs/configuration.md).**
-
-**📖 Additional Documentation**: For comprehensive guides and detailed documentation, see the [Documentation Center](docs/).
-
-## 📚 Extended Documentation
-
-For detailed documentation on specific topics, explore our comprehensive guides in the `docs/` directory:
-
-**🔧 Development & Setup:**
-- [📋 Testing Documentation](docs/testing.md) - Comprehensive test coverage and testing strategies
-- [🔧 Development Guide](docs/development.md) - Local development setup and workflow
-
-**⚙️ Configuration & Deployment:**
-- [⚙️ Environment Configuration](docs/configuration.md) - All environment variables and setup instructions
-- [🔄 Solid Queue Guide](docs/solid_queue.md) - Background jobs configuration and management ⭐ **NEW**
-- [💾 Database Backup Guide](docs/backup.md) - Database backup management and administration
-
-**🔐 Security & Quality:**
-- [🔐 Authentication Guide](docs/authentication.md) - User authentication and authorization systems
-- [🛡️ Code Quality & Security](docs/quality.md) - Code quality standards and security practices
-- [📊 Test Statistics](docs/statistics.md) - Test coverage and performance statistics
-
-**📖 Additional Resources:**
-- [🛡️ Security Policy](SECURITY.md) - Security reporting and policies
-- [🤝 Contributing Guide](CONTRIBUTING.md) - How to contribute to the project
-- [📄 License](LICENSE) - AGPL-3.0-or-later
+Configuration is environment-based. See [Environment Variables Configuration](docs/configuration.md) for the complete list. Production requires `SECRET_KEY_BASE`, `APP_HOST` and SMTP settings for account-confirmation email. `DATABASE_PATH` changes the primary SQLite path; the cache, queue and cable paths are fixed in `config/database.yml`.
 
 ## 📚 Documentation
 
-### Core Documentation
-- [📋 Testing Documentation](docs/testing.md) - Comprehensive test coverage
-- [🔧 Development Guide](docs/development.md) - Setup and development workflow
-- [⚙️ Environment Configuration](docs/configuration.md) - All environment variables and setup
-- [💾 Database Backup Guide](docs/backup.md) - Backup management and administration
-- [🔐 Authentication Guide](docs/authentication.md) - User authentication and authorization
-- [🛡️ Code Quality & Security](docs/quality.md) - Code quality standards and security practices
-- [📊 Test Statistics](docs/statistics.md) - Test coverage and statistics
-- [🛡️ Security Policy](SECURITY.md) - Security reporting and policies
-- [🤝 Contributing Guide](CONTRIBUTING.md) - How to contribute
-- [📄 License](LICENSE) - AGPL-3.0-or-later
+The [Documentation Index](docs/README.md) lists every document. Start with:
+
+- [Development Guide](README.development.md) — local setup, testing, assets and deployment
+- [Contributing Guide](CONTRIBUTING.md) — quality standards and workflow
+- [Security Policy](SECURITY.md) — reporting and security practices
+- [Testing](docs/tests.md) — test suite, isolation and coverage
+- [Environment Configuration](docs/configuration.md) — environment variables
+- [Database](docs/database.md) — SQLite, FTS5, schema and seeds
 
 ### Quick Reference
 
 #### User Permissions
+
 | Role | Permissions |
 |------|-------------|
-| **Guest** | View public content, basic search |
-| **User** | Create/edit own cards, manage categories |
-| **Admin** | Full system access, user management |
+| **Guest** | Read published categories, piles and cards; learn published piles; export published piles; use feeds |
+| **User** | Create piles in public categories; manage own published piles and cards; read own unpublished content; export own piles; import into own published piles in public categories |
+| **Admin** | Full access, category types, user management, import/export and health/background-job access |
 
 #### Key Gems Used
-- **[Devise](https://github.com/heartcombo/devise)** - Authentication
-- **[CanCanCan](https://github.com/CanCanCommunity/cancancan)** - Authorization
-- **[Solid Queue](https://github.com/rails/solid_queue)** - Background jobs (Rails 8.1.2)
-- **[Action Text](https://github.com/rails/actiontext)** - Rich text editing
-- **[Stimulus](https://github.com/hotwired/stimulus)** - JavaScript framework
-- **[PostgreSQL](https://www.postgresql.org/)** - Database
-- **[Solid Cache](https://github.com/rails/solid_cache)** - Caching and sessions
+
+- **[Devise](https://github.com/heartcombo/devise)** — authentication
+- **[CanCanCan](https://github.com/CanCanCommunity/cancancan)** — authorization
+- **[Solid Queue](https://github.com/rails/solid_queue)** — background jobs
+- **[Solid Cache](https://github.com/rails/solid_cache)** — caching
+- **[Solid Cable](https://github.com/rails/solid_cable)** — Action Cable
+- **[SQLite3](https://github.com/sparklemotion/sqlite3-ruby)** + **[activerecord-searchable](https://github.com/mattlins/activerecord-searchable)** — database and FTS5 search
+- **[FriendlyId](https://github.com/norman/friendly_id)** — human-readable URLs
+- **[Pagy](https://github.com/ddnexus/pagy)** — pagination
+- **[Counter Culture](https://github.com/magnusvk/counter_culture)** — counters
+- **[Positioning](https://github.com/brendon/positioning)** — list ordering
+- **[fsrs_ruby](https://github.com/ondrejrohon/fsrs_ruby)** — FSRS-6 spaced repetition
+- **[Lucide Rails](https://github.com/heyvito/lucide-rails)** — icons
+- **[Bulma Rails](https://github.com/joshuajansen/bulma-rails)** + **[dartsass-rails](https://github.com/rails/dartsass-rails)** — styling
 
 #### Stimulus Controllers
-- **CardRevealController**: Reveal/hide card answers with keyboard support
-- **DarkModeController**: Toggle dark/light theme with persistence
-- **FlashController**: Auto-dismiss flash messages with animations
-- **KeyboardNavigationController**: Keyboard navigation for lists and tables
-- **PileNavigationController**: Navigate between piles with keyboard
-- **PublishToggleController**: Toggle publish state with immediate feedback
 
-### 📝 Template System ⭐ **NEW**
-
-Dynamic content generation using ERB templates:
-- **Status Updates**: Automatic project status updates
-- **Test Statistics**: Real-time test coverage and results
-- **Documentation**: Generated from code annotations
-- **Quality Metrics**: Automated quality reporting
-
-### 🔧 Scripts & Automation
-- **Maintenance**: Comprehensive maintenance utilities (`scripts/maintenance.sh`)
-- **SSL Setup**: Certificate management for Thruster (`scripts/setup_ssl.sh`)
-- **Database Security**: Read-only user setup for analytics tools
-- **Cron Jobs**: Automated scheduled tasks configuration
-- **Rake Tasks**: Rails-specific operations (migrations, seeds, annotations)
+- `card-reveal` — reveal/hide card answers with keyboard support
+- `dark-mode` — toggle dark/light theme with persistence
+- `dropdown` — Bulma navbar and dropdown menus
+- `flash` — auto-dismiss flash messages
+- `keyboard-navigation` — keyboard navigation for lists and tables
+- `publish-toggle` — toggle publish state with immediate feedback
+- `rich-text` — load the editor where it is used, and explain refused files
+- `tooltip` — show the label of icon-only buttons on hover and keyboard focus
 
 ## 🧪 Testing
 
-**Status**: ✅ **PRODUCTION READY** - All tests passing! 🎯
-**Template content updated**: August 07, 2026 at 06:25 PM UTC
-
-Comprehensive test suite covering:
-
-| Test Category | Count | Assertions | Status |
-|---------------|-------|------------|---------|
-| **Unit Tests** | 539 tests | 1353 assertions | ✅ Working |
-| **System Tests** | 833 tests | 2091 assertions | ⚠️ Some skipped |
-| **Controller Tests** | 392 tests | 984 assertions | ⚠️ Some skipped |
-| **Integration Tests** | 441 tests | 1107 assertions | ✅ Working |
-| **Mailer Tests** | 147 tests | 369 assertions | ✅ Working |
-| **Channel Tests** | 147 tests | 369 assertions | ✅ Working |
-| **Service Tests** | 49 tests | 123 assertions | ✅ Working |
-| **Total** | **833 runs** | **2097 assertions** | **100.0% success rate** |
-
-### **Test Coverage Highlights**
-
-- ✅ **Card Model**: Complete coverage with Action Text rich content testing
-- ✅ **CategoriesType Model**: Complete coverage with Searchable concern integration
-- ✅ **Pile Model**: Complete coverage with Action Text card creation and Positioned gem
-- ✅ **Category Model**: Complete coverage with Searchable, Timestampable, Broadcastable concerns
-- ✅ **User Model**: Complete coverage with Devise authentication and Action Text integration
-- ✅ **Role Model**: Complete coverage with user role assignment and security testing
-- ✅ **UserRole Model**: Complete coverage with user-role join model functionality
-- ✅ **Integration Tests**: Complete coverage of cross-component interactions
-
-### **Test Documentation**
-
-For detailed test results and per-test breakdown, see [📋 Testing Documentation](tests.md).
-
-### **Running Tests**
+Run the suite with `bundle exec rails test` (parallel by default; `PARALLEL_WORKERS=1` for a serial run). Browser system tests run separately with `bin/rails test:system`. Timing tests are opt-in:
 
 ```bash
-# Run all tests
-./bin/check-tests
-
-# Run specific test types
-bundle exec rails test test/unit
-bundle exec rails test test/system
-bundle exec rails test test/controllers
-
-# Run with coverage
-bundle exec rails test COVERAGE=true
-
-# Quick test run (parallel)
-bundle exec rails test --parallel
+PERFORMANCE_TESTS=1 PARALLEL_WORKERS=1 bundle exec rails test test/integration/*performance_test.rb
 ```
 
-### **Quality Assurance**
-
-- **Continuous Integration**: Automated testing on every push
-- **Code Coverage**: Comprehensive coverage reporting
-- **Static Analysis**: RuboCop, Reek, Brakeman security scanning
-- **Dependency Audit**: Regular security vulnerability scanning
-
-## 🔄 Background Jobs & Health Monitoring
-
-### **Solid Queue (Rails 8.1.2)**
-
-We use Solid Queue for reliable background job processing with **centralized environment-based configuration**:
-
-```bash
-# Start background job processor
-rails solid_queue:start
-
-# Enqueue a job
-rails runner "ExampleJob.perform_later('data')"
-
-# Monitor job status
-curl http://localhost:3000/up | jq '.background_jobs'
-```
-
-**📖 For complete Solid Queue configuration, see the [Solid Queue Guide](docs/solid_queue.md).**
-
-### **Health Monitoring**
-
-Comprehensive health monitoring for production deployment:
-
-```bash
-# Check application health
-curl http://localhost:3000/up
-
-# Full system health check
-./bin/check-all
-
-# Monitor specific components
-curl http://localhost:3000/up | jq '.database'
-curl http://localhost:3000/up | jq '.cache'
-curl http://localhost:3000/up | jq '.storage'
-```
-
-### **Production Features**
-
-- **Database connectivity** - Active PostgreSQL connection monitoring
-- **Cache status** - Solid Cache connectivity and performance
-- **Storage access** - Active Storage validation
-- **Background jobs** - Solid Queue health and metrics
-- **System metrics** - Uptime, versions, environment info
+See [Testing Documentation](docs/tests.md) for isolation rules, SimpleCov accumulation and the latest verified results.
 
 ## 🛡️ Code Quality & Security
 
-### **Quality Tools**
-
-We maintain high code quality standards with automated tools:
-
 ```bash
-./bin/check-all          # Run all checks (quality + security + tests)
-./bin/check-quality      # Code quality and linting only
-./bin/check-security     # Security vulnerability checks only
-./bin/check-tests        # Test suite only
-./bin/check-annotations  # Enhanced annotations only
+./bin/check-all          # quality + security + tests
+./bin/check-quality      # RuboCop, Reek (advisory), annotations
+./bin/check-security     # Brakeman, bundler-audit
+./bin/check-tests        # test suite
+./bin/check-annotations  # model and route annotations
+./bin/check-deprecations # deprecated code detection
 ```
 
-### **Tools Included**
-- **RuboCop**: Ruby style and linting
-- **Brakeman**: Rails security vulnerability scanner
-- **Reek**: Code smell detection
-- **Fasterer**: Ruby performance suggestions
-- **Rails Best Practices**: Rails convention checker
-- **Bundle Audit**: Gem vulnerability scanner
-- **AnnotateRb**: Enhanced model and route annotations
-- **Bullet**: N+1 query detection
+See [Code Quality & Security](docs/quality.md) and [Security Policy](SECURITY.md).
 
-*For detailed quality setup and configuration, see [Code Quality & Automation Guide](quality.md)*
+## 🔄 Background Jobs & Health Monitoring
 
-### **Security Features**
+```bash
+bin/jobs                                   # start the Solid Queue supervisor
+bundle exec rake solid_queue:check         # validate the Solid Queue configuration
+curl http://localhost:3000/health          # detailed health endpoint
+curl http://localhost:3000/up              # Rails health check
+```
 
-- **Authentication**: Secure user authentication with Devise
-- **Authorization**: Role-based access control with CanCanCan
-- **Input Validation**: Strong parameter filtering and validation
-- **CSRF Protection**: Cross-site request forgery protection
-- **SQL Injection Prevention**: Parameterized queries and ActiveRecord
-- **XSS Protection**: Output escaping and Content Security Policy
-- **Security Headers**: Secure headers for HTTP responses
-- **Dependency Scanning**: Regular vulnerability scanning
+In production `/health` requires an `X-API-Key` header matching `HEALTH_CHECK_API_KEY`; with no key configured it returns `401`. See [Solid Queue Configuration](docs/solid-queue.md) and [Authentication Guide](docs/authentication.md).
 
 ## 📄 License
 
@@ -375,24 +191,13 @@ This project is licensed under the GNU Affero General Public License v3.0 or lat
 
 ## 🔗 Related Links
 
-- **[Ruby on Rails](https://rubyonrails.org/)** - Web framework
-- **[Devise](https://github.com/heartcombo/devise)** - Authentication solution
-- **[CanCanCan](https://github.com/CanCanCommunity/cancancan)** - Authorization library
-- **[Stimulus](https://github.com/hotwired/stimulus)** - JavaScript framework
-- **[PostgreSQL](https://www.postgresql.org/)** - Database system
-- **[Solid Cache](https://github.com/rails/solid_cache)** - Caching system
+- **[Ruby on Rails](https://rubyonrails.org/)** — web framework
+- **[SQLite](https://www.sqlite.org/)** — database
+- **[Devise](https://github.com/heartcombo/devise)** — authentication
+- **[CanCanCan](https://github.com/CanCanCommunity/cancancan)** — authorization
+- **[Stimulus](https://github.com/hotwired/stimulus)** — JavaScript framework
+- **[Solid Cache](https://github.com/rails/solid_cache)** — caching system
 
 ---
 
-### **🚀 Quick Links**
-- **Application**: [Home](/) - Main application
-- **Documentation**: [README](/README.md) - This document
-- **Development**: [Development Guide](/README.development.md) - Setup and development
-- **Security**: [Security Policy](/SECURITY.md) - Security information
-- **Contributing**: [Contributing Guide](/CONTRIBUTING.md) - How to contribute
-
----
-
-**Built with ❤️ using Ruby on Rails** | **Template content updated**: August 07, 2026 at 06:25 PM UTC
-
----
+[Documentation Index](docs/README.md) · *Last updated: December 28, 2026 at 11:18 PM UTC*

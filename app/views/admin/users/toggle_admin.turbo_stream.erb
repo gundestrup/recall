@@ -1,0 +1,11 @@
+<%# Turbo Stream response for toggle_admin action %>
+
+<%# Update flash messages using built-in system %>
+<%= turbo_stream.update "flash-messages" do %>
+  <%= render 'shared/flash_messages' %>
+<% end %>
+
+<%# Update the user row with new admin status and buttons %>
+<%= turbo_stream.replace "user_row_#{@user.id}" do %>
+  <%= render 'user_row', user: @user %>
+<% end %>

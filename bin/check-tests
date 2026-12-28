@@ -70,8 +70,8 @@ puts "=" * 60
 # Prepare test database
 run_command("Prepare Test DB", "bundle exec rails db:test:prepare", critical: true)
 
-# OPTIMIZATION: Run all tests once with parallel execution and cache output
-puts "🚀 Running all tests in parallel..."
+# Run once and cache output for the test report updater.
+puts "🚀 Running all tests serially..."
 test_output = `bundle exec rails test 2>&1`
 exit_code = $?.exitstatus
 
@@ -106,7 +106,7 @@ end
 
 puts "=" * 60
 puts "🎉 All critical tests passed!"
-puts "📊 Summary: Single execution with 4 workers - 50% faster!"
+puts "📊 Summary: Single serial test run."
 puts "📝 Errors saved to: errors_test_output.txt"
 puts "🔧 For complete test results, run: bundle exec rails test"
 puts "📈 For detailed system tests, run: bundle exec rails test:system"

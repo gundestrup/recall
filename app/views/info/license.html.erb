@@ -1,0 +1,19 @@
+<% content_for :title, t(".title") %>
+
+<div class="box">
+  <div class="is-flex is-align-items-center mb-5">
+    <%= image_tag "AGPLv3_Logo.svg", alt: t(".logo_alt"), class: "mr-4", style: "height: 3rem; width: auto;" %>
+    <h1 class="title is-3 mb-0"><%= t(".heading") %></h1>
+  </div>
+
+  <div class="content">
+    <p><%= t(".intro_1") %></p>
+    <p><%= t(".intro_2") %></p>
+  </div>
+
+  <% if @license_content.present? %>
+    <pre class="is-size-7" style="white-space: pre-wrap;"><%= @license_content %></pre>
+  <% end %>
+
+  <%= action_button(:back, t(".back_to_about"), about_info_index_path, color: "is-link is-light") %>
+</div>

@@ -1,0 +1,64 @@
+<% card ||= nil %>
+<div id="add-card-target" class="box">
+  <div class="is-flex is-justify-content-space-between is-align-items-center mb-4">
+    <h3 class="title is-5 is-flex is-align-items-center mb-0">
+      <%= icon_tag(:add, class: "has-text-info mr-2") %>
+      <span><%= t(".add_new_card") %></span>
+    </h3>
+    <%= link_to "×", show_add_card_section_category_pile_path(pile.category, pile),
+        class: "delete is-large",
+        aria: { label: t(".close") },
+        data: { turbo_stream: true } %>
+  </div>
+
+  <% if card&.errors&.any? %>
+    <div class="notification is-danger is-light">
+      <ul>
+        <% card.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <%= form_with url: category_pile_cards_path(pile.category, pile), method: :post,
+      data: { turbo_stream: true } do %>
+    <div class="field">
+      <%= label_tag :card_head, t(".head"), class: "label" %>
+      <div class="control">
+        <%= text_field_tag :card_head, card&.head, class: "input", placeholder: t(".head_placeholder") %>
+      </div>
+    </div>
+
+    <%= render layout: "cards/editors" do %>
+      <div class="column">
+        <div class="field">
+          <%= label_tag :card_front, t("piles.add_card_form.front"), class: "label" %>
+          <%= rich_text_area_tag :card_front, card&.front, placeholder: t("piles.add_card_form.front_placeholder") %>
+        </div>
+      </div>
+      <div class="column">
+        <div class="field">
+          <%= label_tag :card_back, t("piles.add_card_form.back"), class: "label" %>
+          <%= rich_text_area_tag :card_back, card&.back, placeholder: t("piles.add_card_form.back_placeholder") %>
+        </div>
+      </div>
+    <% end %>
+
+    <div class="field">
+      <%= label_tag :card_note, t(".notes"), class: "label" %>
+      <div class="control">
+        <%= text_area_tag :card_note, card&.note, rows: 3, class: "textarea", placeholder: t(".notes_placeholder") %>
+      </div>
+    </div>
+
+    <div class="field is-grouped is-grouped-right">
+      <div class="control">
+        <%= action_button(:cancel, t("actions.cancel"), show_add_card_section_category_pile_path(pile.category, pile), color: "is-light", data: { turbo_stream: true }) %>
+      </div>
+      <div class="control">
+        <%= submit_button(:save, t(".save_card"), color: "is-primary") %>
+      </div>
+    </div>
+  <% end %>
+</div>

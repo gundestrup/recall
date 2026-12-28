@@ -1,0 +1,35 @@
+<%= render layout: "devise/shared/auth_layout", locals: { title: t("two_factors.show.title") } do %>
+  <% if current_user.otp_required_for_login %>
+    <p class="notification is-success is-light"><%= t("two_factors.show.on") %></p>
+    <%= form_with url: two_factor_path, method: :delete, data: { turbo: false } do |form| %>
+      <div class="field">
+        <%= form.label :current_password, t("two_factors.show.current_password"), class: "label" %>
+        <div class="control"><%= form.password_field :current_password, autocomplete: "current-password", required: true, class: "input" %></div>
+      </div>
+      <%= submit_button(:delete, t("two_factors.show.turn_off"), color: "is-danger", class: "is-fullwidth") %>
+    <% end %>
+  <% else %>
+    <p class="mb-4"><%= t("two_factors.show.intro") %></p>
+    <p class="mb-2"><%= t("two_factors.show.scan") %></p>
+    <div class="has-text-centered mb-3">
+      <span class="has-background-white is-inline-block p-3">
+        <%= RQRCode::QRCode.new(@uri).as_svg(module_size: 4, use_path: true, viewbox: true, svg_attributes: { width: 200 }).sub(/\A<\?xml.*?\?>/, "").html_safe %>
+      </span>
+    </div>
+    <p class="help mb-4"><%= t("two_factors.show.or_type") %> <code id="otp-secret"><%= @secret %></code></p>
+    <%= form_with url: two_factor_path, method: :post, data: { turbo: false } do |form| %>
+      <div class="field">
+        <%= form.label :otp_attempt, t("two_factors.show.code"), class: "label" %>
+        <div class="control"><%= form.text_field :otp_attempt, inputmode: "numeric", autocomplete: "one-time-code", required: true, class: "input" %></div>
+      </div>
+      <div class="field">
+        <%= form.label :current_password, t("two_factors.show.current_password"), class: "label" %>
+        <div class="control"><%= form.password_field :current_password, autocomplete: "current-password", required: true, class: "input" %></div>
+      </div>
+      <%= submit_button(:save, t("two_factors.show.turn_on"), color: "is-primary", class: "is-fullwidth") %>
+    <% end %>
+  <% end %>
+  <p class="has-text-centered mt-4">
+    <%= action_button(:back, t("two_factors.show.back"), edit_user_registration_path, size: :sm) %>
+  </p>
+<% end %>

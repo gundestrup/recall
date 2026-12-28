@@ -1,0 +1,12 @@
+<%# Around the two editors of a card. The controller loads Trix and shows why a file was refused. %>
+<%= tag.div data: {
+      controller: "rich-text",
+      action: "trix-file-accept->rich-text#accept click@document->rich-text#limitPicker:capture",
+      rich_text_types_value: Rails.configuration.x.card_images.types,
+      rich_text_max_size_value: Rails.configuration.x.card_images.max_size,
+    } do %>
+  <div class="columns"><%= yield %></div>
+  <p class="notification is-danger is-light" role="alert" data-rich-text-target="refused" hidden>
+    <%= t(".refused", limit: number_to_human_size(Rails.configuration.x.card_images.max_size)) %>
+  </p>
+<% end %>

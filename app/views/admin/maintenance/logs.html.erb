@@ -1,0 +1,95 @@
+<% content_for :title, t(".title") %>
+<% selected_log_info = @log_files.find { |file| file[:name] == @selected_log } %>
+<% log_stats = calculate_log_stats(@log_content) %>
+
+<div class="container is-fluid">
+  <div class="level">
+    <div class="level-left">
+      <div>
+        <h1 class="title is-2 is-flex is-align-items-center">
+          <%= icon_tag(:show, class: "has-text-info mr-2") %>
+          <span><%= t(".heading") %></span>
+        </h1>
+        <p class="subtitle"><%= t(".subtitle") %></p>
+      </div>
+    </div>
+    <div class="level-right">
+      <%= action_button(:back, t(".back_to_maintenance"), admin_maintenance_path) %>
+    </div>
+  </div>
+
+  <section class="box">
+    <%= form_with url: admin_maintenance_logs_path, method: :get do %>
+      <div class="field is-grouped is-align-items-flex-end is-flex-wrap-wrap">
+        <div class="control is-expanded">
+          <%= label_tag :log_file, t(".select_log_file"), class: "label" %>
+          <div class="select is-fullwidth">
+            <%= select_tag :log_file,
+                           options_for_select(@log_files.map { |file| [file[:name], file[:name]] }, @selected_log),
+                           id: "log_file" %>
+          </div>
+        </div>
+        <div class="control">
+          <%= submit_button(:show, t(".view_log"), color: "is-primary") %>
+        </div>
+      </div>
+    <% end %>
+
+    <div class="buttons">
+      <%= action_button(:export, t(".download"), admin_maintenance_logs_path(log_file: @selected_log, format: :text), color: "is-link is-light") %>
+      <% if @selected_log.present? %>
+        <% if %w[development.log test.log production.log].include?(@selected_log) %>
+          <%= action_button(:cancel, t(".truncate_log"), admin_truncate_log_path(log_file: @selected_log), color: "is-warning is-light", method: :post, confirm: t(".truncate_confirm", name: @selected_log)) %>
+        <% else %>
+          <%= action_button(:delete, t(".delete_log"), admin_delete_log_path(log_file: @selected_log), color: "is-danger is-light", method: :delete, confirm: t(".delete_confirm", name: @selected_log)) %>
+        <% end %>
+      <% end %>
+    </div>
+  </section>
+
+  <% if selected_log_info %>
+    <section class="box">
+      <div class="columns">
+        <div class="column"><p class="heading"><%= t(".file_size") %></p><p><%= number_to_human_size(selected_log_info[:size]) %></p></div>
+        <div class="column"><p class="heading"><%= t(".last_modified") %></p><p><%= l(selected_log_info[:modified], format: :short) %></p></div>
+        <div class="column"><p class="heading"><%= t(".file_path") %></p><p class="is-size-7"><%= selected_log_info[:path] %></p></div>
+      </div>
+    </section>
+  <% end %>
+
+  <section class="box">
+    <div class="level">
+      <div class="level-left"><h2 class="title is-4"><%= t(".log_content") %></h2></div>
+      <div class="level-right"><span class="tag is-light"><%= t(".last_lines", count: @log_content.length) %></span></div>
+    </div>
+
+    <% if @log_content.present? %>
+      <div class="log-viewer" role="log" aria-label="<%= t(".recent_log_entries") %>">
+        <% @log_content.each do |line| %>
+          <div class="log-line <%= get_log_line_class(line[:content]) %>">
+            <% if line[:timestamp] %>
+              <time class="log-timestamp" datetime="<%= line[:timestamp].iso8601 %>"><%= line[:timestamp].strftime("%H:%M:%S") %></time>
+            <% end %>
+            <%= line[:content] %>
+          </div>
+        <% end %>
+      </div>
+    <% else %>
+      <div class="notification is-light"><%= t(".no_log_content") %></div>
+    <% end %>
+  </section>
+
+  <section class="box">
+    <h2 class="title is-4"><%= t(".log_statistics") %></h2>
+    <div class="fixed-grid has-4-cols-tablet has-2-cols-mobile">
+      <div class="grid">
+        <% [[t(".lines"), @log_content.length], [t(".errors"), log_stats[:errors]], [t(".warnings"), log_stats[:warnings]], [t(".info"), log_stats[:info]]].each do |label, value| %>
+          <div class="cell has-text-centered">
+            <p class="heading"><%= label %></p>
+            <p class="title is-4"><%= value %></p>
+          </div>
+        <% end %>
+      </div>
+    </div>
+  </section>
+</div>

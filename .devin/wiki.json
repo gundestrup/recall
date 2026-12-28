@@ -1,17 +1,17 @@
 {
   "repo_notes": [
-    { "content": "Ruby on Rails 8.1 application backed by PostgreSQL — a recall/flashcard-style app. Stack: Hotwire + Stimulus + Importmap + Tailwind, Solid Queue (1.6), Solid Cable (4.0), Rack Attack, Rails/Minitest." },
-    { "content": "Docs are canonical and linked rather than duplicated: README.development.md (setup), CONTRIBUTING.md (quality standards), docs/ (gems inventory, tests, configuration, SOLID_QUEUE_CENTRALIZED_CONFIG, IMPORT_EXPORT_AUTHORIZATION, PGBOUNCER, Stack_Database), SECURITY.md." },
+    { "content": "Ruby on Rails 8.1.4.1 application backed by SQLite — a recall/flashcard-style app. Stack: Bulma + Hotwire + Stimulus + Importmap + Dart Sass, Solid Queue (1.7.2), Solid Cache (1.0.10), Solid Cable (4.1.0), Rails rate_limit, Rails/Minitest." },
+    { "content": "Docs are canonical and linked rather than duplicated: README.development.md (setup), CONTRIBUTING.md (quality standards), docs/ (gems inventory, tests, configuration, caching, solid-queue, import-export-authorization, database, decisions), SECURITY.md." },
     { "content": "Verification: repository binstubs — bin/rails test, ./bin/check-tests, ./bin/check-quality, ./bin/check-security, ./bin/check-all, rake solid_queue:check. Full suite expected green." },
     { "content": "SimpleCov nuance: command_name includes Process.pid so sequential single-file runs accumulate coverage for 24h (merge_timeout 86_400) instead of overwriting — do not add simplecov clean to CI." },
     { "content": "Authorization via CanCanCan abilities must stay intact for new actions/resources; Solid Queue requires config/queue.yml + config/recurring.yml + initializers/solid_queue.rb + db/queue_schema.rb kept consistent." },
-    { "content": "See AGENTS.md for required-first-steps, coding guidelines, and security/safety rules." }
+    { "content": "See AGENTS.md for required-first-steps, coding guidelines, and security/safety rules. Project-local agent skills live in .agents/skills/ (recall-testing); global reusable skills live in ~/.agents/skills/." }
   ],
   "pages": [
     {
       "title": "Architecture Overview",
-      "purpose": "Rails 8.1 app shape: PostgreSQL + Solid Queue/Cable + Hotwire frontend, key models/domain, and where docs/ splits responsibility",
-      "page_notes": [{ "content": "Include Mermaid diagram of app layers: web (Turbo/Stimulus) -> controllers -> models/services -> Solid Queue -> PostgreSQL" }]
+      "purpose": "Rails 8.1 app shape: SQLite (FTS5) + Solid Queue/Cable + Hotwire frontend, key models/domain, and where docs/ splits responsibility",
+      "page_notes": [{ "content": "Include Mermaid diagram of app layers: web (Turbo/Stimulus) -> controllers -> models/services -> Solid Queue -> SQLite" }]
     },
     {
       "title": "Domain and Models",
@@ -30,7 +30,7 @@
     },
     {
       "title": "Configuration and Operations",
-      "purpose": "Environment variables (docs/configuration.md), PgBouncer pooling notes, Rack Attack, and operational docs layout",
+      "purpose": "Environment variables (docs/configuration.md), Rails rate_limit, and operational docs layout",
       "parent": "Architecture Overview"
     }
   ]

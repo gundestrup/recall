@@ -1,0 +1,79 @@
+# Made-up sample data, safe to publish. See docs/database.md.
+---
+- id: 1
+  name: Capitals of Europe
+  slug: capitals-of-europe
+  user_id: 1
+  category_id: 1
+  description: Name the capital of each country.
+  popularity: 1
+  published: true
+  cards_count: 22
+  created_at: 2026-01-01 12:00:00.000000000 Z
+  updated_at: 2026-01-01 12:00:00.000000000 Z
+- id: 2
+  name: Danish islands
+  slug: danish-islands
+  user_id: 2
+  category_id: 1
+  description: Letters such as æ, ø and å are useful for trying the search.
+  popularity: 1
+  published: true
+  cards_count: 3
+  created_at: 2026-01-01 12:00:00.000000000 Z
+  updated_at: 2026-01-01 12:00:00.000000000 Z
+- id: 3
+  name: The cell
+  slug: the-cell
+  user_id: 1
+  category_id: 2
+  description: Basic parts of a cell.
+  popularity: 1
+  published: true
+  cards_count: 3
+  created_at: 2026-01-01 12:00:00.000000000 Z
+  updated_at: 2026-01-01 12:00:00.000000000 Z
+- id: 4
+  name: Chemical symbols
+  slug: chemical-symbols
+  user_id: 2
+  category_id: 3
+  description: Symbols of well-known elements.
+  popularity: 1
+  published: true
+  cards_count: 3
+  created_at: 2026-01-01 12:00:00.000000000 Z
+  updated_at: 2026-01-01 12:00:00.000000000 Z
+- id: 5
+  name: The solar system
+  slug: the-solar-system
+  user_id: 3
+  category_id: 4
+  description: Planets and their order.
+  popularity: 1
+  published: true
+  cards_count: 3
+  created_at: 2026-01-01 12:00:00.000000000 Z
+  updated_at: 2026-01-01 12:00:00.000000000 Z
+- id: 6
+  name: Notes and rhythm
+  slug: notes-and-rhythm
+  user_id: 3
+  category_id: 5
+  description: Reading simple sheet music.
+  popularity: 1
+  published: true
+  cards_count: 2
+  created_at: 2026-01-01 12:00:00.000000000 Z
+  updated_at: 2026-01-01 12:00:00.000000000 Z
+- id: 7
+  name: Unfinished pile
+  slug: unfinished-pile
+  user_id: 2
+  category_id: 6
+  description: Not published, so only the owner and the admin see it.
+  popularity: 1
+  published: false
+  cards_count: 1
+  created_at: 2026-01-01 12:00:00.000000000 Z
+  updated_at: 2026-01-01 12:00:00.000000000 Z
