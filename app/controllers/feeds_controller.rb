@@ -1,7 +1,6 @@
 # Controller for RSS/JSON feeds
 # Handles all feed functionality in one place following Rails 8 best practices
 class FeedsController < ApplicationController
-  skip_before_action :verify_authenticity_token, only: [ :index, :global, :category ]
   cache_publicly ttl: 5.minutes
   # Feeds are open to all users - authorization handled by filtering published content only
 

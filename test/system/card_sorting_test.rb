@@ -90,18 +90,7 @@ class CardSortingTest < ApplicationSystemTestCase
     visit category_pile_path(@category, @pile)
     assert_equal [ "Question 1", "Question 2", "Question 3" ], row_heads
 
-    # Capybara cannot do native HTML5 drags, so dispatch the events the
-    # card-sort controller listens for, with a DataTransfer like a browser.
-    page.execute_script(<<~JS)
-      const rows = document.querySelectorAll("tbody tr")
-      const dragged = rows[2]
-      const target = rows[0]
-      const transfer = new DataTransfer()
-      dragged.dispatchEvent(new DragEvent("dragstart", { bubbles: true, dataTransfer: transfer }))
-      const top = target.getBoundingClientRect().top
-      target.dispatchEvent(new DragEvent("dragover", { bubbles: true, dataTransfer: transfer, clientY: top + 1 }))
-      target.dispatchEvent(new DragEvent("drop", { bubbles: true, dataTransfer: transfer }))
-    JS
+    drag_last_row_to_top
 
     # The controller posts the new order and reloads the page; the POST is
     # asynchronous, so wait for the change to reach the database.
@@ -115,7 +104,36 @@ class CardSortingTest < ApplicationSystemTestCase
     assert_equal [ "Question 3", "Question 1", "Question 2" ], row_heads
   end
 
+  test "a refused order is not left on the page" do
+    sign_in @user
+    visit category_pile_path(@category, @pile)
+    assert_selector "tr[draggable='true']", count: 3
+    @pile.update!(user: @other_user)
+
+    drag_last_row_to_top
+
+    # The page has loaded again, now for someone who may not sort.
+    assert_no_selector "tr[draggable='true']"
+    assert_equal [ "Question 1", "Question 2", "Question 3" ], row_heads
+    assert_equal [ "Question 1", "Question 2", "Question 3" ], database_heads
+  end
+
   private
+
+  def drag_last_row_to_top
+    # Capybara cannot do native HTML5 drags, so dispatch the events the
+    # card-sort controller listens for, with a DataTransfer like a browser.
+    page.execute_script(<<~JS)
+      const rows = document.querySelectorAll("tbody tr")
+      const dragged = rows[2]
+      const target = rows[0]
+      const transfer = new DataTransfer()
+      dragged.dispatchEvent(new DragEvent("dragstart", { bubbles: true, dataTransfer: transfer }))
+      const top = target.getBoundingClientRect().top
+      target.dispatchEvent(new DragEvent("dragover", { bubbles: true, dataTransfer: transfer, clientY: top + 1 }))
+      target.dispatchEvent(new DragEvent("drop", { bubbles: true, dataTransfer: transfer }))
+    JS
+  end
 
   def create_sorted_card(front, back)
     @pile.cards.create!(head: front, front: front, back: back, published: true)

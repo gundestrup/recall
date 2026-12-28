@@ -38,8 +38,9 @@ export default class extends Controller {
         "X-CSRF-Token": token,
       },
       body: order.map((id) => `cardlist[]=${encodeURIComponent(id)}`).join("&"),
-    }).then((response) => {
-      if (response.ok) Turbo.visit(window.location.href, { action: "replace" })
-    })
+    }).then(() => {
+      // Also after a refusal, so the page never shows an order that was not saved.
+      Turbo.visit(window.location.href, { action: "replace" })
+    }).catch((error) => console.error("The card order was not saved", error))
   }
 }

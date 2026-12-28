@@ -320,13 +320,3 @@ class ReadmeTemplateRenderer
     }
   end
 end
-
-# Helper method to extend Hash for ERB template rendering
-class Hash
-  def result_with_hash(hash)
-    binding = binding
-    hash.each { |key, value| binding.local_variable_set(key, value) }
-
-    ERB.new(self).result(binding)
-  end
-end

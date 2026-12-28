@@ -38,13 +38,15 @@ jobs:
 
     - name: Install dependencies
       run: |
+        bundle config set --local frozen true
         bundle config set --local without 'development'
         bundle install --jobs 4 --retry 3
 
+    # Without the aomenc plugin, ImageMagick writes another format into the .avif files and reports no error.
     - name: Install libvips and ImageMagick
       run: |
         sudo apt-get update -qq
-        sudo apt-get install --no-install-recommends -y libvips imagemagick
+        sudo apt-get install --no-install-recommends -y libvips imagemagick libheif-plugin-aomenc
 
     - name: Setup database
       run: |

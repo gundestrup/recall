@@ -4,8 +4,6 @@ class HealthController < ApplicationController
   BOOTED_AT = Process.clock_gettime(Process::CLOCK_MONOTONIC)
   WORKING = %w[connected configured not_configured].freeze
 
-  skip_before_action :verify_authenticity_token
-
   # Add authentication for production environments
   before_action :authenticate_monitor!, if: -> { Rails.env.production? }
 

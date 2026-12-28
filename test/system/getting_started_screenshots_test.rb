@@ -132,6 +132,7 @@ class GettingStartedScreenshotsTest < ApplicationSystemTestCase
       FileUtils.mkdir_p(out_dir)
       out = out_dir.join("#{File.basename(png, '.png')}.avif")
       assert system("magick", png.to_s, "-quality", "55", out.to_s), "magick failed for #{png}"
+      assert_equal "ftypavif", File.binread(out, 8, 4), "#{out} is not an AVIF file"
     end
   end
 end

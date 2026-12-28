@@ -103,6 +103,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Dragging a card to a new place showed the new order even when it was not saved. The page now shows the saved order.
 - An empty `RAILS_MAX_THREADS=` in `.env.local` stopped the server from starting.
 - The health page could answer 503 with the database as "disconnected" although it worked.
 - A pile opened by its short address, `/piles/12`, gave an error. It now leads to the full address.

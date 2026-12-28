@@ -180,11 +180,6 @@ class ReadmeTemplateRendererTest < ActiveSupport::TestCase
     assert called
   end
 
-  test "renders hashes with supplied local variables" do
-    assert_raises(NoMethodError) { { name: "Recall" }.result_with_hash(name: "Recall") }
-    assert_raises(NoMethodError) { {}.result_with_hash({}) }
-  end
-
   def renderer_with_data(data)
     renderer = ReadmeTemplateRenderer.new
     renderer.define_singleton_method(:load_test_data) { data }
