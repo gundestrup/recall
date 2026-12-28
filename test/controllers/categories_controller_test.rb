@@ -322,16 +322,6 @@ class CategoriesControllerTest < ActionDispatch::IntegrationTest
     assert_response :not_found
   end
 
-  # Nested-pile branch coverage
-  test "should set pile when indexing categories in a pile context" do
-    sign_in @admin
-
-    get categories_path, params: { pile_id: @pile.id }
-
-    assert_response :success
-    assert_includes response.body, "Categories"
-  end
-
   test "should create category with a missing pile parameter without associating it" do
     sign_in @admin
 

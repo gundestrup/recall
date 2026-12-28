@@ -6,6 +6,9 @@ on:
   pull_request:
     branches: [ master, develop ]
   workflow_call: # by release.yml
+    secrets:
+      CODECOV_TOKEN:
+        required: false
 
 permissions:
   contents: read

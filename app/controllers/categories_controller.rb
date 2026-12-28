@@ -9,7 +9,6 @@ class CategoriesController < ApplicationController
   def index
     return if params[:search].present? && handle_universal_search
 
-    @pile = Pile.friendly.find(params[:pile_id]) if params[:pile_id].present?
     categories = Category.accessible_by(current_ability).includes(:category_type).alphabetical
     @pagy, @categories = pagy(:offset, categories, limit: 10)
 

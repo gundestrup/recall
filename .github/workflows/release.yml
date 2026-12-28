@@ -37,7 +37,8 @@ jobs:
   ci:
     needs: version
     uses: ./.github/workflows/ci.yml
-    secrets: inherit # the Codecov token
+    secrets:
+      CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
 
   publish:
     needs: ci
