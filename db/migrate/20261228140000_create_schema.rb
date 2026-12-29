@@ -141,7 +141,7 @@ class CreateSchema < ActiveRecord::Migration[8.1]
     end
 
     create_table :active_storage_blobs do |t|
-      t.string :key, null: false
+      t.string :key, null: false # NOSONAR - the column name belongs to Active Storage and cannot change
       t.string :filename, null: false
       t.string :content_type
       t.text :metadata
@@ -149,7 +149,7 @@ class CreateSchema < ActiveRecord::Migration[8.1]
       t.bigint :byte_size, null: false
       t.string :checksum
       t.datetime :created_at, null: false
-      t.index :key, unique: true
+      t.index :key, unique: true # NOSONAR - the column name belongs to Active Storage and cannot change
     end
 
     create_table :active_storage_attachments do |t|

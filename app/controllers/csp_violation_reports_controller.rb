@@ -3,7 +3,7 @@
 # Logs what browsers report under the Content-Security-Policy. Anyone can post here, so the size and
 # rate are limited and every value is shortened and quoted. It doesn't inherit from ApplicationController,
 # because reports would then use up the visitor's own request limit.
-class CspViolationReportsController < ActionController::Base
+class CspViolationReportsController < ActionController::Base # NOSONAR - ApplicationController's shared visitor limit must not count reports
   include RateLimited
 
   MAX_BYTES = 10.kilobytes

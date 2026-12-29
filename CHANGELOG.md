@@ -113,6 +113,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The backup before a deploy used the volume `recall_storage` also when `SERVICE` gives it another name.
 - Dragging a card to a new place showed the new order even when it was not saved. The page now shows the saved order.
 - An empty `RAILS_MAX_THREADS=` in `.env.local` stopped the server from starting.
+- The remaining SonarCloud findings: the Docker build installs gems with `bundle install --frozen`, and the intentional
+  deviations (the CSP report controller's own base class and Active Storage's `key` column) carry `NOSONAR` reasons.
 - The health page could answer 503 with the database as "disconnected" although it worked.
 - A pile opened by its short address, `/piles/12`, gave an error. It now leads to the full address.
 - The Docker image starts. The app's user could not read the files of the `fsrs_ruby` gem.

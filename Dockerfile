@@ -33,7 +33,7 @@ RUN apt-get update -qq && \
 # Install application gems
 COPY Gemfile Gemfile.lock ./
 # Root installs the gems, but the app runs as another user, who cannot read every gem (fsrs_ruby 1.0.0) without chmod.
-RUN bundle install && \
+RUN bundle install --frozen && \
     rm -rf ~/.bundle/ "${BUNDLE_PATH}"/ruby/*/cache "${BUNDLE_PATH}"/ruby/*/bundler/gems/*/.git && \
     bundle exec bootsnap precompile --gemfile && \
     chmod -R a+rX "${BUNDLE_PATH}"
