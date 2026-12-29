@@ -17,6 +17,7 @@ class SearchControllerTest < ActionDispatch::IntegrationTest
 
     assert_response :success
     assert_select "h1", text: "Search"
+    assert_select "h1 svg.lucide-search"
     assert_select "form[action='#{search_index_path}'][method='get']" do
       assert_select "input[name='search']"
       assert_select "button[type='submit']"

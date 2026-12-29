@@ -1,7 +1,10 @@
 <% content_for :title, t(".title") %>
 
 <div class="mb-5">
-  <h1 class="title is-2"><%= t(".heading") %></h1>
+  <h1 class="title is-2 is-flex is-align-items-center">
+    <%= icon_tag(:search, class: "has-text-info mr-2") %>
+    <span><%= t(".heading") %></span>
+  </h1>
   <p class="subtitle"><%= t(".subtitle") %></p>
 </div>
 
