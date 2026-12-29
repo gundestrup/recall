@@ -3,126 +3,53 @@
 # Service for importing cards from JSON files into piles with rich text support
 class JsonImportService
   class << self
-    def import_cards(json_content, pile, user)
-      result = {
-        success: false,
-        imported_count: 0,
-        skipped_count: 0,
-        renamed_count: 0,
-        renamed_cards: [],
-        errors: [],
-      }
+    include CardImport
 
-      begin
-        data = JSON.parse(json_content.to_s.dup.force_encoding(Encoding::UTF_8).delete_prefix("\uFEFF"))
-        cards_data = data['cards'] || []
+    def import_cards(json_content, pile, _user)
+      cards_data = parse_cards(json_content)
+      return error_result("No cards found in JSON") if cards_data.empty?
 
-        return error_result("No cards found in JSON") if cards_data.empty?
-
-        # Process each card
-        ActiveRecord::Base.transaction do
-          cards_data.each_with_index do |card_data, index|
-            card_result = process_card_data(card_data, pile, user, index + 1)
-
-            if card_result[:success]
-              result[:imported_count] += 1
-
-              # Track renamed cards
-              if card_result[:was_renamed]
-                result[:renamed_count] += 1
-                result[:renamed_cards] << {
-                  original: card_result[:original_head],
-                  new: card_result[:new_head],
-                }
-              end
-            else
-              result[:skipped_count] += 1
-              result[:errors] << "Card #{index + 1}: #{card_result[:error]}"
-
-              next unless cards_data.length > 1 && card_result[:error].start_with?("Card processing failed:")
-
-              result[:imported_count] = 0
-              result[:skipped_count] = 0
-              result[:renamed_count] = 0
-              result[:renamed_cards] = []
-              raise ActiveRecord::Rollback
-            end
-          end
-        end
-
-        result[:success] = result[:imported_count] > 0
-        result
-
-      rescue JSON::ParserError => e
-        error_result("Invalid JSON format: #{e.message}")
-      rescue StandardError => e
-        Rails.logger.error("[JsonImportService] unexpected #{e.class} during import")
-        error_result("Processing failed: #{e.message}")
-      end
+      import_list(cards_data, pile)
+    rescue JSON::ParserError => e
+      error_result("Invalid JSON format: #{e.message}")
+    rescue StandardError => e
+      Rails.logger.error("[JsonImportService] unexpected #{e.class} during import")
+      error_result("Processing failed: #{e.message}")
     end
 
     private
 
-    def process_card_data(card_data, pile, user, card_number)
-      begin
-        # Extract and validate required fields
-        head = card_data['head']&.strip
-        front_html = card_data['front']&.strip
-
-        return error_result("Head is required") if head.blank?
-        return error_result("Front is required") if front_html.blank?
-
-        # Get optional fields
-        back_html = card_data['back']&.strip
-        note = card_data['note']&.strip
-
-        # Handle duplicate card heads by adding suffix
-        original_head = head
-        head = generate_unique_head(head, pile)
-
-        # Create the card with automatic values
-        card = pile.cards.build(
-          head: head,
-          note: note,
-          published: true
-        )
-
-        # Set rich text content (HTML)
-        card.front = front_html
-        card.back = back_html if back_html.present?
-
-        if card.save
-          # Track if the name was changed for reporting
-          was_renamed = head != original_head
-          { success: true, was_renamed: was_renamed, original_head: original_head, new_head: head }
-        else
-          error_result("Validation failed: #{card.errors.full_messages.join(', ')}")
-        end
-
-      rescue StandardError => e
-        Rails.logger.error("[JsonImportService] unexpected #{e.class} while processing card #{card_number}")
-        error_result("Card processing failed: #{e.message}")
-      end
+    def parse_cards(json_content)
+      data = JSON.parse(json_content.to_s.dup.force_encoding(Encoding::UTF_8).delete_prefix("\uFEFF"))
+      data['cards'] || []
     end
 
-    def generate_unique_head(head, pile)
-      return head unless pile.cards.where("unicode_lower(head) = ?", head.downcase).exists?
+    # An invalid card is skipped, but an unexpected failure undoes the whole import.
+    # A file with a single card has nothing to undo, so it is reported as skipped.
+    def import_list(cards_data, pile)
+      result = empty_result
 
-      suffix = 2
-      loop do
-        new_head = "#{head} (#{suffix})"
-        unless pile.cards.where("unicode_lower(head) = ?", new_head.downcase).exists?
-          return new_head
+      ActiveRecord::Base.transaction do
+        cards_data.each.with_index(1) do |card_data, number|
+          card_result = process_card_data(card_data, pile, number)
+          tally(result, card_result, "Card #{number}")
+          next unless card_result[:exception] && cards_data.length > 1
+
+          discard_tally(result)
+          raise ActiveRecord::Rollback
         end
-        suffix += 1
       end
+
+      finish(result)
     end
 
-    def error_result(message)
-      {
-        success: false,
-        error: message,
-      }
+    def process_card_data(card_data, pile, number)
+      save_card(pile, card_data['head']&.strip, card_data['front']&.strip) do
+        { back: card_data['back']&.strip, note: card_data['note']&.strip }
+      end
+    rescue StandardError => e
+      Rails.logger.error("[JsonImportService] unexpected #{e.class} while processing card #{number}")
+      error_result("Card processing failed: #{e.message}").merge(exception: e.message)
     end
   end
 end
