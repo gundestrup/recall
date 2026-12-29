@@ -38,7 +38,7 @@ module SampleSeeder
 
   # The sample has no passwords. Set SEED_ADMIN_PASSWORD to be able to sign in as the admin.
   def self.set_admin_password
-    password = ENV["SEED_ADMIN_PASSWORD"]
+    password = ENV.fetch("SEED_ADMIN_PASSWORD", nil)
     return if password.blank?
 
     User.find_by!(email: "admin@irecall.dk").update!(password: password)

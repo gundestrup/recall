@@ -103,7 +103,7 @@ class HealthController < ApplicationController
 
   def authenticate_monitor!
     api_key = request.headers["X-API-Key"].to_s
-    expected_key = ENV["HEALTH_CHECK_API_KEY"]
+    expected_key = ENV.fetch("HEALTH_CHECK_API_KEY", nil)
 
     # With no key configured, nobody gets in.
     unless expected_key.present? && ActiveSupport::SecurityUtils.secure_compare(api_key, expected_key)

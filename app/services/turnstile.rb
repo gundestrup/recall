@@ -17,7 +17,7 @@ module Turnstile
     end
 
     def site_key
-      ENV["TURNSTILE_SITE_KEY"]
+      ENV.fetch("TURNSTILE_SITE_KEY", nil)
     end
 
     # Whether Cloudflare accepts the token the widget put in the form. No answer counts as no: an open door would

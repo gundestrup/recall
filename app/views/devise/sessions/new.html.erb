@@ -26,10 +26,10 @@
 
     <% if devise_mapping.rememberable? %>
       <div class="field">
-        <label class="checkbox">
+        <%= form.label :remember_me, class: "checkbox" do %>
           <%= form.check_box :remember_me %>
           <%= t("devise.sessions.new.remember_me", default: "Remember me") %>
-        </label>
+        <% end %>
       </div>
     <% end %>
 

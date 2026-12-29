@@ -10,8 +10,8 @@
 </div>
 
 <div class="field">
-  <label class="checkbox">
+  <%= form.label :published, class: "checkbox" do %>
     <%= form.check_box :published %>
     <%= t(".published") %>
-  </label>
+  <% end %>
 </div>

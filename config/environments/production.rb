@@ -41,14 +41,14 @@ Rails.application.configure do
   config.action_mailer.default_url_options = { host: app_host, protocol: ENV["APP_PROTOCOL"].presence || "https" }
 
   smtp_port = (ENV["SMTP_PORT"].presence || 587).to_i
-  smtp_user = ENV["SMTP_USERNAME"].presence
+  smtp_user = ENV.fetch("SMTP_USERNAME", nil).presence
   config.action_mailer.delivery_method = :smtp
   config.action_mailer.smtp_settings = {
     address: ENV["SMTP_ADDRESS"].presence || "localhost",
     port: smtp_port,
     domain: ENV["SMTP_DOMAIN"].presence || app_host,
     user_name: smtp_user,
-    password: ENV["SMTP_PASSWORD"].presence,
+    password: ENV.fetch("SMTP_PASSWORD", nil).presence,
     authentication: (:plain if smtp_user),
     # Port 465 is encrypted from the start. Elsewhere, never send a password without STARTTLS.
     tls: (true if smtp_port == 465),

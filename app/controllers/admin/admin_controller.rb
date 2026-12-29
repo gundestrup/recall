@@ -406,7 +406,7 @@ class Admin::AdminController < ApplicationController
 
   def run_rake_task(task_name)
     # Set environment variable for JSON output
-    old_admin_dashboard = ENV['ADMIN_DASHBOARD']
+    old_admin_dashboard = ENV.fetch('ADMIN_DASHBOARD', nil)
     ENV['ADMIN_DASHBOARD'] = 'true'
 
     begin

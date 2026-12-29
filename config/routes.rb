@@ -245,58 +245,58 @@ Rails.application.routes.draw do
 
   resources :info, only: [ :index ] do
     collection do
-      get :getting_started
-      get :learning
-      get :help
-      get :about
-      get :history
-      get :license
-      get :privacy
-      get :statistics
-      get :error404
+      get :getting_started, to: "info#getting_started"
+      get :learning, to: "info#learning"
+      get :help, to: "info#help"
+      get :about, to: "info#about"
+      get :history, to: "info#history"
+      get :license, to: "info#license"
+      get :privacy, to: "info#privacy"
+      get :statistics, to: "info#statistics"
+      get :error404, to: "info#error404"
     end
   end
 
   resources :feeds, only: [ :index ] do
     collection do
-      get :global
-      get "category/:id", action: :category, as: :category
+      get :global, to: "feeds#global"
+      get "category/:id", to: "feeds#category", as: :category
     end
   end
 
   resources :category_types do
     member do
-      patch :toggle_publish
+      patch :toggle_publish, to: "category_types#toggle_publish"
     end
   end
 
   resources :categories do
     member do
-      patch :toggle_publish
+      patch :toggle_publish, to: "categories#toggle_publish"
       get :learn, to: "category_learning#learn"
       get :practice, to: "category_learning#practice"
     end
 
     resources :piles do
       member do
-        get :learn
-        post :sort
-        patch :toggle_publish
-        get :show_add_card_form
-        get :show_add_card_section
-        post :csv_import
-        match :csv_export, via: [ :get, :post ]
-        post :xml_import
-        match :xml_export, via: [ :get, :post ]
-        post :json_import
-        match :json_export, via: [ :get, :post ]
+        get :learn, to: "piles#learn"
+        post :sort, to: "piles#sort"
+        patch :toggle_publish, to: "piles#toggle_publish"
+        get :show_add_card_form, to: "piles#show_add_card_form"
+        get :show_add_card_section, to: "piles#show_add_card_section"
+        post :csv_import, to: "piles#csv_import"
+        match :csv_export, to: "piles#csv_export", via: [ :get, :post ]
+        post :xml_import, to: "piles#xml_import"
+        match :xml_export, to: "piles#xml_export", via: [ :get, :post ]
+        post :json_import, to: "piles#json_import"
+        match :json_export, to: "piles#json_export", via: [ :get, :post ]
       end
 
       resources :cards do
         member do
-          patch :toggle_publish
-          patch :move_up
-          patch :move_down
+          patch :toggle_publish, to: "cards#toggle_publish"
+          patch :move_up, to: "cards#move_up"
+          patch :move_down, to: "cards#move_down"
         end
         resource :review, only: :create, controller: "card_reviews"
       end
@@ -324,7 +324,7 @@ Rails.application.routes.draw do
 
     resources :users, only: [ :index, :show, :update, :destroy ] do
       member do
-        patch :toggle_admin
+        patch :toggle_admin, to: "users#toggle_admin"
       end
     end
   end

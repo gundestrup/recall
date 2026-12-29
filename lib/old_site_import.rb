@@ -168,8 +168,8 @@ class OldSiteImport
   def same_records(model, rows)
     here = model.where(id: rows.pluck(:id)).index_by(&:id)
     rows.each do |row|
-      record = here[row[:id]] or next
-      next if record.created_at == row[:created_at]
+      record = here[row[:id]]
+      next if record.nil? || record.created_at == row[:created_at]
 
       raise "#{model.name} #{row[:id]} was made here and is not the one from the old site. Nothing was changed."
     end
