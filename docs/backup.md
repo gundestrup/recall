@@ -112,4 +112,4 @@ bin/kamal app containers
 
 ---
 
-[Documentation Index](README.md) · *Last updated: December 28, 2026 at 11:18 PM UTC*
+[Documentation Index](README.md) · *Last updated: December 29, 2026 at 08:42 AM UTC*

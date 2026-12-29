@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-# == Route Map (Updated 2026-12-28 23:44)
+# == Route Map
 #
 # Routes for application:
 #                                   Prefix Verb     URI Pattern                                                                                       Controller#Action
