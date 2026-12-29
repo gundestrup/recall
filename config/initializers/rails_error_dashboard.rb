@@ -25,13 +25,16 @@ end
 
 # The gem knows an email address by its name ("email=..."). In running text, such as a mail server's
 # "550 <someone@example.com> unknown", it would be kept, so addresses are taken out here as well.
+# Two of the fields are JSON, which writes "<" as "\u003c": such codes are kept whole, or the JSON would break. The
+# lengths are limited, so that a long text without an address costs no time.
 RailsErrorDashboard::Services::SensitiveDataFilter.singleton_class.prepend(Module.new do
   def filter_attributes(attributes)
+    address = /(?<code>\\u\h{4}|\\.)|[[:word:].+%-]{1,64}(?:@|%40)[[:word:]-]{1,63}(?:\.[[:word:]-]{1,63})+/
     filtered = super
     self::FILTERED_FIELDS.each do |field|
       next unless filtered[field].is_a?(String)
 
-      filtered[field] = filtered[field].gsub(/[\w.+-]+(?:@|%40)[\w-]+(?:\.[\w-]+)+/i, self::FILTERED_REPLACEMENT)
+      filtered[field] = filtered[field].gsub(address) { $~[:code] || self::FILTERED_REPLACEMENT }
     end
     filtered
   end

@@ -59,6 +59,19 @@ class ErrorDashboardTest < ActionDispatch::IntegrationTest
     assert_no_match(/someone/, stored.attributes.values.join(" "))
   end
 
+  test "the cause of an error stays readable when an email address is taken out of it" do
+    error = assert_raises(RuntimeError) do
+      raise IOError, "550 <søren.b+x@mail.example.com> user unknown"
+    rescue IOError
+      raise "The email was not sent"
+    end
+
+    Rails.error.report(error, handled: false)
+
+    stored = RailsErrorDashboard::ErrorLog.order(:id).last
+    assert_equal "550 <[FILTERED]> user unknown", JSON.parse(stored.exception_cause).sole["message"]
+  end
+
   test "an error that has not happened for 30 days is deleted" do
     Rails.error.report(RuntimeError.new("old"), handled: false)
     old = RailsErrorDashboard::ErrorLog.order(:id).last
