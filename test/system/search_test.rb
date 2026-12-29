@@ -91,5 +91,81 @@ class SearchTest < ApplicationSystemTestCase
     assert_current_path search_index_path, ignore_query: true
   end
 
+  test "typing shows the results without pressing Enter" do
+    visit search_index_path
+    mark_page
+    type_search @pile.name
+
+    assert_selector "tr.search-result.pile", text: @pile.name
+    assert_selector "[role=status]", text: @pile.name, visible: :all
+    assert_current_path search_index_path(search: @pile.name, locale: nil), ignore_query: false
+    assert_same_page
+    assert_equal "search", evaluate_script("document.activeElement.id")
+    assert_equal @pile.name, find("#search").value
+    assert_equal [ "en", "Search - ReCALL" ], evaluate_script("[document.documentElement.lang, document.title]")
+  end
+
+  test "clearing the text brings the categories back" do
+    visit search_index_path(search: @pile.name)
+    assert_selector "tr.search-result.pile"
+    find("#search").send_keys(:end, *([ :backspace ] * @pile.name.length))
+
+    assert_selector ".browse-category-card"
+    assert_no_selector "tr.search-result"
+  end
+
+  test "Enter searches once, without waiting for the pause" do
+    visit search_index_path
+    mark_page
+    execute_script("window.searches = 0; addEventListener('turbo:submit-start', () => window.searches++)")
+    execute_script("document.querySelector('[data-controller=live-search]').dataset.liveSearchDelayValue = 1000")
+    type_search @pile.name, :enter
+
+    assert_selector "tr.search-result.pile", text: @pile.name
+    sleep 1.2
+    assert_equal 1, evaluate_script("window.searches")
+    assert_same_page
+  end
+
+  test "a result opens its own page, and Back returns to the results" do
+    visit search_index_path
+    type_search @pile.name
+    within("tr.search-result.pile") { click_link @pile.name }
+
+    assert_selector "h1", text: @pile.name
+    page.go_back
+    assert_selector "tr.search-result.pile", text: @pile.name
+    assert_equal @pile.name, find("#search").value
+  end
+
+  test "typing keeps the language of the page" do
+    visit search_index_path(locale: "da")
+    type_search @pile.name
+
+    assert_selector "h2", text: "resultat"
+    assert_selector "tr.search-result.pile .tag", text: "Bunke"
+  end
+
+  test "typing past the request limit shows the message instead of an empty result" do
+    visit search_index_path
+    SearchController.class_eval { before_action :refuse_for_test }
+    SearchController.define_method(:refuse_for_test) { too_many_requests(5.minutes) }
+    type_search @pile.name
+
+    assert_selector "h1", text: I18n.t("rate_limited.title")
+  ensure
+    SearchController.skip_before_action :refuse_for_test
+    SearchController.remove_method :refuse_for_test
+  end
+
   private
+
+  def type_search(*keys)
+    find("#search").send_keys(*keys)
+  end
+
+  # The mark is gone if the browser loads the page again.
+  def mark_page = execute_script("document.querySelector('#search').dataset.mark = 'same'")
+
+  def assert_same_page = assert_equal("same", evaluate_script("document.querySelector('#search').dataset.mark"))
 end

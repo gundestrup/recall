@@ -22,6 +22,7 @@ app/javascript/
     ├── flash_controller.js
     ├── index.js            # eagerLoadControllersFrom("controllers", application)
     ├── keyboard_navigation_controller.js
+    ├── live_search_controller.js
     ├── publish_toggle_controller.js
     ├── rich_text_controller.js
     └── tooltip_controller.js
@@ -145,6 +146,31 @@ Navigates to URLs with the arrow keys using `Turbo.visit`.
 </div>
 ```
 
+### LiveSearchController
+
+Searches while the visitor types on the search page, 300 ms after the last key press. The form sends its answer to the
+Turbo frame `search_results`, so only the results change: the text field keeps its focus, and the address follows the
+search. Enter and the button search at once. Without JavaScript the form works as an ordinary form.
+
+- **Targets**: `form`, `summary` (the heading that tells what was found), `status` (read aloud by screen readers)
+- **Values**: `delay` (Number, default `300`)
+- **Actions**: `queue`, `cancel`, `announce`, `showPage` (shows an answer without the frame, such as "too many requests", as a page)
+
+```erb
+<div data-controller="live-search"
+     data-action="turbo:frame-load->live-search#announce turbo:frame-missing->live-search#showPage">
+  <%= form_with url: search_index_path, method: :get,
+        data: { live_search_target: "form", turbo_frame: "search_results", turbo_action: "replace",
+                action: "input->live-search#queue submit->live-search#cancel" } do %>
+    <%= search_field_tag :search, params[:search] %>
+  <% end %>
+  <p class="is-sr-only" role="status" data-live-search-target="status"></p>
+  <%= turbo_frame_tag "search_results", target: "_top" do %>
+    <h2 data-live-search-target="summary">2 results</h2>
+  <% end %>
+</div>
+```
+
 ### PublishToggleController
 
 Submits the publish form when the checkbox changes and shows a loading state while the request runs. If the request fails, the checkbox goes back.
@@ -212,4 +238,4 @@ Shows the `aria-label` of an icon-only button as a tooltip on hover and keyboard
 
 ---
 
-[Documentation Index](README.md) · *Last updated: December 29, 2026 at 08:42 AM UTC*
+[Documentation Index](README.md) · *Last updated: December 29, 2026 at 09:30 AM UTC*
