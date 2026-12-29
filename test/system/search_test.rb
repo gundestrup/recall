@@ -102,7 +102,7 @@ class SearchTest < ApplicationSystemTestCase
     assert_same_page
     assert_equal "search", evaluate_script("document.activeElement.id")
     assert_equal @pile.name, find("#search").value
-    assert_equal [ "en", "Search - ReCALL" ], evaluate_script("[document.documentElement.lang, document.title]")
+    assert_equal [ "en", "Search - iReCALL" ], evaluate_script("[document.documentElement.lang, document.title]")
   end
 
   test "clearing the text brings the categories back" do
