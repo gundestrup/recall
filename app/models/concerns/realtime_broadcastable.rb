@@ -25,22 +25,24 @@ module RealtimeBroadcastable
   end
 
   def broadcast_realtime_operations(event)
-    realtime_broadcast_operations(event).each do |operation|
-      stream = operation.fetch(:stream)
-      locals = realtime_broadcast_locals.merge(operation.fetch(:locals, {}))
+    realtime_broadcast_operations(event).each { |operation| broadcast_realtime_operation(operation) }
+  end
 
-      case operation.fetch(:action)
-      when :append
-        broadcast_append_later_to stream, target: realtime_broadcast_target,
-          partial: realtime_broadcast_partial, locals: locals
-      when :replace
-        broadcast_replace_later_to stream,
-          partial: realtime_broadcast_partial, locals: locals
-      when :remove
-        broadcast_remove_to stream
-      else
-        raise ArgumentError, "Unknown realtime broadcast action: #{operation[:action].inspect}"
-      end
+  def broadcast_realtime_operation(operation)
+    stream = operation.fetch(:stream)
+    locals = realtime_broadcast_locals.merge(operation.fetch(:locals, {}))
+
+    case operation.fetch(:action)
+    when :append
+      broadcast_append_later_to stream, target: realtime_broadcast_target,
+        partial: realtime_broadcast_partial, locals: locals
+    when :replace
+      broadcast_replace_later_to stream,
+        partial: realtime_broadcast_partial, locals: locals
+    when :remove
+      broadcast_remove_to stream
+    else
+      raise ArgumentError, "Unknown realtime broadcast action: #{operation[:action].inspect}"
     end
   end
 

@@ -175,28 +175,28 @@ class PilesController < ApplicationController
     Card.suppressing_turbo_broadcasts do
       @pile.with_lock do
         current_order = @pile.cards.by_position.pluck(:id)
-        ids_in_current_order = current_order.to_h { |id| [ id, true ] }
-        ids_in_pile = ordered_ids.select { |id| ids_in_current_order.key?(id) }
-
-        if ids_in_pile.any?
-          ids_being_sorted = ids_in_pile.to_h { |id| [ id, true ] }
-          sorted_slots = current_order.each_index.select { |index| ids_being_sorted.key?(current_order[index]) }
-          target_order = current_order.dup
-          sorted_slots.each_with_index do |slot, index|
-            target_order[slot] = ids_in_pile[index]
-          end
-
-          cards_by_id = @pile.cards.index_by(&:id)
-          target_order.each_with_index do |wanted_id, target_index|
-            current_index = current_order.index(wanted_id)
-            next if current_index == target_index
-
-            cards_by_id.fetch(wanted_id).update!(position: { before: current_order[target_index] })
-            current_order.delete_at(current_index)
-            current_order.insert(target_index, wanted_id)
-          end
-        end
+        ids_in_pile = ordered_ids & current_order
+        move_cards(current_order, exchange_slots(current_order, ids_in_pile)) if ids_in_pile.any?
       end
+    end
+  end
+
+  # The order with the sorted cards in their new sequence, in the positions they held together.
+  def exchange_slots(order, sorted_ids)
+    moving = sorted_ids.to_set
+    replacements = sorted_ids.each
+    order.map { |id| moving.include?(id) ? replacements.next : id }
+  end
+
+  def move_cards(current_order, target_order)
+    cards_by_id = @pile.cards.index_by(&:id)
+    target_order.each_with_index do |wanted_id, target_index|
+      current_index = current_order.index(wanted_id)
+      next if current_index == target_index
+
+      cards_by_id.fetch(wanted_id).update!(position: { before: current_order[target_index] })
+      current_order.delete_at(current_index)
+      current_order.insert(target_index, wanted_id)
     end
   end
 

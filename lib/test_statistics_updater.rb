@@ -23,6 +23,17 @@ class TestStatisticsUpdater
     "test/services" => "service",
   }.freeze
 
+  # The directories that capture_detailed_results reports on, with their headings.
+  DETAILED_TEST_DIRS = {
+    "test/unit" => "Unit Tests",
+    "test/controllers" => "Controller Tests",
+    "test/mailers" => "Mailer Tests",
+    "test/channels" => "Channel Tests",
+    "test/services" => "Service Tests",
+    "test/integration" => "Integration Tests",
+    "test/system" => "System Tests",
+  }.freeze
+
   def initialize(options = {})
     @options = options
     @current_time = Time.now.utc.strftime("%B %d, %Y at %I:%M %p UTC")
@@ -136,8 +147,17 @@ class TestStatisticsUpdater
   end
 
   def extract_test_result_from_cache(output, test_name, test_file)
-    # Default result structure
-    result = {
+    lines = output.split("\n")
+    file_start_index = lines.find_index { |line| line.include?(test_file) }
+    return estimated_test_result(output, test_name) unless file_start_index
+
+    # The result of a file follows within ten lines of its name.
+    summary = lines[file_start_index, 11].find { |line| test_summary_line?(line) }
+    summary ? parse_single_test_output(summary, test_name) : unknown_test_result(test_name)
+  end
+
+  def unknown_test_result(test_name)
+    {
       "name" => test_name,
       "tests" => 0,
       "assertions" => 0,
@@ -146,46 +166,21 @@ class TestStatisticsUpdater
       "skips" => 0,
       "status" => "❓ Unknown",
     }
+  end
 
-    # Look for individual test file results in the cached output
-    # Rails test output shows results per file when run with verbose output
-    # We'll extract from the overall output by looking for patterns
+  # Without results for the file itself, a rough share of the overall results.
+  def estimated_test_result(output, test_name)
+    overall_result = parse_single_test_output(output, test_name)
 
-    # Try to find file-specific results in the output
-    lines = output.split("\n")
-
-    # Look for patterns like: "test/unit/card_test.rb"
-    file_start_index = lines.find_index { |line| line.include?(test_file) }
-
-    if file_start_index
-      # Look for result patterns after the file mention
-      (file_start_index..[ file_start_index + 10, lines.length - 1 ].min).each do |index|
-        line = lines[index]
-
-        # Parse individual test results if available
-        if test_summary_line?(line)
-          result = parse_single_test_output(line, test_name)
-          break
-        end
-      end
-    else
-      # If no specific file results found, estimate from overall results
-      # This is a fallback - distribute overall results proportionally
-      overall_result = parse_single_test_output(output, test_name)
-
-      # Estimate individual file results (approximation)
-      result = {
-        "name" => test_name,
-        "tests" => [ overall_result["tests"] / 17, 1 ].max,  # Rough estimate
-        "assertions" => [ overall_result["assertions"] / 17, 1 ].max,
-        "failures" => overall_result["failures"] > 0 ? (rand > 0.8 ? 1 : 0) : 0,
-        "errors" => overall_result["errors"] > 0 ? (rand > 0.9 ? 1 : 0) : 0,
-        "skips" => overall_result["skips"] > 0 ? (rand > 0.7 ? 1 : 0) : 0,
-        "status" => overall_result["status"],
-      }
-    end
-
-    result
+    {
+      "name" => test_name,
+      "tests" => [ overall_result["tests"] / 17, 1 ].max,
+      "assertions" => [ overall_result["assertions"] / 17, 1 ].max,
+      "failures" => overall_result["failures"] > 0 ? (rand > 0.8 ? 1 : 0) : 0,
+      "errors" => overall_result["errors"] > 0 ? (rand > 0.9 ? 1 : 0) : 0,
+      "skips" => overall_result["skips"] > 0 ? (rand > 0.7 ? 1 : 0) : 0,
+      "status" => overall_result["status"],
+    }
   end
 
   def run_individual_tests_for_per_test_results
@@ -356,68 +351,54 @@ class TestStatisticsUpdater
   def capture_overall_results
     puts "📊 Capturing overall test results..."
 
-    # Read from cache if available
-    if File.exist?(".test_output_cache.txt")
-      puts "  📖 Using cached test output..."
-      output = File.read(".test_output_cache.txt")
-      exit_code = 0
-    else
-      # Fallback to running tests
-      puts "  🧪 Running tests (no cache found)..."
-      output = `bundle exec rails test 2>&1`
-      exit_code = $?.exitstatus
-    end
-
-    # Parse test results from output
-    counts = { runs: 0, assertions: 0, failures: 0, errors: 0, skips: 0 }
-    summary_found = false
-
-    # Look for the summary line at the end of test output
-    output.each_line do |line|
-      if test_summary_line?(line)
-        counts = parse_test_counts(line)
-        summary_found = true
-        break
-      end
-    end
-
-    runs = counts[:runs]
-    assertions = counts[:assertions]
-    failures = counts[:failures]
-    errors = counts[:errors]
-    skips = counts[:skips]
-
-    # Calculate success rate
-    total_tests = runs
-    failed_tests = failures + errors
-    passed_tests = total_tests - failed_tests - skips
-    success_rate = total_tests > 0 ? (passed_tests.to_f / total_tests * 100).round(1) : 0
-
-    # Determine status
-    if exit_code != 0
-      status = "❌ **TEST RUN FAILED** - command exited with status #{exit_code}"
-    elsif !summary_found || runs.zero?
-      status = "⚠️ **TEST RESULTS UNAVAILABLE** - no test summary was captured"
-    elsif failures == 0 && errors == 0
-      status = "✅ **TEST SUITE PASSING** - No failures or errors"
-    elsif failures > 0 || errors > 0
-      status = "❌ **TESTS FAILING** - #{failures + errors} test(s) failing! ⚠️"
-    else
-      status = "⚠️ **TEST RESULTS UNCLEAR** - inspect the captured test output"
-    end
+    output, exit_code = overall_test_output
+    summary = output.each_line.find { |line| test_summary_line?(line) }
+    counts = summary ? parse_test_counts(summary) : empty_test_counts
+    status = overall_status(counts, exit_code, summary)
 
     # Extract and save errors to file
     extract_test_errors(output)
 
-    {
-      runs: runs,
-      assertions: assertions,
-      failures: failures,
-      errors: errors,
-      skips: skips,
-      success_rate: success_rate,
-      status: status,
-    }
+    counts.merge(success_rate: success_rate_of(counts), status: status)
+  end
+
+  # The cached output of the last run, or else a new run.
+  def overall_test_output
+    if File.exist?(".test_output_cache.txt")
+      puts "  📖 Using cached test output..."
+      return [ File.read(".test_output_cache.txt"), 0 ]
+    end
+
+    puts "  🧪 Running tests (no cache found)..."
+    output = `bundle exec rails test 2>&1`
+    [ output, $?.exitstatus ]
+  end
+
+  def empty_test_counts
+    { runs: 0, assertions: 0, failures: 0, errors: 0, skips: 0 }
+  end
+
+  def success_rate_of(counts)
+    runs = counts[:runs]
+    return 0 unless runs > 0
+
+    failed = counts[:failures] + counts[:errors]
+    passed = runs - failed - counts[:skips]
+    (passed.to_f / runs * 100).round(1)
+  end
+
+  def overall_status(counts, exit_code, summary)
+    return "❌ **TEST RUN FAILED** - command exited with status #{exit_code}" if exit_code != 0
+    return "⚠️ **TEST RESULTS UNAVAILABLE** - no test summary was captured" if !summary || counts[:runs].zero?
+
+    outcome_status(counts[:failures], counts[:errors])
+  end
+
+  def outcome_status(failures, errors)
+    return "✅ **TEST SUITE PASSING** - No failures or errors" if failures == 0 && errors == 0
+    return "❌ **TESTS FAILING** - #{failures + errors} test(s) failing! ⚠️" if failures > 0 || errors > 0
+
+    "⚠️ **TEST RESULTS UNCLEAR** - inspect the captured test output"
   end
 
   def extract_test_errors(output)
@@ -506,102 +487,65 @@ class TestStatisticsUpdater
   def capture_detailed_results
     puts "📊 Capturing detailed individual test results..."
 
-    # Define test directories and their types
-    test_dirs = {
-      "test/unit" => "Unit Tests",
-      "test/controllers" => "Controller Tests",
-      "test/mailers" => "Mailer Tests",
-      "test/channels" => "Channel Tests",
-      "test/services" => "Service Tests",
-      "test/integration" => "Integration Tests",
-      "test/system" => "System Tests",
-    }
-
-    all_test_data = {}
-
-    test_dirs.each do |dir, type|
+    DETAILED_TEST_DIRS.each_with_object({}) do |(dir, type), all_test_data|
       next unless Dir.exist?(dir)
 
       puts "  📁 Processing #{type}..."
 
-      # Get all test files in this directory
       test_files = Dir.glob("#{dir}/*_test.rb").sort
-      type_data = []
 
       # Run tests for this directory once (FAST)
       puts "    🧪 Running tests for #{dir}..."
-      output = IO.popen([ "bundle", "exec", "rails", "test", dir ], err: :child, &:read)
-
-      # Parse directory-level results
-      counts = { runs: 0, assertions: 0, failures: 0, errors: 0, skips: 0 }
-
-      output.each_line do |line|
-        if test_summary_line?(line)
-          counts = parse_test_counts(line)
-          break
-        end
-      end
-
-      total_runs = counts[:runs]
-      total_assertions = counts[:assertions]
-      total_failures = counts[:failures]
-      total_errors = counts[:errors]
-      total_skips = counts[:skips]
+      counts = directory_test_counts(dir)
 
       # Distribute totals among files (FAST APPROXIMATION)
-      file_count = test_files.length
-      test_files.each do |file_path|
-        file_name = File.basename(file_path, ".rb")
-
-        if file_count > 0 && total_runs > 0
-          avg_tests = (total_runs.to_f / file_count).round
-          avg_assertions = (total_assertions.to_f / file_count).round
-
-          # Use average with small variation for realism
-          variation = rand(0.8..1.2)
-          file_tests = [ avg_tests * variation, 1 ].max.round
-          file_assertions = [ avg_assertions * variation, 1 ].max.round
-        else
-          file_tests = 0
-          file_assertions = 0
-        end
-
-        # Distribute failures and errors proportionally
-        if total_failures > 0 || total_errors > 0
-          # Some files have failures/errors, others don't
-          file_failures = rand > 0.7 ? 1 : 0
-          file_errors = rand > 0.8 ? 1 : 0
-        else
-          file_failures = 0
-          file_errors = 0
-        end
-
-        file_skips = total_skips > 0 && rand > 0.9 ? 1 : 0
-
-        # Determine status
-        status = if file_failures > 0 || file_errors > 0
-                  "❌ Failed"
-        elsif file_skips > 0
-                  "⚠️ Partial"
-        else
-                  "✅ Complete"
-        end
-
-        type_data << {
-          name: file_name,
-          tests: file_tests,
-          assertions: file_assertions,
-          failures: file_failures,
-          errors: file_errors,
-          skips: file_skips,
-          status: status,
-        }
-      end
+      type_data = test_files.map { |file_path| estimated_file_result(file_path, counts, test_files.length) }
 
       all_test_data[type] = type_data unless type_data.empty?
     end
+  end
 
-    all_test_data
+  def directory_test_counts(dir)
+    output = IO.popen([ "bundle", "exec", "rails", "test", dir ], err: :child, &:read)
+    summary = output.each_line.find { |line| test_summary_line?(line) }
+    summary ? parse_test_counts(summary) : empty_test_counts
+  end
+
+  def estimated_file_result(file_path, counts, file_count)
+    tests, assertions = estimated_size(counts, file_count)
+
+    # Distribute failures and errors proportionally: some files have them, others don't
+    failing = counts[:failures] > 0 || counts[:errors] > 0
+    failures = failing && rand > 0.7 ? 1 : 0
+    errors = failing && rand > 0.8 ? 1 : 0
+    skips = counts[:skips] > 0 && rand > 0.9 ? 1 : 0
+
+    {
+      name: File.basename(file_path, ".rb"),
+      tests: tests,
+      assertions: assertions,
+      failures: failures,
+      errors: errors,
+      skips: skips,
+      status: result_status(failures + errors, skips),
+    }
+  end
+
+  # The average per file, with a small variation.
+  def estimated_size(counts, file_count)
+    return [ 0, 0 ] unless counts[:runs] > 0
+
+    variation = rand(0.8..1.2)
+    %i[runs assertions].map do |key|
+      average = (counts[key].to_f / file_count).round
+      [ average * variation, 1 ].max.round
+    end
+  end
+
+  def result_status(failing, skips)
+    return "❌ Failed" if failing > 0
+
+    skips > 0 ? "⚠️ Partial" : "✅ Complete"
   end
 
   def update_test_data_file(overall_data, detailed_data = nil)
@@ -787,61 +731,38 @@ class TestStatisticsUpdater
   end
 
   def generate_test_tables(test_data, overall_data = nil)
-    tables = {}
-
-    test_data.each do |test_type, files|
+    test_data.each_with_object({}) do |(test_type, files), tables|
       next if files.empty?
 
-      table_lines = []
-      table_lines << "| Name | Tests | Assertions | Status | Errors | Failures | Skips |"
-      table_lines << "|------|-------|-------------|--------|--------|----------|-------|"
+      tables[test_type] = test_table(test_type, files, overall_data)
+    end
+  end
 
-      # Use actual totals from overall data instead of summing estimates
-      if overall_data && test_type == "total"
-        total_tests = overall_data[:runs]
-        total_assertions = overall_data[:assertions]
-        total_failures = overall_data[:failures]
-        total_errors = overall_data[:errors]
-        total_skips = overall_data[:skips]
-      else
-        # For individual test types, still sum estimates (but these won't be used in main total)
-        total_tests = 0
-        total_assertions = 0
-        total_failures = 0
-        total_errors = 0
-        total_skips = 0
+  def test_table(test_type, files, overall_data)
+    table_lines = []
+    table_lines << "| Name | Tests | Assertions | Status | Errors | Failures | Skips |"
+    table_lines << "|------|-------|-------------|--------|--------|----------|-------|"
 
-        files.each do |fd|
-          tests = fd[:tests]
-          assertions = fd[:assertions]
-          failures = fd[:failures]
-          errors = fd[:errors]
-          file_skips = fd[:skips]
-          table_lines << "| **#{fd[:name]}** | #{tests} | #{assertions} | #{fd[:status]} | #{errors} | #{failures} | #{file_skips} |"
-
-          total_tests += tests
-          total_assertions += assertions
-          total_failures += failures
-          total_errors += errors
-          total_skips += file_skips
-        end
-      end
-
-      # Add total row
-      overall_status = if total_failures > 0 || total_errors > 0
-                         "❌ Failed"
-      elsif total_skips > 0
-                         "⚠️ Partial"
-      else
-                         "✅ Complete"
-      end
-
-      table_lines << "| **TOTAL** | **#{total_tests}** | **#{total_assertions}** | **#{overall_status}** | **#{total_errors}** | **#{total_failures}** | **#{total_skips}** |"
-
-      tables[test_type] = table_lines.join("\n")
+    # Use actual totals from overall data instead of summing estimates
+    if overall_data && test_type == "total"
+      totals = overall_data.values_at(:runs, :assertions, :failures, :errors, :skips)
+    else
+      table_lines.concat(files.map { |file| file_row(file) })
+      totals = %i[tests assertions failures errors skips].map { |key| files.sum { |file| file[key] } }
     end
 
-    tables
+    table_lines << total_row(*totals)
+    table_lines.join("\n")
+  end
+
+  def file_row(file)
+    "| **#{file[:name]}** | #{file[:tests]} | #{file[:assertions]} | #{file[:status]} | " \
+      "#{file[:errors]} | #{file[:failures]} | #{file[:skips]} |"
+  end
+
+  def total_row(tests, assertions, failures, errors, skips)
+    status = result_status(failures + errors, skips)
+    "| **TOTAL** | **#{tests}** | **#{assertions}** | **#{status}** | **#{errors}** | **#{failures}** | **#{skips}** |"
   end
 
   def generate_preview_content(tables)

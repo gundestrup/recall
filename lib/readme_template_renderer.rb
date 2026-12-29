@@ -10,6 +10,8 @@ require "fileutils"
 require "bundler"
 
 class ReadmeTemplateRenderer
+  TEST_TYPES = %w[unit system controller integration mailer channel service].freeze
+
   PROJECT_ROOT = File.expand_path("..", __dir__)
 
   OUTPUT_FILENAMES = {
@@ -54,21 +56,7 @@ class ReadmeTemplateRenderer
   def generate_readme_from_template(filename)
     template_path = File.join(@templates_dir, "#{filename}.md.erb")
 
-    # Determine output path based on file type
-    if filename == "README" || filename == "README.development"
-      # Keep main README and development README in root
-      output_path = File.join(File.dirname(__FILE__), "..", "#{filename}.md")
-    elsif filename == "index"
-      # Index file goes to docs/ directory as README.md
-      output_path = File.join(File.dirname(__FILE__), "..", "docs", "README.md")
-    else
-      # All other templates go to docs/ directory
-      docs_filename = OUTPUT_FILENAMES.fetch(filename) do
-        name = filename.start_with?("README.") ? filename.sub(/^README\./, "") : filename
-        "#{name.downcase}.md"
-      end
-      output_path = File.join(File.dirname(__FILE__), "..", "docs", docs_filename)
-    end
+    output_path = output_path_for(filename)
 
     unless File.exist?(template_path)
       puts "  ⚠️  Template not found: #{template_path}"
@@ -92,6 +80,22 @@ class ReadmeTemplateRenderer
     rescue => e
       puts "  ❌ Error generating #{filename}: #{e.message}"
     end
+  end
+
+  def output_path_for(filename)
+    root = File.join(File.dirname(__FILE__), "..")
+
+    case filename
+    # The main and development README stay in the root
+    when "README", "README.development" then File.join(root, "#{filename}.md")
+    # The index is the README of docs/
+    when "index" then File.join(root, "docs", "README.md")
+    else File.join(root, "docs", docs_filename_for(filename))
+    end
+  end
+
+  def docs_filename_for(filename)
+    OUTPUT_FILENAMES.fetch(filename) { "#{filename.delete_prefix('README.').downcase}.md" }
   end
 
   def create_template_context(data, filename = nil)
@@ -268,30 +272,24 @@ class ReadmeTemplateRenderer
   def load_test_data
     data_file = File.join(@data_dir, "test_data_current.yml")
 
-    if File.exist?(data_file)
-      data = YAML.load_file(data_file)
-      # Ensure we have default values for all test types
-      data["unit_tests"] ||= {}
-      data["system_tests"] ||= {}
-      data["controller_tests"] ||= {}
-      data["integration_tests"] ||= {}
-      data["mailer_tests"] ||= {}
-      data["channel_tests"] ||= {}
-      data["service_tests"] ||= {}
-      data["test_summary"] ||= {
-        "unit" => { "files" => 0, "tests" => 0, "assertions" => 0, "success_rate" => 0.0 },
-        "system" => { "files" => 0, "tests" => 0, "assertions" => 0, "success_rate" => 0.0 },
-        "controller" => { "files" => 0, "tests" => 0, "assertions" => 0, "success_rate" => 0.0 },
-        "integration" => { "files" => 0, "tests" => 0, "assertions" => 0, "success_rate" => 0.0 },
-        "mailer" => { "files" => 0, "tests" => 0, "assertions" => 0, "success_rate" => 0.0 },
-        "channel" => { "files" => 0, "tests" => 0, "assertions" => 0, "success_rate" => 0.0 },
-        "service" => { "files" => 0, "tests" => 0, "assertions" => 0, "success_rate" => 0.0 },
-        "total" => { "files" => 0, "tests" => 0, "assertions" => 0, "success_rate" => 0.0 },
-      }
-      data
-    else
+    unless File.exist?(data_file)
       puts "⚠️  Test data file not found: #{data_file}"
-      default_test_data
+      return default_test_data
+    end
+
+    with_default_sections(YAML.load_file(data_file))
+  end
+
+  # Ensure we have default values for all test types
+  def with_default_sections(data)
+    TEST_TYPES.each { |type| data["#{type}_tests"] ||= {} }
+    data["test_summary"] ||= empty_test_summary
+    data
+  end
+
+  def empty_test_summary
+    [ *TEST_TYPES, "total" ].to_h do |type|
+      [ type, { "files" => 0, "tests" => 0, "assertions" => 0, "success_rate" => 0.0 } ]
     end
   end
 
