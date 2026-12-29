@@ -8,6 +8,10 @@ RailsErrorDashboard.configure do |config|
   config.user_model = "User"
   config.application_name = "ReCALL"
 
+  # The deployed commit, which Kamal sets in the container: the image has no .git to read it from. The gem reads the
+  # version from the VERSION file by itself.
+  config.git_sha = ENV["KAMAL_VERSION"]
+
   config.use_separate_database = true
   config.database = :error_dashboard
 

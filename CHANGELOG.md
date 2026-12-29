@@ -32,7 +32,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Deleting your own account needs your password.
 - A `Permissions-Policy` header that switches off browser features the app does not use.
 - Admins can make and revoke read-only API keys, ready for when an API or MCP server is opened.
-- Errors are recorded in their own database and shown to admins under `/admin/errors` (rails_error_dashboard).
+- Errors are recorded in their own database, with the version and commit of the app, and shown to admins under `/admin/errors`
+  (rails_error_dashboard).
 - A privacy page, linked from every page. `CONTACT_EMAIL` adds an address for questions.
 - Admins can close and open sign-up on the admin page.
 - Accounts that are not confirmed within 31 days are deleted every night.

@@ -97,6 +97,8 @@ used.
 
 - **Storage:** its own database, `storage/recall_production_errors.sqlite3`. It is not in the deploy backup or in
   database copies. An error is deleted when it has not happened for 30 days.
+- **Version:** every error has the number in `VERSION` and the deployed commit, which Kamal passes on as
+  `KAMAL_VERSION`. The **Releases** page groups errors by that number.
 - **Personal data:** the IP address, browser, page and the id of who was signed in. Passwords, tokens and email
   addresses are filtered with the app's `filter_parameters`. The privacy page tells users.
 - **Nothing is sent out:** no notifications, issue trackers or AI services. Turning one on in

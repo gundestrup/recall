@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require "test_helper"
+require "open3"
 
 class ErrorDashboardTest < ActionDispatch::IntegrationTest
   include Devise::Test::IntegrationHelpers
@@ -39,6 +40,30 @@ class ErrorDashboardTest < ActionDispatch::IntegrationTest
     stored = RailsErrorDashboard::ErrorLog.order(:id).last.attributes.values.join(" ")
     assert_no_match(/hunter2-secret|someone@example\.com/, stored)
     assert_not_equal ActiveRecord::Base.connection_db_config.database, RailsErrorDashboard::ErrorLog.connection_db_config.database
+  end
+
+  test "a page that fails is recorded with the version of the app, and the Releases page shows it" do
+    swap_method(SearchService, :new, ->(*, **) { raise "search is broken" }) do
+      assert_raises(RuntimeError) { get search_index_path(search: "heart") }
+    end
+
+    stored = RailsErrorDashboard::ErrorLog.order(:id).last
+    assert_equal "search is broken", stored.message
+    assert_equal AppVersion.new.to_s, stored.app_version
+
+    sign_in users(:one)
+    get "/admin/errors/errors/releases"
+    assert_response :success
+    assert_select "body", text: /#{Regexp.escape(AppVersion.new.to_s)}/
+    assert_no_match(/No version data/i, response.body)
+  end
+
+  test "the commit that Kamal deployed is recorded with an error" do
+    output, status = Open3.capture2e({ "KAMAL_VERSION" => "abc123" }, "bin/rails", "runner",
+                                     "puts RailsErrorDashboard::Commands::LogError.capture_git_sha", chdir: Rails.root.to_s)
+
+    assert_predicate status, :success?, output
+    assert_equal "abc123", output.lines(chomp: true).find { it.match?(/\A\h+\z/) }, output
   end
 
   test "an email address inside the text of an error is not stored" do
