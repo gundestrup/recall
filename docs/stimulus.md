@@ -238,4 +238,4 @@ Shows the `aria-label` of an icon-only button as a tooltip on hover and keyboard
 
 ---
 
-[Documentation Index](README.md) · *Last updated: December 29, 2026 at 09:30 AM UTC*
+[Documentation Index](README.md) · *Last updated: December 29, 2026 at 05:03 PM UTC*

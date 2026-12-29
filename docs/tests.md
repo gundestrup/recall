@@ -6,11 +6,11 @@ This document describes the Rails/Minitest workflow for recall.
 
 ## 📊 Latest Test Run
 
-- **Run date**: December 29, 2026 at 08:42 AM UTC
+- **Run date**: December 29, 2026 at 04:52 PM UTC
 - **Ruby Version**: 3.4.13
 - **Rails Version**: 8.1.4.1
 - **Database**: SQLite 3 (FTS5)
-- **Result**: `bundle exec rails test` (parallel by default) — 1163 runs, 7431 assertions, 0 failures, 0 errors, 20 skips.
+- **Result**: `bundle exec rails test` (parallel by default) — 1166 runs, 7453 assertions, 0 failures, 0 errors, 20 skips.
 
 
 ## Running the suite
@@ -75,4 +75,4 @@ The latest verified run on December 29, 2026, without the screenshot generator: 
 
 ---
 
-[Documentation Index](README.md) · *Last updated: December 29, 2026 at 08:42 AM UTC*
+[Documentation Index](README.md) · *Last updated: December 29, 2026 at 05:03 PM UTC*

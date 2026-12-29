@@ -1,8 +1,8 @@
 ---
 status: "✅ **TEST SUITE PASSING** - No failures or errors"
 status_message:
-test_runs: 1163
-test_assertions: 7431
+test_runs: 1166
+test_assertions: 7453
 failures: 0
 errors: 0
 skips: 20
@@ -15,14 +15,14 @@ docs_url: "/README.md"
 dev_url: "/README.development.md"
 security_url: "/SECURITY.md"
 contributing_url: "/CONTRIBUTING.md"
-current_time: December 29, 2026 at 08:42 AM UTC
-generated_at: December 29, 2026 at 08:42 AM UTC
+current_time: December 29, 2026 at 04:52 PM UTC
+generated_at: December 29, 2026 at 04:52 PM UTC
 generator: test_statistics_updater.rb
 unit_tests:
   ability_test:
     name: ability_test
     tests: 68
-    assertions: 437
+    assertions: 438
     failures: 0
     errors: 0
     skips: 0
@@ -30,7 +30,7 @@ unit_tests:
   application_record_test:
     name: application_record_test
     tests: 68
-    assertions: 437
+    assertions: 438
     failures: 0
     errors: 0
     skips: 0
@@ -38,7 +38,7 @@ unit_tests:
   cancancan_loading_test:
     name: cancancan_loading_test
     tests: 68
-    assertions: 437
+    assertions: 438
     failures: 0
     errors: 0
     skips: 0
@@ -46,7 +46,7 @@ unit_tests:
   card_test:
     name: card_test
     tests: 68
-    assertions: 437
+    assertions: 438
     failures: 0
     errors: 0
     skips: 0
@@ -54,7 +54,7 @@ unit_tests:
   category_test:
     name: category_test
     tests: 68
-    assertions: 437
+    assertions: 438
     failures: 0
     errors: 0
     skips: 1
@@ -62,7 +62,7 @@ unit_tests:
   category_type_test:
     name: category_type_test
     tests: 68
-    assertions: 437
+    assertions: 438
     failures: 0
     errors: 0
     skips: 0
@@ -70,15 +70,15 @@ unit_tests:
   coverage_gaps_test:
     name: coverage_gaps_test
     tests: 68
-    assertions: 437
+    assertions: 438
     failures: 0
     errors: 0
-    skips: 0
+    skips: 1
     status: "✅ Complete"
   model_association_test:
     name: model_association_test
     tests: 68
-    assertions: 437
+    assertions: 438
     failures: 0
     errors: 0
     skips: 0
@@ -86,15 +86,15 @@ unit_tests:
   pile_test:
     name: pile_test
     tests: 68
-    assertions: 437
+    assertions: 438
     failures: 0
     errors: 0
-    skips: 1
+    skips: 0
     status: "✅ Complete"
   recurring_tasks_test:
     name: recurring_tasks_test
     tests: 68
-    assertions: 437
+    assertions: 438
     failures: 0
     errors: 0
     skips: 0
@@ -102,15 +102,15 @@ unit_tests:
   role_test:
     name: role_test
     tests: 68
-    assertions: 437
+    assertions: 438
     failures: 0
     errors: 0
-    skips: 1
+    skips: 0
     status: "✅ Complete"
   solid_databases_configuration_test:
     name: solid_databases_configuration_test
     tests: 68
-    assertions: 437
+    assertions: 438
     failures: 0
     errors: 0
     skips: 0
@@ -118,7 +118,7 @@ unit_tests:
   swap_method_helper_test:
     name: swap_method_helper_test
     tests: 68
-    assertions: 437
+    assertions: 438
     failures: 0
     errors: 0
     skips: 0
@@ -126,23 +126,23 @@ unit_tests:
   turbo_broadcastable_test:
     name: turbo_broadcastable_test
     tests: 68
-    assertions: 437
+    assertions: 438
     failures: 0
     errors: 0
-    skips: 1
+    skips: 0
     status: "✅ Complete"
   user_role_test:
     name: user_role_test
     tests: 68
-    assertions: 437
+    assertions: 438
     failures: 0
     errors: 0
-    skips: 1
+    skips: 0
     status: "✅ Complete"
   user_test:
     name: user_test
     tests: 68
-    assertions: 437
+    assertions: 438
     failures: 0
     errors: 0
     skips: 0
@@ -151,23 +151,23 @@ system_tests:
   access_control_test:
     name: access_control_test
     tests: 68
-    assertions: 437
+    assertions: 438
     failures: 0
     errors: 0
-    skips: 1
+    skips: 0
     status: "✅ Complete"
   admin_flow_test:
     name: admin_flow_test
     tests: 68
-    assertions: 437
+    assertions: 438
     failures: 0
     errors: 0
-    skips: 1
+    skips: 0
     status: "✅ Complete"
   all_pages_access_test:
     name: all_pages_access_test
     tests: 68
-    assertions: 437
+    assertions: 438
     failures: 0
     errors: 0
     skips: 0
@@ -175,15 +175,15 @@ system_tests:
   auth_flow_test:
     name: auth_flow_test
     tests: 68
-    assertions: 437
+    assertions: 438
     failures: 0
     errors: 0
-    skips: 1
+    skips: 0
     status: "✅ Complete"
   authorization_test:
     name: authorization_test
     tests: 68
-    assertions: 437
+    assertions: 438
     failures: 0
     errors: 0
     skips: 1
@@ -191,7 +191,7 @@ system_tests:
   basic_cancancan_test:
     name: basic_cancancan_test
     tests: 68
-    assertions: 437
+    assertions: 438
     failures: 0
     errors: 0
     skips: 1
@@ -199,15 +199,15 @@ system_tests:
   card_images_test:
     name: card_images_test
     tests: 68
-    assertions: 437
+    assertions: 438
     failures: 0
     errors: 0
-    skips: 1
+    skips: 0
     status: "✅ Complete"
   card_sorting_test:
     name: card_sorting_test
     tests: 68
-    assertions: 437
+    assertions: 438
     failures: 0
     errors: 0
     skips: 0
@@ -215,31 +215,31 @@ system_tests:
   card_workflow_test:
     name: card_workflow_test
     tests: 68
-    assertions: 437
-    failures: 0
-    errors: 0
-    skips: 1
-    status: "✅ Complete"
-  cards_controller_test:
-    name: cards_controller_test
-    tests: 68
-    assertions: 437
+    assertions: 438
     failures: 0
     errors: 0
     skips: 0
     status: "✅ Complete"
-  categories_controller_test:
-    name: categories_controller_test
+  cards_controller_test:
+    name: cards_controller_test
     tests: 68
-    assertions: 437
+    assertions: 438
     failures: 0
     errors: 0
     skips: 1
     status: "✅ Complete"
+  categories_controller_test:
+    name: categories_controller_test
+    tests: 68
+    assertions: 438
+    failures: 0
+    errors: 0
+    skips: 0
+    status: "✅ Complete"
   content_security_policy_test:
     name: content_security_policy_test
     tests: 68
-    assertions: 437
+    assertions: 438
     failures: 0
     errors: 0
     skips: 0
@@ -247,7 +247,7 @@ system_tests:
   destructive_and_crud_flow_test:
     name: destructive_and_crud_flow_test
     tests: 68
-    assertions: 437
+    assertions: 438
     failures: 0
     errors: 0
     skips: 0
@@ -255,15 +255,15 @@ system_tests:
   devise_authentication_test:
     name: devise_authentication_test
     tests: 68
-    assertions: 437
+    assertions: 438
     failures: 0
     errors: 0
-    skips: 1
+    skips: 0
     status: "✅ Complete"
   getting_started_screenshots_test:
     name: getting_started_screenshots_test
     tests: 68
-    assertions: 437
+    assertions: 438
     failures: 0
     errors: 0
     skips: 1
@@ -271,7 +271,7 @@ system_tests:
   guest_learning_test:
     name: guest_learning_test
     tests: 68
-    assertions: 437
+    assertions: 438
     failures: 0
     errors: 0
     skips: 0
@@ -279,7 +279,7 @@ system_tests:
   hybrid_seeds_system_test:
     name: hybrid_seeds_system_test
     tests: 68
-    assertions: 437
+    assertions: 438
     failures: 0
     errors: 0
     skips: 1
@@ -287,7 +287,7 @@ system_tests:
   info_controller_test:
     name: info_controller_test
     tests: 68
-    assertions: 437
+    assertions: 438
     failures: 0
     errors: 0
     skips: 1
@@ -295,7 +295,7 @@ system_tests:
   language_preference_test:
     name: language_preference_test
     tests: 68
-    assertions: 437
+    assertions: 438
     failures: 0
     errors: 0
     skips: 1
@@ -303,7 +303,7 @@ system_tests:
   live_updates_test:
     name: live_updates_test
     tests: 68
-    assertions: 437
+    assertions: 438
     failures: 0
     errors: 0
     skips: 0
@@ -311,7 +311,7 @@ system_tests:
   navigation_links_test:
     name: navigation_links_test
     tests: 68
-    assertions: 437
+    assertions: 438
     failures: 0
     errors: 0
     skips: 0
@@ -319,7 +319,7 @@ system_tests:
   pile_learning_test:
     name: pile_learning_test
     tests: 68
-    assertions: 437
+    assertions: 438
     failures: 0
     errors: 0
     skips: 0
@@ -327,7 +327,7 @@ system_tests:
   pile_published_test:
     name: pile_published_test
     tests: 68
-    assertions: 437
+    assertions: 438
     failures: 0
     errors: 0
     skips: 1
@@ -335,39 +335,39 @@ system_tests:
   piles_controller_test:
     name: piles_controller_test
     tests: 68
-    assertions: 437
+    assertions: 438
     failures: 0
     errors: 0
-    skips: 1
+    skips: 0
     status: "✅ Complete"
   public_caching_test:
     name: public_caching_test
     tests: 68
-    assertions: 437
-    failures: 0
-    errors: 0
-    skips: 0
-    status: "✅ Complete"
-  resource_management_test:
-    name: resource_management_test
-    tests: 68
-    assertions: 437
-    failures: 0
-    errors: 0
-    skips: 0
-    status: "✅ Complete"
-  search_test:
-    name: search_test
-    tests: 68
-    assertions: 437
+    assertions: 438
     failures: 0
     errors: 0
     skips: 1
     status: "✅ Complete"
+  resource_management_test:
+    name: resource_management_test
+    tests: 68
+    assertions: 438
+    failures: 0
+    errors: 0
+    skips: 1
+    status: "✅ Complete"
+  search_test:
+    name: search_test
+    tests: 68
+    assertions: 438
+    failures: 0
+    errors: 0
+    skips: 0
+    status: "✅ Complete"
   stimulus_controllers_test:
     name: stimulus_controllers_test
     tests: 68
-    assertions: 437
+    assertions: 438
     failures: 0
     errors: 0
     skips: 0
@@ -375,7 +375,7 @@ system_tests:
   user_workflow_test:
     name: user_workflow_test
     tests: 68
-    assertions: 437
+    assertions: 438
     failures: 0
     errors: 0
     skips: 0
@@ -384,7 +384,7 @@ controller_tests:
   application_controller_test:
     name: application_controller_test
     tests: 68
-    assertions: 437
+    assertions: 438
     failures: 0
     errors: 0
     skips: 0
@@ -392,7 +392,7 @@ controller_tests:
   card_reviews_controller_test:
     name: card_reviews_controller_test
     tests: 68
-    assertions: 437
+    assertions: 438
     failures: 0
     errors: 0
     skips: 0
@@ -400,15 +400,15 @@ controller_tests:
   cards_controller_test:
     name: cards_controller_test
     tests: 68
-    assertions: 437
+    assertions: 438
     failures: 0
     errors: 0
-    skips: 1
+    skips: 0
     status: "✅ Complete"
   categories_controller_test:
     name: categories_controller_test
     tests: 68
-    assertions: 437
+    assertions: 438
     failures: 0
     errors: 0
     skips: 0
@@ -416,7 +416,7 @@ controller_tests:
   category_learning_controller_test:
     name: category_learning_controller_test
     tests: 68
-    assertions: 437
+    assertions: 438
     failures: 0
     errors: 0
     skips: 0
@@ -424,31 +424,31 @@ controller_tests:
   category_types_controller_test:
     name: category_types_controller_test
     tests: 68
-    assertions: 437
-    failures: 0
-    errors: 0
-    skips: 1
-    status: "✅ Complete"
-  coverage_gaps_controller_test:
-    name: coverage_gaps_controller_test
-    tests: 68
-    assertions: 437
+    assertions: 438
     failures: 0
     errors: 0
     skips: 0
     status: "✅ Complete"
-  feeds_controller_test:
-    name: feeds_controller_test
+  coverage_gaps_controller_test:
+    name: coverage_gaps_controller_test
     tests: 68
-    assertions: 437
+    assertions: 438
     failures: 0
     errors: 0
     skips: 1
     status: "✅ Complete"
+  feeds_controller_test:
+    name: feeds_controller_test
+    tests: 68
+    assertions: 438
+    failures: 0
+    errors: 0
+    skips: 0
+    status: "✅ Complete"
   health_controller_test:
     name: health_controller_test
     tests: 68
-    assertions: 437
+    assertions: 438
     failures: 0
     errors: 0
     skips: 0
@@ -456,15 +456,15 @@ controller_tests:
   info_controller_test:
     name: info_controller_test
     tests: 68
-    assertions: 437
+    assertions: 438
     failures: 0
     errors: 0
-    skips: 0
+    skips: 1
     status: "✅ Complete"
   piles_controller_test:
     name: piles_controller_test
     tests: 68
-    assertions: 437
+    assertions: 438
     failures: 0
     errors: 0
     skips: 0
@@ -472,23 +472,23 @@ controller_tests:
   reviews_controller_test:
     name: reviews_controller_test
     tests: 68
-    assertions: 437
+    assertions: 438
     failures: 0
     errors: 0
-    skips: 1
+    skips: 0
     status: "✅ Complete"
   robots_controller_test:
     name: robots_controller_test
     tests: 68
-    assertions: 437
+    assertions: 438
     failures: 0
     errors: 0
-    skips: 1
+    skips: 0
     status: "✅ Complete"
   search_controller_test:
     name: search_controller_test
     tests: 68
-    assertions: 437
+    assertions: 438
     failures: 0
     errors: 0
     skips: 0
@@ -496,7 +496,7 @@ controller_tests:
   user_preferences_controller_test:
     name: user_preferences_controller_test
     tests: 68
-    assertions: 437
+    assertions: 438
     failures: 0
     errors: 0
     skips: 0
@@ -504,7 +504,7 @@ controller_tests:
   users_controller_test:
     name: users_controller_test
     tests: 68
-    assertions: 437
+    assertions: 438
     failures: 0
     errors: 0
     skips: 0
@@ -513,23 +513,23 @@ integration_tests:
   account_mail_test:
     name: account_mail_test
     tests: 68
-    assertions: 437
-    failures: 0
-    errors: 0
-    skips: 1
-    status: "✅ Complete"
-  account_page_test:
-    name: account_page_test
-    tests: 68
-    assertions: 437
+    assertions: 438
     failures: 0
     errors: 0
     skips: 0
     status: "✅ Complete"
+  account_page_test:
+    name: account_page_test
+    tests: 68
+    assertions: 438
+    failures: 0
+    errors: 0
+    skips: 1
+    status: "✅ Complete"
   account_safety_test:
     name: account_safety_test
     tests: 68
-    assertions: 437
+    assertions: 438
     failures: 0
     errors: 0
     skips: 1
@@ -537,7 +537,7 @@ integration_tests:
   api_endpoints_test:
     name: api_endpoints_test
     tests: 68
-    assertions: 437
+    assertions: 438
     failures: 0
     errors: 0
     skips: 0
@@ -545,15 +545,15 @@ integration_tests:
   api_keys_test:
     name: api_keys_test
     tests: 68
-    assertions: 437
+    assertions: 438
     failures: 0
     errors: 0
-    skips: 0
+    skips: 1
     status: "✅ Complete"
   api_routes_test:
     name: api_routes_test
     tests: 68
-    assertions: 437
+    assertions: 438
     failures: 0
     errors: 0
     skips: 0
@@ -561,23 +561,23 @@ integration_tests:
   authorization_integration_test:
     name: authorization_integration_test
     tests: 68
-    assertions: 437
+    assertions: 438
     failures: 0
     errors: 0
-    skips: 0
+    skips: 1
     status: "✅ Complete"
   basic_functionality_test:
     name: basic_functionality_test
     tests: 68
-    assertions: 437
+    assertions: 438
     failures: 0
     errors: 0
-    skips: 0
+    skips: 1
     status: "✅ Complete"
   caching_test:
     name: caching_test
     tests: 68
-    assertions: 437
+    assertions: 438
     failures: 0
     errors: 0
     skips: 0
@@ -585,7 +585,7 @@ integration_tests:
   card_images_test:
     name: card_images_test
     tests: 68
-    assertions: 437
+    assertions: 438
     failures: 0
     errors: 0
     skips: 0
@@ -593,7 +593,7 @@ integration_tests:
   content_security_policy_test:
     name: content_security_policy_test
     tests: 68
-    assertions: 437
+    assertions: 438
     failures: 0
     errors: 0
     skips: 0
@@ -601,7 +601,7 @@ integration_tests:
   core_functionality_test:
     name: core_functionality_test
     tests: 68
-    assertions: 437
+    assertions: 438
     failures: 0
     errors: 0
     skips: 0
@@ -609,7 +609,7 @@ integration_tests:
   danish_field_names_test:
     name: danish_field_names_test
     tests: 68
-    assertions: 437
+    assertions: 438
     failures: 0
     errors: 0
     skips: 0
@@ -617,15 +617,15 @@ integration_tests:
   duplicate_names_test:
     name: duplicate_names_test
     tests: 68
-    assertions: 437
+    assertions: 438
     failures: 0
     errors: 0
-    skips: 1
+    skips: 0
     status: "✅ Complete"
   error_dashboard_test:
     name: error_dashboard_test
     tests: 68
-    assertions: 437
+    assertions: 438
     failures: 0
     errors: 0
     skips: 0
@@ -633,31 +633,31 @@ integration_tests:
   last_admin_test:
     name: last_admin_test
     tests: 68
-    assertions: 437
+    assertions: 438
     failures: 0
     errors: 0
-    skips: 0
+    skips: 1
     status: "✅ Complete"
   locale_switching_test:
     name: locale_switching_test
     tests: 68
-    assertions: 437
+    assertions: 438
     failures: 0
     errors: 0
-    skips: 0
+    skips: 1
     status: "✅ Complete"
   model_integration_test:
     name: model_integration_test
     tests: 68
-    assertions: 437
+    assertions: 438
     failures: 0
     errors: 0
-    skips: 0
+    skips: 1
     status: "✅ Complete"
   navbar_active_state_test:
     name: navbar_active_state_test
     tests: 68
-    assertions: 437
+    assertions: 438
     failures: 0
     errors: 0
     skips: 0
@@ -665,7 +665,7 @@ integration_tests:
   nested_records_test:
     name: nested_records_test
     tests: 68
-    assertions: 437
+    assertions: 438
     failures: 0
     errors: 0
     skips: 0
@@ -673,15 +673,15 @@ integration_tests:
   old_accounts_test:
     name: old_accounts_test
     tests: 68
-    assertions: 437
+    assertions: 438
     failures: 0
     errors: 0
-    skips: 1
+    skips: 0
     status: "✅ Complete"
   old_addresses_test:
     name: old_addresses_test
     tests: 68
-    assertions: 437
+    assertions: 438
     failures: 0
     errors: 0
     skips: 0
@@ -689,7 +689,7 @@ integration_tests:
   own_drafts_test:
     name: own_drafts_test
     tests: 68
-    assertions: 437
+    assertions: 438
     failures: 0
     errors: 0
     skips: 0
@@ -697,15 +697,15 @@ integration_tests:
   performance_test:
     name: performance_test
     tests: 68
-    assertions: 437
+    assertions: 438
     failures: 0
     errors: 0
-    skips: 0
+    skips: 1
     status: "✅ Complete"
   production_hosts_test:
     name: production_hosts_test
     tests: 68
-    assertions: 437
+    assertions: 438
     failures: 0
     errors: 0
     skips: 0
@@ -713,7 +713,7 @@ integration_tests:
   production_mail_test:
     name: production_mail_test
     tests: 68
-    assertions: 437
+    assertions: 438
     failures: 0
     errors: 0
     skips: 0
@@ -721,15 +721,15 @@ integration_tests:
   production_readiness_test:
     name: production_readiness_test
     tests: 68
-    assertions: 437
+    assertions: 438
     failures: 0
     errors: 0
-    skips: 1
+    skips: 0
     status: "✅ Complete"
   production_static_files_test:
     name: production_static_files_test
     tests: 68
-    assertions: 437
+    assertions: 438
     failures: 0
     errors: 0
     skips: 0
@@ -737,7 +737,7 @@ integration_tests:
   public_content_test:
     name: public_content_test
     tests: 68
-    assertions: 437
+    assertions: 438
     failures: 0
     errors: 0
     skips: 0
@@ -745,7 +745,7 @@ integration_tests:
   query_count_test:
     name: query_count_test
     tests: 68
-    assertions: 437
+    assertions: 438
     failures: 0
     errors: 0
     skips: 1
@@ -753,31 +753,31 @@ integration_tests:
   rate_limiting_test:
     name: rate_limiting_test
     tests: 68
-    assertions: 437
+    assertions: 438
     failures: 0
     errors: 0
-    skips: 1
+    skips: 0
     status: "✅ Complete"
   real_world_integration_test:
     name: real_world_integration_test
     tests: 68
-    assertions: 437
+    assertions: 438
     failures: 0
     errors: 0
-    skips: 0
+    skips: 1
     status: "✅ Complete"
   real_world_performance_test:
     name: real_world_performance_test
     tests: 68
-    assertions: 437
+    assertions: 438
     failures: 0
     errors: 0
-    skips: 0
+    skips: 1
     status: "✅ Complete"
   security_test:
     name: security_test
     tests: 68
-    assertions: 437
+    assertions: 438
     failures: 0
     errors: 0
     skips: 0
@@ -785,7 +785,7 @@ integration_tests:
   sign_up_protection_test:
     name: sign_up_protection_test
     tests: 68
-    assertions: 437
+    assertions: 438
     failures: 0
     errors: 0
     skips: 0
@@ -793,7 +793,7 @@ integration_tests:
   signup_switch_and_privacy_test:
     name: signup_switch_and_privacy_test
     tests: 68
-    assertions: 437
+    assertions: 438
     failures: 0
     errors: 0
     skips: 0
@@ -801,23 +801,23 @@ integration_tests:
   turbo_prefetch_test:
     name: turbo_prefetch_test
     tests: 68
-    assertions: 437
-    failures: 0
-    errors: 0
-    skips: 1
-    status: "✅ Complete"
-  turnstile_test:
-    name: turnstile_test
-    tests: 68
-    assertions: 437
+    assertions: 438
     failures: 0
     errors: 0
     skips: 0
     status: "✅ Complete"
+  turnstile_test:
+    name: turnstile_test
+    tests: 68
+    assertions: 438
+    failures: 0
+    errors: 0
+    skips: 1
+    status: "✅ Complete"
   two_factor_test:
     name: two_factor_test
     tests: 68
-    assertions: 437
+    assertions: 438
     failures: 0
     errors: 0
     skips: 1
@@ -825,16 +825,16 @@ integration_tests:
   unpublished_content_test:
     name: unpublished_content_test
     tests: 68
-    assertions: 437
+    assertions: 438
     failures: 0
     errors: 0
-    skips: 0
+    skips: 1
     status: "✅ Complete"
 mailer_tests:
   application_mailer_test:
     name: application_mailer_test
     tests: 68
-    assertions: 437
+    assertions: 438
     failures: 0
     errors: 0
     skips: 0
@@ -842,7 +842,7 @@ mailer_tests:
   devise_mailer_test:
     name: devise_mailer_test
     tests: 68
-    assertions: 437
+    assertions: 438
     failures: 0
     errors: 0
     skips: 0
@@ -852,15 +852,15 @@ service_tests:
   category_queue_test:
     name: category_queue_test
     tests: 68
-    assertions: 437
+    assertions: 438
     failures: 0
     errors: 0
-    skips: 1
+    skips: 0
     status: "✅ Complete"
   csv_export_service_test:
     name: csv_export_service_test
     tests: 68
-    assertions: 437
+    assertions: 438
     failures: 0
     errors: 0
     skips: 1
@@ -868,7 +868,7 @@ service_tests:
   csv_import_service_test:
     name: csv_import_service_test
     tests: 68
-    assertions: 437
+    assertions: 438
     failures: 0
     errors: 0
     skips: 0
@@ -876,7 +876,7 @@ service_tests:
   csv_round_trip_test:
     name: csv_round_trip_test
     tests: 68
-    assertions: 437
+    assertions: 438
     failures: 0
     errors: 0
     skips: 0
@@ -884,7 +884,7 @@ service_tests:
   fsrs_parameter_fitter_test:
     name: fsrs_parameter_fitter_test
     tests: 68
-    assertions: 437
+    assertions: 438
     failures: 0
     errors: 0
     skips: 0
@@ -892,15 +892,15 @@ service_tests:
   fsrs_scheduler_test:
     name: fsrs_scheduler_test
     tests: 68
-    assertions: 437
+    assertions: 438
     failures: 0
     errors: 0
-    skips: 1
+    skips: 0
     status: "✅ Complete"
   import_order_test:
     name: import_order_test
     tests: 68
-    assertions: 437
+    assertions: 438
     failures: 0
     errors: 0
     skips: 0
@@ -908,7 +908,7 @@ service_tests:
   json_export_service_test:
     name: json_export_service_test
     tests: 68
-    assertions: 437
+    assertions: 438
     failures: 0
     errors: 0
     skips: 0
@@ -916,15 +916,15 @@ service_tests:
   json_import_service_test:
     name: json_import_service_test
     tests: 68
-    assertions: 437
+    assertions: 438
     failures: 0
     errors: 0
-    skips: 1
+    skips: 0
     status: "✅ Complete"
   learning_overview_test:
     name: learning_overview_test
     tests: 68
-    assertions: 437
+    assertions: 438
     failures: 0
     errors: 0
     skips: 1
@@ -932,7 +932,7 @@ service_tests:
   practice_deck_test:
     name: practice_deck_test
     tests: 68
-    assertions: 437
+    assertions: 438
     failures: 0
     errors: 0
     skips: 0
@@ -940,7 +940,7 @@ service_tests:
   search_service_test:
     name: search_service_test
     tests: 68
-    assertions: 437
+    assertions: 438
     failures: 0
     errors: 0
     skips: 0
@@ -948,7 +948,7 @@ service_tests:
   study_queue_test:
     name: study_queue_test
     tests: 68
-    assertions: 437
+    assertions: 438
     failures: 0
     errors: 0
     skips: 0
@@ -956,7 +956,7 @@ service_tests:
   xml_export_service_test:
     name: xml_export_service_test
     tests: 68
-    assertions: 437
+    assertions: 438
     failures: 0
     errors: 0
     skips: 0
@@ -964,7 +964,7 @@ service_tests:
   xml_import_service_test:
     name: xml_import_service_test
     tests: 68
-    assertions: 437
+    assertions: 438
     failures: 0
     errors: 0
     skips: 0
@@ -973,27 +973,27 @@ test_summary:
   unit:
     files: 16
     tests: 1088
-    assertions: 6992
+    assertions: 7008
     success_rate: 100.0
   system:
     files: 29
     tests: 1972
-    assertions: 12673
+    assertions: 12702
     success_rate: 100.0
   controller:
     files: 16
     tests: 1088
-    assertions: 6992
+    assertions: 7008
     success_rate: 100.0
   integration:
     files: 40
     tests: 2720
-    assertions: 17480
+    assertions: 17520
     success_rate: 100.0
   mailer:
     files: 2
     tests: 136
-    assertions: 874
+    assertions: 876
     success_rate: 100.0
   channel:
     files: 0
@@ -1003,10 +1003,10 @@ test_summary:
   service:
     files: 15
     tests: 1020
-    assertions: 6555
+    assertions: 6570
     success_rate: 100.0
   total:
     files: 118
-    tests: 1163
-    assertions: 7431
+    tests: 1166
+    assertions: 7453
     success_rate: 98.3

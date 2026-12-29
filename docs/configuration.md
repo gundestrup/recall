@@ -160,4 +160,4 @@ COVERAGE=0                     # disable SimpleCov; unset or 1 enables it
 
 ---
 
-[Documentation Index](README.md) · *Last updated: December 29, 2026 at 08:42 AM UTC*
+[Documentation Index](README.md) · *Last updated: December 29, 2026 at 05:03 PM UTC*
