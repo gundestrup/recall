@@ -80,7 +80,7 @@ Reveals or hides a card answer with a button or the `ArrowDown` hotkey. Once the
 Switches Bulma's light and dark themes and persists the choice in `localStorage` (`theme`).
 
 - **Actions**: `toggle`
-- **DOM effect**: sets `data-theme` on `<html>`; `application.scss` shows the matching icon
+- **DOM effect**: sets `data-theme` on the page's `html` element; `application.scss` shows the matching icon
 
 `app/javascript/theme.js` applies the saved choice, or `prefers-color-scheme` without one, when a page loads. The layout loads it as a blocking script before the stylesheets, so dark pages don't flash light. Don't make it a module or `defer` it.
 

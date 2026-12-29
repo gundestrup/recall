@@ -26,7 +26,7 @@
 # be configured to provide at least as many connections as the number of
 # threads. This includes Active Record's `pool` parameter in `database.yml`.
 # An empty setting in .env.local counts as not set.
-threads_count = ENV["RAILS_MAX_THREADS"].to_i
+threads_count = ENV.fetch("RAILS_MAX_THREADS", nil).to_i
 threads_count = 3 unless threads_count.positive?
 threads threads_count, threads_count
 

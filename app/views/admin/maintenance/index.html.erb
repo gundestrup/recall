@@ -35,10 +35,10 @@
                 <%= hidden_field_tag :task_id, task_key %>
                 <% if task[:dangerous] %>
                   <div class="field">
-                    <label class="checkbox">
-                      <%= check_box_tag :confirm, "true", false, required: true %>
+                    <%= label_tag "confirm_#{task_key}", class: "checkbox" do %>
+                      <%= check_box_tag :confirm, "true", false, required: true, id: "confirm_#{task_key}" %>
                       <%= t(".confirm_task") %>
-                    </label>
+                    <% end %>
                   </div>
                 <% end %>
                 <%= submit_button(:activity, t(".run_task"), color: (task[:dangerous] ? "is-danger" : "is-primary"), data: (task[:dangerous] ? { turbo_confirm: t(".run_confirm", name: task[:name]) } : {})) %>

@@ -4,7 +4,8 @@ module ApplicationHelper
   LOCALE_FLAGS = { en: "flags/en.svg", da: "flags/dk.svg" }.freeze
 
   def locale_flag(locale)
-    path = LOCALE_FLAGS[locale.to_sym] or return
+    path = LOCALE_FLAGS[locale.to_sym]
+    return unless path
 
     image_tag(path, alt: "", width: 20, height: 14, class: "language-flag", aria: { hidden: true })
   end
@@ -51,7 +52,9 @@ module ApplicationHelper
 
   # Browsers name the page the form was on, unless that was itself the answer to a refused form.
   def form_page_path
-    path = URI.parse(request.referer.to_s).path.presence or return root_path(locale: nil)
+    path = URI.parse(request.referer.to_s).path
+    return root_path(locale: nil) if path.blank?
+
     route = Rails.application.routes.recognize_path(path, method: :get)
     route[:action] == "error404" ? root_path(locale: nil) : path
   rescue URI::InvalidURIError, ActionController::RoutingError

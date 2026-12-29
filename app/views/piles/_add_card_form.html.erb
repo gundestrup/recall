@@ -53,10 +53,10 @@
     </div>
 
     <div class="field">
-      <label class="checkbox">
+      <%= label_tag :card_published, class: "checkbox" do %>
         <%= check_box_tag :card_published, "1", card ? card.published? : true %>
         <%= t("cards.form.published") %>
-      </label>
+      <% end %>
     </div>
 
     <div class="field is-grouped is-grouped-right">
