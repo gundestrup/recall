@@ -42,29 +42,9 @@ class Admin::UsersController < Admin::AdminController
   # PATCH /admin/users/:id/toggle_admin
   def toggle_admin
     @user = User.friendly.find(params[:id])
-    admin_role = Role.find_by(name: "admin")
+    outcome = @user.with_lock { switch_admin(@user) }
+    message = toggle_admin_message(outcome)
 
-    action = @user.with_lock do
-      if @user.last_admin?
-        nil
-      elsif @user.admin?
-        @user.update!(admin: false)
-        @user.roles.delete(admin_role) if admin_role
-        :removed_admin
-      else
-        @user.update!(admin: true)
-        @user.roles << admin_role if admin_role && !@user.roles.include?(admin_role)
-        :made_admin
-      end
-    end
-
-    message = if action == :made_admin
-      { notice: t("flash.admin_users.made_admin", email: @user.email) }
-    elsif action == :removed_admin
-      { notice: t("flash.admin_users.removed_admin", email: @user.email) }
-    else
-      { alert: t("flash.admin_users.cannot_remove_last") }
-    end
     respond_to do |format|
       format.turbo_stream { message.each { |type, text| flash.now[type] = text } }
       format.html { redirect_to admin_users_path, message }
@@ -125,6 +105,36 @@ class Admin::UsersController < Admin::AdminController
   end
 
   private
+
+  def switch_admin(user)
+    return :cannot_remove_last if user.last_admin?
+
+    user.admin? ? revoke_admin(user) : grant_admin(user)
+  end
+
+  def revoke_admin(user)
+    user.update!(admin: false)
+    user.roles.delete(admin_role) if admin_role
+    :removed_admin
+  end
+
+  def grant_admin(user)
+    user.update!(admin: true)
+    user.roles << admin_role if admin_role && !user.roles.include?(admin_role)
+    :made_admin
+  end
+
+  def admin_role
+    @admin_role ||= Role.find_by(name: "admin")
+  end
+
+  def toggle_admin_message(outcome)
+    case outcome
+    when :made_admin then { notice: t("flash.admin_users.made_admin", email: @user.email) }
+    when :removed_admin then { notice: t("flash.admin_users.removed_admin", email: @user.email) }
+    else { alert: t("flash.admin_users.cannot_remove_last") }
+    end
+  end
 
   def user_params
     params.require(:user).permit(:email, :name, :title)
