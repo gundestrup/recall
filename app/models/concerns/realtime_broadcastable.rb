@@ -52,19 +52,18 @@ module RealtimeBroadcastable
   end
 
   def realtime_public_stream_action(event, was_public: public?)
-    is_public = public?
-
     case event
-    when :create
-      :append if is_public
-    when :update
-      return :append if is_public && !was_public
-      return :remove if was_public && !is_public
-
-      :replace if is_public
-    when :destroy
-      :remove if was_public
+    when :create then (:append if public?)
+    when :update then realtime_public_update_action(was_public)
+    when :destroy then (:remove if was_public)
     end
+  end
+
+  # A record that becomes public joins the public list, and one that stops being public leaves it.
+  def realtime_public_update_action(was_public)
+    return (:remove if was_public) unless public?
+
+    was_public ? :replace : :append
   end
 
   def realtime_broadcast_locals
