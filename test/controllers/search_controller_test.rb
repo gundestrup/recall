@@ -23,6 +23,14 @@ class SearchControllerTest < ActionDispatch::IntegrationTest
     end
   end
 
+  test "a search from the page answers with the results only" do
+    get search_index_path(search: @public_pile.name), headers: { "Turbo-Frame" => "search_results" }
+
+    assert_response :success
+    assert_select "turbo-frame#search_results[target='_top'] tr.search-result.pile"
+    assert_select "nav", count: 0
+  end
+
   test "blank search renders the empty state" do
     get search_index_path, params: { search: "" }
 

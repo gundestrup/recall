@@ -23,6 +23,10 @@ Search uses SQLite FTS5 through the `activerecord-searchable` gem, wrapped by `a
 - `SearchService` returns at most `RESULT_LIMIT` rows of each kind. `total_count` counts every match, and `limited` tells that some are left out.
 - `SearchService` keeps the relevance order only for categories and piles with `sort: "relevance"`. Cards are then sorted by newest.
 
+## The search page
+
+`search/index` searches while the visitor types (`live_search_controller.js`, see `docs/stimulus.md`). The results sit in the Turbo frame `search_results` with `target: "_top"`, so their links open whole pages. Everything that changes with the search must be inside the frame. Each search counts toward the visitor's request limit (300 per 5 minutes).
+
 ## Changing the indexed fields
 
 An FTS5 table cannot be altered, so it must be dropped and created again.
