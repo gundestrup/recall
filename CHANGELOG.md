@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-29
+
 ### Added
 
 - The search page shows the results while you type, without pressing Enter. It says that nothing was found only after a search.
@@ -180,6 +182,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- The CSV, JSON and XML imports share their saving, renaming and counting code. They behave as before.
 - The site is now called iReCALL, not ReCALL, in the pages, page titles, emails, feeds and new two-step sign-ins.
 - The text editor loads only on pages where cards are written. It is larger than all other scripts together, and every
   page loaded it before. Its default styles now come from the Trix gem instead of a copy.
@@ -258,4 +261,5 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Real-time updates with Turbo
 - Responsive design (originally Tailwind CSS, now Bulma)
 
-[Unreleased]: https://github.com/gundestrup/recall/commits/master
+[Unreleased]: https://github.com/gundestrup/recall/compare/v1.0.0...master
+[1.0.0]: https://github.com/gundestrup/recall/releases/tag/v1.0.0
