@@ -1,6 +1,6 @@
 ---
 en:
-  Welcome_to_ReCALL: Welcome to ReCALL
+  Welcome_to_ReCALL: Welcome to iReCALL
   account_mailer:
     already_registered:
       forgot: 'If you have forgotten your password, choose a new one here:'
@@ -9,7 +9,7 @@ en:
       not_you: If this was not you, you can ignore this email.
       reset: Choose a new password
       sign_in: Sign in
-      subject: 'ReCALL: you already have an account'
+      subject: 'iReCALL: you already have an account'
   actions:
     cancel: Cancel
     clear: Clear
@@ -81,7 +81,7 @@ en:
         system_maintenance: System maintenance
         system_status: System %{status}
         system_status_heading: System Status
-        title: Admin Dashboard - ReCALL
+        title: Admin Dashboard - iReCALL
         top_creators: Top Creators
         unavailable: Unavailable
         unknown: Unknown
@@ -108,7 +108,7 @@ en:
         requirement_html: YJIT requires Ruby 3.3 or later and a runtime built with YJIT support. Enable it with <code>RUBY_YJIT_ENABLE=1</code> before starting Rails.
         runtime_details: Runtime Details
         subtitle: Current runtime metrics.
-        title: YJIT Performance - ReCALL
+        title: YJIT Performance - iReCALL
     api_keys:
       index:
         back: Back to admin
@@ -117,7 +117,7 @@ en:
         create: Create key
         created: Created
         ends_in: Ends in
-        intro: Keys let a program read from ReCALL. No API is open yet, so a key does nothing until one is.
+        intro: Keys let a program read from iReCALL. No API is open yet, so a key does nothing until one is.
         last_used: Last used
         name: What the key is for
         never: Never
@@ -148,7 +148,7 @@ en:
         run_confirm: Run %{name}?
         run_task: Run Task
         subtitle: Run approved maintenance tasks and inspect application logs.
-        title: System Maintenance - ReCALL
+        title: System Maintenance - iReCALL
         truncate: Truncate
         truncate_confirm: Truncate %{name}?
         view: View
@@ -172,7 +172,7 @@ en:
         recent_log_entries: Recent log entries
         select_log_file: Select log file
         subtitle: Inspect, download, or manage application logs.
-        title: Log Files - ReCALL
+        title: Log Files - iReCALL
         truncate_confirm: Truncate %{name}?
         truncate_log: Truncate Log
         view_log: View Log
@@ -191,7 +191,7 @@ en:
         heading: User Management
         search_placeholder: Search by email or name...
         subtitle: Manage accounts and administrative access.
-        title: User Management - ReCALL
+        title: User Management - iReCALL
       user_row:
         activated: Activated
         admin: Admin
@@ -223,7 +223,7 @@ en:
       delete_confirm: Are you sure you want to delete this card?
     edit:
       heading: Edit Card
-      title: Edit Card - ReCALL
+      title: Edit Card - iReCALL
     editors:
       refused: Only PNG, JPEG, GIF and WebP pictures of at most %{limit} can be added.
     form:
@@ -251,10 +251,10 @@ en:
       heading: Cards in %{pile}
       new_card: New Card
       search_placeholder: Search cards
-      title: Cards in %{pile} - ReCALL
+      title: Cards in %{pile} - iReCALL
     new:
       heading: New Card in %{pile}
-      title: New Card - ReCALL
+      title: New Card - iReCALL
     show:
       back: Back
       back_to_pile: Back to pile
@@ -276,7 +276,7 @@ en:
       learn_category: Learn %{name}
     edit:
       heading: Edit Category
-      title: Edit Category - ReCALL
+      title: Edit Category - iReCALL
     form:
       category_type: Category type
       category_type_prompt: Select a category type
@@ -292,10 +292,10 @@ en:
       new_category: New Category
       search_placeholder: Search categories
       subtitle: Browse public flashcard categories.
-      title: Categories - ReCALL
+      title: Categories - iReCALL
     new:
       heading: New Category
-      title: New Category - ReCALL
+      title: New Category - iReCALL
     show:
       headers:
         author: Author
@@ -308,7 +308,7 @@ en:
       no_piles: No piles are available in this category yet.
       piles: Piles
       practice: Practice all
-      title: 'Category: %{name} - ReCALL'
+      title: 'Category: %{name} - iReCALL'
   category_learning:
     learn:
       back_to_category: Back to category
@@ -318,7 +318,7 @@ en:
       empty: This category has no published cards.
       help: All cards in random order. Nothing is saved, so practice does not change when cards come back in Learn.
       practice: Practice all
-      title: Practice %{category} - ReCALL
+      title: Practice %{category} - iReCALL
   category_types:
     category_type_row:
       delete: Delete
@@ -328,7 +328,7 @@ en:
     edit:
       heading: Editing Category Type
       subtitle: Update this category type.
-      title: Edit Category Type - ReCALL
+      title: Edit Category Type - iReCALL
       update: Update Category Type
       view: View
     form:
@@ -348,12 +348,12 @@ en:
       new_category_type: New Category Type
       search_placeholder: Search category types...
       subtitle: Organize categories into useful subjects.
-      title: Category Types - ReCALL
+      title: Category Types - iReCALL
     new:
       create: Create Category Type
       heading: New Category Type
       subtitle: Create a category type to organize related subjects.
-      title: New Category Type - ReCALL
+      title: New Category Type - iReCALL
     show:
       back: Back to Category Types
       categories_count: Categories Count
@@ -368,7 +368,7 @@ en:
       published: Published
       published_visible: Published and visible to users
       status: Status
-      title: "%{name} - ReCALL"
+      title: "%{name} - iReCALL"
   counts:
     cards:
       one: "%{count} card"
@@ -394,7 +394,7 @@ en:
         not_you: 'If this was not you, choose a new password now:'
         not_you_action: Choose a new password
       reset_password_instructions:
-        subject: 'ReCALL: choose a new password'
+        subject: 'iReCALL: choose a new password'
         valid_for: The link works for %{hours} hours.
     passwords:
       edit:
@@ -410,7 +410,7 @@ en:
     registrations:
       edit:
         are_you_sure: Are you sure?
-        back_to_recall: Back to ReCALL
+        back_to_recall: Back to iReCALL
         cancel_my_account: Cancel my account
         cards_per_session_hint: How many new cards to show each day in each pile or category.
         currently_waiting_confirmation_for_email: Currently waiting confirmation for %{email}
@@ -469,7 +469,7 @@ en:
       invalid_fsrs_weights: FSRS parameters must be 21 finite numbers
   feeds:
     feed:
-      description: Latest piles from ReCALL learning platform
+      description: Latest piles from iReCALL learning platform
       latest_in: Latest in %{category}
       latest_piles: Latest Piles
       no_description: No description
@@ -487,7 +487,7 @@ en:
       piles: Piles
       rss: RSS
       subtitle: Subscribe to published learning content.
-      title: Feeds - ReCALL
+      title: Feeds - iReCALL
       xml: XML
   flash:
     admin:
@@ -565,11 +565,11 @@ en:
   info:
     about:
       built_with: It is written in Ruby using Ruby on Rails, Hotwire, Bulma, and SQLite.
-      free_software: ReCALL is free software. User accounts are private, while published piles are public learning resources.
-      heading: Who is behind ReCALL?
-      intro: ReCALL is created by Svend Gundestrup as a learning tool for medical students and anyone else who benefits from spaced repetition and flashcards.
+      free_software: iReCALL is free software. User accounts are private, while published piles are public learning resources.
+      heading: Who is behind iReCALL?
+      intro: iReCALL is created by Svend Gundestrup as a learning tool for medical students and anyone else who benefits from spaced repetition and flashcards.
       license_link: Read the GNU Affero General Public License v3.0
-      title: About - ReCALL
+      title: About - iReCALL
     error404:
       go_home: Go home
       heading: Error 404
@@ -577,16 +577,16 @@ en:
       missing_page_suffix: could not be found.
       search: Search
       subtitle: Page Not Found
-      title: Page Not Found - ReCALL
+      title: Page Not Found - iReCALL
     getting_started:
-      about_learning: Read how ReCALL plans your learning
+      about_learning: Read how iReCALL plans your learning
       contents: On this page
       create_heading: Create your own cards
       create_step_1: Sign in or create an account.
       create_step_2: Open a public category.
       create_step_3: Create a pile, then add cards with a question, answer, and optional reference note.
       create_step_4: Use import when you already have cards in CSV, JSON, or XML format.
-      heading: Getting Started with ReCALL
+      heading: Getting Started with iReCALL
       icon_add: Create a pile or card.
       icon_categories: Browse categories.
       icon_delete: Delete content you own.
@@ -610,12 +610,12 @@ en:
       shortcut_rate: rate how well you remembered the card, when you are signed in
       shortcut_reveal: reveal the answer
       shortcuts_heading: Keyboard shortcuts
-      title: Getting Started - ReCALL
+      title: Getting Started - iReCALL
     history:
       current: The current version is a clean Rails 8 rewrite using SQLite, Hotwire, Bulma, Action Text, Solid Queue, Solid Cache, and Solid Cable.
       goal: 'Its goal remains unchanged: make it easy to create, share, and learn flashcard piles.'
-      heading: ReCALL History
-      origin: ReCALL began as a small Rails flashcard application and has been modernized through several generations of Rails.
+      heading: iReCALL History
+      origin: iReCALL began as a small Rails flashcard application and has been modernized through several generations of Rails.
       timeline:
       - date: '2006-10-23'
         badge: Start
@@ -670,6 +670,7 @@ en:
         badge: Rebuild
         text: Clean rewrite on Rails 8.1 and Ruby 3.4.
         items:
+        - Name change from ReCALL to iReCALL
         - SQLite with FTS5 search
         - Hotwire (Turbo + Stimulus), Bulma with Dart Sass, Importmap, Lucide icons
         - Solid Queue, Solid Cache and Solid Cable
@@ -680,7 +681,7 @@ en:
         badge: Open
         text: suggestions are welcome
       timeline_heading: Project Timeline
-      title: History - ReCALL
+      title: History - iReCALL
     index:
       browse_categories: Browse categories
       most_popular_piles: Most Popular Piles
@@ -691,8 +692,8 @@ en:
       rss_title: Piles
       search_piles: Search piles
       subtitle: Learn anything with simple, searchable flashcard piles.
-      title: ReCALL - Because you can
-      welcome: Welcome to ReCALL
+      title: iReCALL - Because you can
+      welcome_html: Welcome to %{name}
     learning:
       again_html: "<strong>Again</strong> (red): you had forgotten it. It comes back within minutes."
       browse_categories: Browse categories
@@ -712,7 +713,7 @@ en:
       guest: Without an account
       hard_html: "<strong>Hard</strong> (yellow): you remembered it with effort. The wait is shorter than for Good."
       heading: How learning works
-      intro: ReCALL uses spaced repetition. You see a card again shortly before you are likely to forget it, so your time goes to the cards that need it.
+      intro: iReCALL uses spaced repetition. You see a card again shortly before you are likely to forget it, so your time goes to the cards that need it.
       my_learning: Go to My learning
       'no': 'No'
       pile_html: "<strong>Learn a pile</strong> shows the cards that are due, then new cards in the order of the pile. Open a pile and choose Learn."
@@ -731,26 +732,26 @@ en:
       signed_in_heading: What you gain by signing in
       sources_html: FSRS builds on the paper %{paper} by Ye, Su and Cao (KDD 2022). The method has been developed since; see %{formulas}.
       strategy_heading: The learning strategy
-      title: Learning - ReCALL
+      title: Learning - iReCALL
       'yes': 'Yes'
     license:
       back_to_about: Back to About
       heading: GNU Affero General Public License v3.0
-      intro_1: 'ReCALL is free software: you can redistribute it and/or modify it under the terms of the GNU Affero General Public License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version.'
+      intro_1: 'iReCALL is free software: you can redistribute it and/or modify it under the terms of the GNU Affero General Public License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version.'
       intro_2: The GNU Affero General Public License is a free, copyleft license for software and other kinds of works.
       logo_alt: AGPL v3 License
-      title: License - ReCALL
+      title: License - iReCALL
     privacy:
       account: 'Your account: email address, name, title, language and learning settings. The password is only stored in a scrambled form that cannot be read. With two-step sign-in, a secret key for your app is stored encrypted.'
       contact: 'Questions about your data:'
       content: 'What you make: piles, cards and pictures. Published piles can be read by everyone and show your name, which can also appear in the statistics.'
-      cookies: 'ReCALL only uses cookies that are needed: one keeps you signed in while you use the site, and one remembers you if you ask it to. Your choice of light or dark theme is kept in your browser.'
+      cookies: 'iReCALL only uses cookies that are needed: one keeps you signed in while you use the site, and one remembers you if you ask it to. Your choice of light or dark theme is kept in your browser.'
       cookies_heading: Cookies
       delete: Sign in, open your account settings and choose to cancel your account. Your piles, cards and learning history are deleted with it.
       delete_heading: How to have it deleted
       errors: When the app fails, it records the error, the page, your IP address, browser and, if you are signed in, your account. Only administrators can read it, and it is deleted when the error has not happened for 30 days.
       heading: Privacy
-      intro: This page tells what ReCALL stores about you, for how long, and how to have it deleted. There is no advertising and no tracking by others.
+      intro: This page tells what iReCALL stores about you, for how long, and how to have it deleted. There is no advertising and no tracking by others.
       learning: 'Your learning history: the cards you have studied, when, and how you rated them.'
       logs: The server logs note the IP address and the pages asked for. Old logs are overwritten.
       old_site: Accounts and piles from the old ReCALL site were moved here. Old passwords were not.
@@ -760,7 +761,7 @@ en:
       time_backups: Deleted data can remain in backups until they are replaced by newer ones.
       time_heading: For how long
       time_unconfirmed: An account whose email address is not confirmed within %{count} days is deleted.
-      title: Privacy - ReCALL
+      title: Privacy - iReCALL
       turnstile: When you sign up, Cloudflare Turnstile checks that you are not a program. Cloudflare then receives your IP address and details about your browser.
     statistics:
       cards: Cards
@@ -772,15 +773,15 @@ en:
       overview: Overview
       piles: Piles
       popularity: 'Popularity: %{count}'
-      title: Statistics - ReCALL
+      title: Statistics - iReCALL
       top_card_creators: Top Card Creators
       top_pile_creators: Top Pile Creators
       updated_cards: Updated Cards
       users: Users
   layouts:
     application:
-      rss_title: New piles in ReCALL
-      title: ReCALL - Because you can
+      rss_title: New piles in iReCALL
+      title: iReCALL - Because you can
   locales:
     automatic: Automatic (browser language)
     name:
@@ -810,7 +811,7 @@ en:
       add_new_card: Add new card to this pile
     edit:
       heading: Edit Pile
-      title: Edit Pile - ReCALL
+      title: Edit Pile - iReCALL
     form:
       create: Create Pile
       description: Description
@@ -838,7 +839,7 @@ en:
       heading: Piles in %{category}
       new_pile: New Pile
       subtitle: Choose a pile to view or learn.
-      title: Piles in %{category} - ReCALL
+      title: Piles in %{category} - iReCALL
     learning_breadcrumb:
       learn: Learn
     learning_card:
@@ -853,10 +854,10 @@ en:
       keyboard_help_html: Press <kbd>↓</kbd> to reveal, <kbd>←</kbd>/<kbd>→</kbd> to navigate, and <kbd>↑</kbd> to return.
       next: Next →
       previous: "← Previous"
-      title: Learning %{pile} - ReCALL
+      title: Learning %{pile} - iReCALL
     new:
       heading: New Pile in %{category}
-      title: New Pile - ReCALL
+      title: New Pile - iReCALL
     show:
       by: by %{author}
       cards: Cards
@@ -892,7 +893,7 @@ en:
       done: You have no more cards to review right now.
       heading: Review all piles
       not_started: Open a pile and choose Learn to start your first cards.
-      title: Review - ReCALL
+      title: Review - iReCALL
   search:
     index:
       browse_categories: Browse Categories
@@ -911,7 +912,7 @@ en:
         other: "%{count} results for “%{query}”"
       submit: Search
       subtitle: Find categories, piles, and cards.
-      title: Search - ReCALL
+      title: Search - iReCALL
       type: Type
   shared:
     dark_mode_toggle:

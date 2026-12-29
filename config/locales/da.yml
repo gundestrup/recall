@@ -1,6 +1,6 @@
 ---
 da:
-  Welcome_to_ReCALL: Velkommen til ReCALL
+  Welcome_to_ReCALL: Velkommen til iReCALL
   account_mailer:
     already_registered:
       forgot: 'Har du glemt din adgangskode, kan du vælge en ny her:'
@@ -9,7 +9,7 @@ da:
       not_you: Hvis det ikke var dig, kan du se bort fra denne e-mail.
       reset: Vælg en ny adgangskode
       sign_in: Log ind
-      subject: 'ReCALL: du har allerede en konto'
+      subject: 'iReCALL: du har allerede en konto'
   actions:
     cancel: Annuller
     clear: Ryd
@@ -95,7 +95,7 @@ da:
         system_maintenance: Systemvedligeholdelse
         system_status: 'Systemstatus: %{status}'
         system_status_heading: Systemstatus
-        title: Administration - ReCALL
+        title: Administration - iReCALL
         top_creators: Mest aktive brugere
         unavailable: Utilgængelig
         unknown: Ukendt
@@ -122,7 +122,7 @@ da:
         requirement_html: YJIT kræver Ruby 3.3 eller nyere og en runtime bygget med YJIT-understøttelse. Aktivér det med <code>RUBY_YJIT_ENABLE=1</code>, før Rails startes.
         runtime_details: Runtime-detaljer
         subtitle: Aktuelle runtime-målinger.
-        title: YJIT-ydeevne - ReCALL
+        title: YJIT-ydeevne - iReCALL
     api_keys:
       index:
         back: Tilbage til administration
@@ -131,7 +131,7 @@ da:
         create: Opret nøgle
         created: Oprettet
         ends_in: Slutter på
-        intro: Med en nøgle kan et program læse fra ReCALL. Der er endnu ikke åbnet for noget API, så en nøgle gør ingenting, før det sker.
+        intro: Med en nøgle kan et program læse fra iReCALL. Der er endnu ikke åbnet for noget API, så en nøgle gør ingenting, før det sker.
         last_used: Sidst brugt
         name: Hvad nøglen bruges til
         never: Aldrig
@@ -162,7 +162,7 @@ da:
         run_confirm: Kør %{name}?
         run_task: Kør opgave
         subtitle: Kør godkendte vedligeholdelsesopgaver, og inspicér applikationens logfiler.
-        title: Systemvedligeholdelse - ReCALL
+        title: Systemvedligeholdelse - iReCALL
         truncate: Tøm
         truncate_confirm: Tøm %{name}?
         view: Vis
@@ -186,7 +186,7 @@ da:
         recent_log_entries: Seneste logposter
         select_log_file: Vælg logfil
         subtitle: Inspicér, download eller administrer applikationens logfiler.
-        title: Logfiler - ReCALL
+        title: Logfiler - iReCALL
         truncate_confirm: Tøm %{name}?
         truncate_log: Tøm logfil
         view_log: Vis logfil
@@ -205,7 +205,7 @@ da:
         heading: Brugeradministration
         search_placeholder: Søg efter e-mail eller navn...
         subtitle: Administrer konti og administrativ adgang.
-        title: Brugeradministration - ReCALL
+        title: Brugeradministration - iReCALL
       user_row:
         activated: Aktiveret
         admin: Administrator
@@ -237,7 +237,7 @@ da:
       delete_confirm: Er du sikker på, at du vil slette dette kort?
     edit:
       heading: Rediger kort
-      title: Rediger kort - ReCALL
+      title: Rediger kort - iReCALL
     editors:
       refused: Kun billeder i formaterne PNG, JPEG, GIF og WebP på højst %{limit} kan tilføjes.
     form:
@@ -265,10 +265,10 @@ da:
       heading: Kort i %{pile}
       new_card: Nyt kort
       search_placeholder: Søg i kort
-      title: Kort i %{pile} - ReCALL
+      title: Kort i %{pile} - iReCALL
     new:
       heading: Nyt kort i %{pile}
-      title: Nyt kort - ReCALL
+      title: Nyt kort - iReCALL
     show:
       back: Bagside
       back_to_pile: Tilbage til bunken
@@ -290,7 +290,7 @@ da:
       learn_category: Lær %{name}
     edit:
       heading: Rediger kategori
-      title: Rediger kategori - ReCALL
+      title: Rediger kategori - iReCALL
     form:
       category_type: Kategorietype
       category_type_prompt: Vælg en kategorietype
@@ -306,10 +306,10 @@ da:
       new_category: Ny kategori
       search_placeholder: Søg i kategorier
       subtitle: Gennemse offentlige kategorier med flashcards.
-      title: Kategorier - ReCALL
+      title: Kategorier - iReCALL
     new:
       heading: Ny kategori
-      title: Ny kategori - ReCALL
+      title: Ny kategori - iReCALL
     show:
       headers:
         author: Oprettet af
@@ -322,7 +322,7 @@ da:
       no_piles: Der er endnu ingen bunker i denne kategori.
       piles: Bunker
       practice: Øv alle
-      title: 'Kategori: %{name} - ReCALL'
+      title: 'Kategori: %{name} - iReCALL'
   category_learning:
     learn:
       back_to_category: Tilbage til kategorien
@@ -332,7 +332,7 @@ da:
       empty: Denne kategori har ingen publicerede kort.
       help: Alle kort i tilfældig rækkefølge. Intet gemmes, så øvelsen ændrer ikke, hvornår kortene kommer igen i Lær.
       practice: Øv alle
-      title: Øv %{category} - ReCALL
+      title: Øv %{category} - iReCALL
   category_types:
     category_type_row:
       delete: Slet
@@ -342,7 +342,7 @@ da:
     edit:
       heading: Rediger kategoritype
       subtitle: Opdater denne kategoritype.
-      title: Rediger kategoritype - ReCALL
+      title: Rediger kategoritype - iReCALL
       update: Opdater kategoritype
       view: Vis
     form:
@@ -362,12 +362,12 @@ da:
       new_category_type: Ny kategoritype
       search_placeholder: Søg i kategorityper...
       subtitle: Organiser kategorier i nyttige emner.
-      title: Kategorityper - ReCALL
+      title: Kategorityper - iReCALL
     new:
       create: Opret kategoritype
       heading: Ny kategoritype
       subtitle: Opret en kategoritype for at organisere relaterede emner.
-      title: Ny kategoritype - ReCALL
+      title: Ny kategoritype - iReCALL
     show:
       back: Tilbage til kategorityper
       categories_count: Antal kategorier
@@ -382,7 +382,7 @@ da:
       published: Publiceret
       published_visible: Publiceret og synlig for brugere
       status: Status
-      title: "%{name} - ReCALL"
+      title: "%{name} - iReCALL"
   counts:
     cards:
       one: "%{count} kort"
@@ -408,7 +408,7 @@ da:
         not_you: 'Hvis det ikke var dig, så vælg en ny adgangskode nu:'
         not_you_action: Vælg en ny adgangskode
       reset_password_instructions:
-        subject: 'ReCALL: vælg en ny adgangskode'
+        subject: 'iReCALL: vælg en ny adgangskode'
         valid_for: Linket virker i %{hours} timer.
     passwords:
       edit:
@@ -424,7 +424,7 @@ da:
     registrations:
       edit:
         are_you_sure: Er du sikker?
-        back_to_recall: Tilbage til ReCALL
+        back_to_recall: Tilbage til iReCALL
         cancel_my_account: Slet min konto
         cards_per_session_hint: Hvor mange nye kort der skal vises hver dag i hver bunke eller kategori.
         currently_waiting_confirmation_for_email: Venter på bekræftelse af %{email}
@@ -483,7 +483,7 @@ da:
       invalid_fsrs_weights: FSRS-parametre skal være 21 endelige tal
   feeds:
     feed:
-      description: Nyeste bunker fra læringsplatformen ReCALL
+      description: Nyeste bunker fra læringsplatformen iReCALL
       latest_in: Nyeste i %{category}
       latest_piles: Nyeste bunker
       no_description: Ingen beskrivelse
@@ -501,7 +501,7 @@ da:
       piles: Bunker
       rss: RSS
       subtitle: Abonnér på publiceret læringsindhold.
-      title: Feeds - ReCALL
+      title: Feeds - iReCALL
       xml: XML
   flash:
     admin:
@@ -579,11 +579,11 @@ da:
   info:
     about:
       built_with: Det er skrevet i Ruby med Ruby on Rails, Hotwire, Bulma og SQLite.
-      free_software: ReCALL er fri software. Brugerkonti er private, mens publicerede bunker er offentlige læringsressourcer.
-      heading: Hvem står bag ReCALL?
-      intro: ReCALL er skabt af Svend Gundestrup som et læringsværktøj til medicinstuderende og alle andre, der har gavn af repetition med voksende mellemrum og flashcards.
+      free_software: iReCALL er fri software. Brugerkonti er private, mens publicerede bunker er offentlige læringsressourcer.
+      heading: Hvem står bag iReCALL?
+      intro: iReCALL er skabt af Svend Gundestrup som et læringsværktøj til medicinstuderende og alle andre, der har gavn af repetition med voksende mellemrum og flashcards.
       license_link: Læs GNU Affero General Public License v3.0
-      title: Om - ReCALL
+      title: Om - iReCALL
     error404:
       go_home: Gå til forsiden
       heading: Fejl 404
@@ -591,16 +591,16 @@ da:
       missing_page_suffix: kunne ikke findes.
       search: Søg
       subtitle: Siden blev ikke fundet
-      title: Siden blev ikke fundet - ReCALL
+      title: Siden blev ikke fundet - iReCALL
     getting_started:
-      about_learning: Læs, hvordan ReCALL planlægger din læring
+      about_learning: Læs, hvordan iReCALL planlægger din læring
       contents: På denne side
       create_heading: Opret dine egne kort
       create_step_1: Log ind, eller opret en konto.
       create_step_2: Åbn en offentlig kategori.
       create_step_3: Opret en bunke, og tilføj derefter kort med et spørgsmål, et svar og eventuelt en henvisning.
       create_step_4: Brug import, når du allerede har kort i CSV-, JSON- eller XML-format.
-      heading: Kom i gang med ReCALL
+      heading: Kom i gang med iReCALL
       icon_add: Opret en bunke eller et kort.
       icon_categories: Gennemse kategorier.
       icon_delete: Slet indhold, du ejer.
@@ -624,12 +624,12 @@ da:
       shortcut_rate: vurder, hvor godt du huskede kortet, når du er logget ind
       shortcut_reveal: vis svaret
       shortcuts_heading: Tastaturgenveje
-      title: Kom i gang - ReCALL
+      title: Kom i gang - iReCALL
     history:
       current: Den nuværende version er en komplet omskrivning i Rails 8 med SQLite, Hotwire, Bulma, Action Text, Solid Queue, Solid Cache og Solid Cable.
       goal: 'Målet er uændret: at gøre det nemt at oprette, dele og lære kortbunker.'
-      heading: ReCALLs historie
-      origin: ReCALL startede som en lille Rails-applikation til flashcards og er blevet moderniseret gennem flere generationer af Rails.
+      heading: iReCALLs historie
+      origin: iReCALL startede som en lille Rails-applikation til flashcards og er blevet moderniseret gennem flere generationer af Rails.
       timeline:
       - date: '2006-10-23'
         badge: Start
@@ -684,6 +684,7 @@ da:
         badge: Genopbygning
         text: Komplet omskrivning i Rails 8.1 og Ruby 3.4.
         items:
+        - Navneændring fra ReCALL til iReCALL
         - SQLite med FTS5-søgning
         - Hotwire (Turbo + Stimulus), Bulma med Dart Sass, Importmap, Lucide-ikoner
         - Solid Queue, Solid Cache og Solid Cable
@@ -694,7 +695,7 @@ da:
         badge: Åben
         text: Forslag er velkomne
       timeline_heading: Projektets tidslinje
-      title: Historie - ReCALL
+      title: Historie - iReCALL
     index:
       browse_categories: Gennemse kategorier
       most_popular_piles: Mest populære bunker
@@ -705,8 +706,8 @@ da:
       rss_title: Bunker
       search_piles: Søg i bunker
       subtitle: Lær hvad som helst med enkle, søgbare kortbunker.
-      title: ReCALL - Fordi du kan
-      welcome: Velkommen til ReCALL
+      title: iReCALL - Fordi du kan
+      welcome_html: Velkommen til %{name}
     learning:
       again_html: "<strong>Igen</strong> (rød): du havde glemt det. Det kommer igen inden for få minutter."
       browse_categories: Gennemse kategorier
@@ -726,7 +727,7 @@ da:
       guest: Uden konto
       hard_html: "<strong>Svært</strong> (gul): du huskede det med besvær. Ventetiden er kortere end for Godt."
       heading: Sådan fungerer læring
-      intro: ReCALL bruger repetition med voksende mellemrum. Du ser et kort igen, kort før du sandsynligvis glemmer det, så du bruger tiden på de kort, der har brug for det.
+      intro: iReCALL bruger repetition med voksende mellemrum. Du ser et kort igen, kort før du sandsynligvis glemmer det, så du bruger tiden på de kort, der har brug for det.
       my_learning: Gå til Min læring
       'no': Nej
       pile_html: "<strong>Lær en bunke</strong> viser de kort, der skal gentages, og derefter nye kort i bunkens rækkefølge. Åbn en bunke, og vælg Lær."
@@ -745,26 +746,26 @@ da:
       signed_in_heading: Det får du ved at logge ind
       sources_html: FSRS bygger på artiklen %{paper} af Ye, Su og Cao (KDD 2022). Metoden er udviklet siden; se %{formulas}.
       strategy_heading: Læringsstrategien
-      title: Læring - ReCALL
+      title: Læring - iReCALL
       'yes': Ja
     license:
       back_to_about: Tilbage til Om
       heading: GNU Affero General Public License v3.0
-      intro_1: 'ReCALL er fri software: du kan videredistribuere det og/eller ændre det under betingelserne i GNU Affero General Public License, som udgivet af Free Software Foundation, enten version 3 af licensen eller (efter dit valg) enhver senere version.'
+      intro_1: 'iReCALL er fri software: du kan videredistribuere det og/eller ændre det under betingelserne i GNU Affero General Public License, som udgivet af Free Software Foundation, enten version 3 af licensen eller (efter dit valg) enhver senere version.'
       intro_2: GNU Affero General Public License er en fri copyleft-licens til software og andre former for værker.
       logo_alt: AGPL v3-licens
-      title: Licens - ReCALL
+      title: Licens - iReCALL
     privacy:
       account: 'Din konto: e-mailadresse, navn, titel, sprog og indstillinger for læring. Adgangskoden gemmes kun i en forvansket form, der ikke kan læses. Med totrinslogin gemmes en hemmelig nøgle til din app krypteret.'
       contact: 'Spørgsmål om dine data:'
       content: 'Det du laver: bunker, kort og billeder. Offentliggjorte bunker kan læses af alle og viser dit navn, som også kan stå i statistikken.'
-      cookies: 'ReCALL bruger kun nødvendige cookies: en holder dig logget ind, mens du bruger siden, og en husker dig, hvis du beder om det. Dit valg af lyst eller mørkt tema gemmes i din browser.'
+      cookies: 'iReCALL bruger kun nødvendige cookies: en holder dig logget ind, mens du bruger siden, og en husker dig, hvis du beder om det. Dit valg af lyst eller mørkt tema gemmes i din browser.'
       cookies_heading: Cookies
       delete: Log ind, åbn indstillingerne for din konto, og vælg at slette den. Dine bunker, kort og din læringshistorik bliver slettet med den.
       delete_heading: Sådan får du det slettet
       errors: Når appen fejler, gemmer den fejlen, siden, din IP-adresse, browser og, hvis du er logget ind, din konto. Kun administratorer kan læse det, og det slettes, når fejlen ikke er sket i 30 dage.
       heading: Privatliv
-      intro: Her kan du se, hvad ReCALL gemmer om dig, hvor længe, og hvordan du får det slettet. Der er ingen reklamer og ingen sporing fra andre.
+      intro: Her kan du se, hvad iReCALL gemmer om dig, hvor længe, og hvordan du får det slettet. Der er ingen reklamer og ingen sporing fra andre.
       learning: 'Din læringshistorik: hvilke kort du har øvet, hvornår, og hvordan du vurderede dem.'
       logs: Serverens logfiler noterer IP-adressen og de sider, der bliver hentet. Gamle logfiler bliver overskrevet.
       old_site: Konti og bunker fra den gamle ReCALL er flyttet hertil. Gamle adgangskoder er ikke.
@@ -774,7 +775,7 @@ da:
       time_backups: Slettede data kan findes i sikkerhedskopier, indtil de er erstattet af nyere.
       time_heading: Hvor længe
       time_unconfirmed: En konto, hvor e-mailadressen ikke bekræftes inden %{count} dage, bliver slettet.
-      title: Privatliv - ReCALL
+      title: Privatliv - iReCALL
       turnstile: Når du opretter en konto, tjekker Cloudflare Turnstile, at du ikke er et program. Cloudflare modtager da din IP-adresse og oplysninger om din browser.
     statistics:
       cards: Kort
@@ -786,15 +787,15 @@ da:
       overview: Overblik
       piles: Bunker
       popularity: 'Popularitet: %{count}'
-      title: Statistik - ReCALL
+      title: Statistik - iReCALL
       top_card_creators: Brugere med flest kort
       top_pile_creators: Brugere med flest bunker
       updated_cards: Senest opdaterede kort
       users: Brugere
   layouts:
     application:
-      rss_title: Nye bunker i ReCALL
-      title: ReCALL - Fordi du kan
+      rss_title: Nye bunker i iReCALL
+      title: iReCALL - Fordi du kan
   locales:
     automatic: Automatisk (browserens sprog)
     name:
@@ -824,7 +825,7 @@ da:
       add_new_card: Tilføj nyt kort til denne bunke
     edit:
       heading: Rediger bunke
-      title: Rediger bunke - ReCALL
+      title: Rediger bunke - iReCALL
     form:
       create: Opret bunke
       description: Beskrivelse
@@ -852,7 +853,7 @@ da:
       heading: Bunker i %{category}
       new_pile: Ny bunke
       subtitle: Vælg en bunke for at se eller lære den.
-      title: Bunker i %{category} - ReCALL
+      title: Bunker i %{category} - iReCALL
     learning_breadcrumb:
       learn: Lær
     learning_card:
@@ -867,10 +868,10 @@ da:
       keyboard_help_html: Tryk på <kbd>↓</kbd> for at vise svaret, <kbd>←</kbd>/<kbd>→</kbd> for at navigere, og <kbd>↑</kbd> for at vende tilbage.
       next: Næste →
       previous: "← Forrige"
-      title: Læring af %{pile} - ReCALL
+      title: Læring af %{pile} - iReCALL
     new:
       heading: Ny bunke i %{category}
-      title: Ny bunke - ReCALL
+      title: Ny bunke - iReCALL
     show:
       by: af %{author}
       cards: Kort
@@ -906,7 +907,7 @@ da:
       done: Du har ikke flere kort at gentage lige nu.
       heading: Gentag kort fra alle bunker
       not_started: Åbn en bunke, og vælg Lær for at begynde på dine første kort.
-      title: Gentag - ReCALL
+      title: Gentag - iReCALL
   search:
     index:
       browse_categories: Gennemse kategorier
@@ -925,7 +926,7 @@ da:
         other: "%{count} resultater for “%{query}”"
       submit: Søg
       subtitle: Find kategorier, bunker og kort.
-      title: Søg - ReCALL
+      title: Søg - iReCALL
       type: Type
   shared:
     dark_mode_toggle:
@@ -986,7 +987,7 @@ da:
     published: Publiceret
     unpublished: Ikke publiceret
   tooltips:
-    about: Om ReCALL
+    about: Om iReCALL
     account: Konto
     activity: Aktivitet i baggrundsjob
     add: Tilføj nyt element

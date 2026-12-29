@@ -103,8 +103,8 @@ class FeedsControllerTest < ActionDispatch::IntegrationTest
 
     document = Nokogiri::XML(response.body)
     assert_equal "rss", document.root.name
-    assert_equal "ReCALL - Latest Piles", document.at_xpath("/rss/channel/title").text
-    assert_equal "Latest piles from ReCALL learning platform", document.at_xpath("/rss/channel/description").text
+    assert_equal "iReCALL - Latest Piles", document.at_xpath("/rss/channel/title").text
+    assert_equal "Latest piles from iReCALL learning platform", document.at_xpath("/rss/channel/description").text
 
     item = document.xpath("//channel/item").find { |candidate| candidate.at_xpath("title").text == @pile.name }
     assert item, "expected RSS item for #{@pile.name}"

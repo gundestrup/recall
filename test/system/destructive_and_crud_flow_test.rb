@@ -93,10 +93,10 @@ class DestructiveAndCrudFlowTest < ApplicationSystemTestCase
     assert_no_button "Sign out"
   end
 
-  test "edit account page has a working Back to ReCALL link" do
+  test "edit account page has a working Back to iReCALL link" do
     quick_sign_in(@user)
     visit edit_user_registration_path
-    click_link "Back to ReCALL"
+    click_link "Back to iReCALL"
     assert_current_path root_path
   end
 

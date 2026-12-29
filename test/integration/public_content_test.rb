@@ -58,7 +58,7 @@ class PublicContentTest < ActionDispatch::IntegrationTest
     assert_response :success
 
     # Should find the public category
-    assert_select "h1", text: "Welcome to ReCALL"
+    assert_select "h1", text: "Welcome to iReCALL"
     # Look for any search results (the actual content might vary)
     assert_select "p, td, li, span", minimum: 1
   end

@@ -179,6 +179,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- The site is now called iReCALL, not ReCALL, in the pages, page titles, emails, feeds and new two-step sign-ins.
 - The text editor loads only on pages where cards are written. It is larger than all other scripts together, and every
   page loaded it before. Its default styles now come from the Trix gem instead of a copy.
 - A checkbox alone publishes and unpublishes. The "Save" button next to it is gone, because it changed the state too,

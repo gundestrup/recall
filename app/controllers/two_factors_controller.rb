@@ -15,7 +15,7 @@ class TwoFactorsController < ApplicationController
     current_user.update_columns(otp_secret: nil) unless readable_secret?
     current_user.tap { |user| user.otp_secret ||= User.generate_otp_secret }.save!(validate: false)
     @secret = current_user.otp_secret
-    @uri = current_user.otp_provisioning_uri(current_user.email, issuer: "ReCALL")
+    @uri = current_user.otp_provisioning_uri(current_user.email, issuer: "iReCALL")
   end
 
   def create

@@ -46,7 +46,7 @@ class OldAccountsTest < ActionDispatch::IntegrationTest
   end
 
   test "the email is in the language of the page and says how long the link works" do
-    { "en" => [ "ReCALL: choose a new password", "6 hours" ], "da" => [ "ReCALL: vælg en ny adgangskode", "6 timer" ] }.each do |locale, (subject, hours)|
+    { "en" => [ "iReCALL: choose a new password", "6 hours" ], "da" => [ "iReCALL: vælg en ny adgangskode", "6 timer" ] }.each do |locale, (subject, hours)|
       perform_enqueued_jobs { post user_password_path(locale: locale), params: { user: { email: @user.email } } }
 
       mail = ActionMailer::Base.deliveries.last

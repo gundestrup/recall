@@ -27,7 +27,7 @@ class AccountSafetyTest < ActionDispatch::IntegrationTest
 
     assert_equal new_answer, [ response.status, response.location, flash[:notice] ]
     assert_equal [ [ @user.email ] ], ActionMailer::Base.deliveries.map(&:to)
-    assert_equal "ReCALL: you already have an account", ActionMailer::Base.deliveries.last.subject
+    assert_equal "iReCALL: you already have an account", ActionMailer::Base.deliveries.last.subject
   end
 
   test "other mistakes are shown without saying that the address is registered" do
@@ -70,10 +70,10 @@ class AccountSafetyTest < ActionDispatch::IntegrationTest
     I18n.with_locale(:da) do
       assert_match(/Hvis det ikke var dig/, Devise::Mailer.password_change(@user).body.to_s)
       assert_match(/Hvis det ikke var dig/, Devise::Mailer.email_changed(@user).body.to_s)
-      assert_equal "ReCALL: du har allerede en konto", AccountMailer.already_registered(@user).subject
+      assert_equal "iReCALL: du har allerede en konto", AccountMailer.already_registered(@user).subject
       page = AccountMailer.already_registered(@user).html_part.body.to_s
       assert_includes page, '<html lang="da">'
-      assert_includes page, "<title>ReCALL: du har allerede en konto</title>"
+      assert_includes page, "<title>iReCALL: du har allerede en konto</title>"
     end
   end
 

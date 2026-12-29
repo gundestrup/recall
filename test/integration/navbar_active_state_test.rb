@@ -9,7 +9,7 @@ class NavbarActiveStateTest < ActionDispatch::IntegrationTest
 
   test "marks the current page in the navbar" do
     get root_path
-    assert_active_nav "ReCALL"
+    assert_active_nav "iReCALL"
 
     get search_index_path
     assert_active_nav "Search"

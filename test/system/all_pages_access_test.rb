@@ -26,11 +26,11 @@ class AllPagesAccessTest < ApplicationSystemTestCase
   test "all public pages are accessible" do
     # Root page
     visit root_path
-    assert_text "ReCALL"  # Check for page title instead of h1
+    assert_text "iReCALL"  # Check for page title instead of h1
 
     # Info pages
     visit info_index_path
-    assert_text "Welcome to ReCALL"  # Check for page content
+    assert_text "Welcome to iReCALL"  # Check for page content
 
     visit getting_started_info_index_path
     assert_text "Getting Started"  # Check for page title
@@ -58,7 +58,7 @@ class AllPagesAccessTest < ApplicationSystemTestCase
 
     # User dashboard (if it exists)
     visit root_path
-    assert_text "ReCALL"  # Check for page title instead of h1
+    assert_text "iReCALL"  # Check for page title instead of h1
 
     # Categories with user-specific features
     visit categories_path
@@ -76,7 +76,7 @@ class AllPagesAccessTest < ApplicationSystemTestCase
 
     # Admin dashboard (if it exists)
     visit root_path
-    assert_text "ReCALL"  # Check for page title instead of h1
+    assert_text "iReCALL"  # Check for page title instead of h1
 
     # Admin categories management
     visit categories_path

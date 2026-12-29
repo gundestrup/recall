@@ -18,7 +18,7 @@ class InfoControllerTest < ActionDispatch::IntegrationTest
     get root_path
 
     assert_response :success
-    assert_includes response.body, "Welcome to ReCALL"
+    assert_select "h1", text: "Welcome to iReCALL"
     assert_includes response.body, "Most Popular Piles"
     assert_includes response.body, "Newest Piles"
     assert_includes response.body, @pile.name
@@ -30,7 +30,7 @@ class InfoControllerTest < ActionDispatch::IntegrationTest
     get root_path
 
     assert_response :success
-    assert_includes response.body, "Welcome to ReCALL"
+    assert_select "h1", text: "Welcome to iReCALL"
     assert_includes response.body, @pile.name
   end
 
@@ -40,16 +40,16 @@ class InfoControllerTest < ActionDispatch::IntegrationTest
     get root_path
 
     assert_response :success
-    assert_includes response.body, "Welcome to ReCALL"
+    assert_select "h1", text: "Welcome to iReCALL"
     assert_includes response.body, @pile.name
   end
 
   test "public informational pages render their content" do
     {
-      getting_started_info_index_path => "Getting Started with ReCALL",
+      getting_started_info_index_path => "Getting Started with iReCALL",
       learning_info_index_path => "How learning works",
-      about_info_index_path => "Who is behind ReCALL?",
-      history_info_index_path => "ReCALL History",
+      about_info_index_path => "Who is behind iReCALL?",
+      history_info_index_path => "iReCALL History",
     }.each do |path, text|
       get path
 
@@ -63,7 +63,7 @@ class InfoControllerTest < ActionDispatch::IntegrationTest
 
     get getting_started_info_index_path
     assert_response :success
-    assert_select "h1", text: "Getting Started with ReCALL"
+    assert_select "h1", text: "Getting Started with iReCALL"
 
     get learning_info_index_path
     assert_response :success
@@ -137,10 +137,10 @@ class InfoControllerTest < ActionDispatch::IntegrationTest
 
   test "informational pages are translated to Danish" do
     {
-      getting_started_info_index_path(locale: "da") => "Kom i gang med ReCALL",
+      getting_started_info_index_path(locale: "da") => "Kom i gang med iReCALL",
       learning_info_index_path(locale: "da") => "Sådan fungerer læring",
-      about_info_index_path(locale: "da") => "Hvem står bag ReCALL?",
-      history_info_index_path(locale: "da") => "ReCALLs historie",
+      about_info_index_path(locale: "da") => "Hvem står bag iReCALL?",
+      history_info_index_path(locale: "da") => "iReCALLs historie",
       statistics_info_index_path(locale: "da") => "Statistik",
       license_info_index_path(locale: "da") => "GNU Affero General Public License v3.0",
     }.each do |path, text|
@@ -155,7 +155,7 @@ class InfoControllerTest < ActionDispatch::IntegrationTest
     get root_path(locale: "da")
 
     assert_response :success
-    assert_includes response.body, "Velkommen til ReCALL"
+    assert_select "h1", text: "Velkommen til iReCALL"
     assert_includes response.body, "Mest populære bunker"
     assert_includes response.body, "Nyeste bunker"
   end
@@ -209,7 +209,7 @@ class InfoControllerTest < ActionDispatch::IntegrationTest
 
     assert_response :success
     assert_includes response.body, "GNU Affero General Public License v3.0"
-    assert_includes response.body, "ReCALL is free software"
+    assert_includes response.body, "iReCALL is free software"
     assert_includes response.body, about_info_index_path
     assert_includes response.body, "The GNU Affero General Public License is a free"
   end
