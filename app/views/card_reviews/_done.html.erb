@@ -1,0 +1,11 @@
+<%# locals: (queue:, message:, more_path: nil) -%>
+<div class="notification is-success is-light">
+  <p><strong><%= message %></strong></p>
+  <% if queue.next_review_at %>
+    <p><%= t(".next_review", time: distance_of_time_in_words(Time.current, queue.next_review_at)) %></p>
+  <% end %>
+  <% if queue.held_back_count.positive? %>
+    <p><%= t(".held_back", count: queue.held_back_count) %></p>
+    <%= action_button(:learn, t(".more_new"), more_path, color: "is-success", class: "mt-3") %>
+  <% end %>
+</div>

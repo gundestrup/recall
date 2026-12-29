@@ -1,7 +1,46 @@
-<%= error_messages_for 'categories' %>
+<%= form_with model: category, local: true, class: "box" do |form| %>
+  <% if category.errors.any? %>
+    <div class="notification is-danger is-light">
+      <h2 class="title is-5"><%= t(".errors_heading", count: category.errors.count) %></h2>
+      <ul>
+        <% category.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
 
-<!--[form:category]-->
-<p><label for="category_name">Name</label><br/>
-<%= text_field 'categories', 'name'  %></p>
-<!--[eoform:category]-->
+  <div class="field">
+    <%= form.label :name, t(".name"), class: "label" %>
+    <div class="control">
+      <%= form.text_field :name, class: "input", required: true, maxlength: 100 %>
+    </div>
+  </div>
 
+  <div class="field">
+    <%= form.label :category_type_id, t(".category_type"), class: "label" %>
+    <div class="control">
+      <div class="select is-fullwidth">
+        <%= form.collection_select :category_type_id, CategoryType.alphabetical, :id, :name, prompt: t(".category_type_prompt") %>
+      </div>
+    </div>
+  </div>
+
+  <% if can?(:manage, category) %>
+    <div class="field">
+      <label class="checkbox">
+        <%= form.check_box :published %>
+        <%= t(".published") %>
+      </label>
+    </div>
+  <% end %>
+
+  <div class="field is-grouped">
+    <div class="control">
+      <%= submit_button(:save, category.persisted? ? t(".update") : t(".create"), color: "is-primary") %>
+    </div>
+    <div class="control">
+      <%= action_button(:cancel, t("actions.cancel"), categories_path, color: "is-light") %>
+    </div>
+  </div>
+<% end %>

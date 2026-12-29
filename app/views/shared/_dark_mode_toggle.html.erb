@@ -1,0 +1,6 @@
+<%= tag.button id: "dark-mode-toggle", type: "button", class: "button is-small is-ghost",
+               aria: { label: t(".label") },
+               data: tooltip_data(controller: "dark-mode", action: "dark-mode#toggle") do %>
+  <%= icon_tag(:sun, class: "is-small theme-icon-dark") %>
+  <%= icon_tag(:moon, class: "is-small theme-icon-light") %>
+<% end %>

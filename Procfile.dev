@@ -1,0 +1,2 @@
+web: RUBY_YJIT_ENABLE=1 bundle exec ./bin/rails server
+css: bin/rails dartsass:watch

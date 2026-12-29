@@ -1,0 +1,37 @@
+<% content_for :title, t("piles.learning_page.title", pile: @pile.name) %>
+<% card = @study_queue.next_card %>
+
+<%= render "piles/learning_breadcrumb", pile: @pile, category: @category %>
+
+<%# Opening the learn page counts as a use, so Turbo must not fetch it when the pointer passes over a link. %>
+<div data-controller="card-reveal keyboard-navigation" data-turbo-prefetch="false"
+     data-action="keydown@document->card-reveal#handleKeydown keydown@document->keyboard-navigation#handleKeydown"
+     data-keyboard-navigation-up-url-value="<%= category_pile_path(@category, @pile) %>">
+  <div class="level">
+    <div class="level-left">
+      <h1 class="title is-3 is-flex is-align-items-center">
+        <%= icon_tag(:pile, class: "has-text-info mr-2") %>
+        <span><%= @pile.name %></span>
+      </h1>
+    </div>
+    <div class="level-right">
+      <div class="tags">
+        <span class="tag is-light"><%= t(".due_count", count: @study_queue.due_count) %></span>
+        <span class="tag is-light"><%= t(".new_count", count: @study_queue.unseen_count) %></span>
+      </div>
+    </div>
+  </div>
+
+  <% if card %>
+    <%= render "piles/learning_card", card: card, keyboard_help: t("card_reviews.form.keyboard_help_html") %>
+
+    <%= render "card_reviews/form", card: card, return_params: { more_new: params[:more_new].present? ? 1 : nil } %>
+  <% else %>
+    <%= render "card_reviews/done", queue: @study_queue, message: t(".done"), more_path: learn_category_pile_path(@category, @pile, more_new: 1) %>
+  <% end %>
+
+  <div class="buttons mt-4">
+    <%= action_button(:back, t("piles.learning_page.back_to_pile"), category_pile_path(@category, @pile)) %>
+    <%= action_button(:cards, t(".browse"), learn_category_pile_path(@category, @pile, page: 1), color: "is-light") %>
+  </div>
+</div>

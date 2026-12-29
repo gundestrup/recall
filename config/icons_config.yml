@@ -1,0 +1,266 @@
+# Icon configuration - single source of truth for all icon actions
+# Each icon includes: lucide icon name, colors, tooltip, and category
+icons:
+  # Action icons
+  add:
+    lucide: "square-plus"
+    bg: "accent"
+    text: "text-accent"
+    tooltip: "Add new item"
+    category: "action"
+  edit:
+    lucide: "square-pen"
+    bg: "info"
+    text: "text-info"
+    tooltip: "Edit this item"
+    category: "action"
+  delete:
+    lucide: "trash-2"
+    bg: "error"
+    text: "text-error"
+    tooltip: "Delete this item"
+    category: "action"
+  move_up:
+    lucide: "move-up"
+    bg: "neutral"
+    text: "text-secondary"
+    tooltip: "Move up"
+    category: "action"
+  move_down:
+    lucide: "move-down"
+    bg: "neutral"
+    text: "text-secondary"
+    tooltip: "Move down"
+    category: "action"
+  save:
+    lucide: "save"
+    bg: "success"
+    text: "text-success"
+    tooltip: "Save changes"
+    category: "action"
+  cancel:
+    lucide: "x"
+    bg: "warning"
+    text: "text-warning"
+    tooltip: "Cancel operation"
+    category: "action"
+  reveal_answer:
+    lucide: "message-circle-question-mark"
+    bg: "info"
+    text: "text-info"
+    tooltip: "Reveal answer"
+    category: "action"
+  import:
+    lucide: "upload"
+    bg: "info"
+    text: "text-info"
+    tooltip: "Import content"
+    category: "action"
+  export:
+    lucide: "download"
+    bg: "info"
+    text: "text-info"
+    tooltip: "Export content"
+    category: "action"
+  
+  # Navigation icons
+  back:
+    lucide: "chevron-left"
+    bg: "neutral"
+    text: "text-secondary"
+    tooltip: "Go back"
+    category: "navigation"
+  forward:
+    lucide: "arrow-right"
+    bg: "neutral"
+    text: "text-secondary"
+    tooltip: "Go forward"
+    category: "navigation"
+  home:
+    lucide: "house"
+    bg: "primary"
+    text: "text-primary"
+    tooltip: "Go to home page"
+    category: "navigation"
+  search:
+    lucide: "search"
+    bg: "info"
+    text: "text-info"
+    tooltip: "Search for content"
+    category: "navigation"
+  show:
+    lucide: "eye"
+    bg: "info"
+    text: "text-info"
+    tooltip: "View details"
+    category: "navigation"
+  learn:
+    lucide: "graduation-cap"
+    bg: "accent"
+    text: "text-primary"
+    tooltip: "Start learning mode"
+    category: "navigation"
+  rss:
+    lucide: "rss"
+    bg: "info"
+    text: "text-info"
+    tooltip: "Subscribe to RSS feeds"
+    category: "navigation"
+  
+  # Authentication icons
+  log_in:
+    lucide: "log-in"
+    bg: "info"
+    text: "text-info"
+    tooltip: "Sign in to your account"
+    category: "authentication"
+  log_out:
+    lucide: "log-out"
+    bg: "error"
+    text: "text-error"
+    tooltip: "Sign out of your account"
+    category: "authentication"
+  help:
+    lucide: "help-circle"
+    bg: "info"
+    text: "text-info"
+    tooltip: "Get help or assistance"
+    category: "authentication"
+  mail:
+    lucide: "mail"
+    bg: "accent"
+    text: "text-accent"
+    tooltip: "Send email or access email features"
+    category: "authentication"
+  unlock:
+    lucide: "unlock"
+    bg: "warning"
+    text: "text-warning"
+    tooltip: "Unlock your account"
+    category: "authentication"
+  settings:
+    lucide: "settings"
+    bg: "info"
+    text: "text-info"
+    tooltip: "Access account settings"
+    category: "authentication"
+  
+  # System icons
+  about:
+    lucide: "info"
+    bg: "info"
+    text: "text-info"
+    tooltip: "About this application"
+    category: "system"
+  account:
+    lucide: "circle-user"
+    bg: "info"
+    text: "text-info"
+    tooltip: "User account"
+    category: "system"
+  admin:
+    lucide: "user-star"
+    bg: "info"
+    text: "text-info"
+    tooltip: "Admin user"
+    category: "system"
+  category:
+    lucide: "tags"
+    bg: "info"
+    text: "text-info"
+    tooltip: "Categories"
+    category: "system"
+  pile:
+    lucide: "layers"
+    bg: "info"
+    text: "text-info"
+    tooltip: "Card piles"
+    category: "system"
+  cards:
+    lucide: "sticky-note"
+    bg: "info"
+    text: "text-info"
+    tooltip: "Flashcards"
+    category: "system"
+  getting_started:
+    lucide: "badge-question-mark"
+    bg: "info"
+    text: "text-info"
+    tooltip: "Getting started guide"
+    category: "system"
+  history:
+    lucide: "history"
+    bg: "info"
+    text: "text-info"
+    tooltip: "View history and recent activity"
+    category: "system"
+  
+  # Navigation icons
+  corner_down_right:
+    lucide: "corner-down-right"
+    bg: "info"
+    text: "text-info"
+    tooltip: "Corner down right navigation"
+    category: "navigation"
+  
+  # Status icons
+  flame:
+    lucide: "flame"
+    bg: "error"
+    text: "text-error"
+    tooltip: "Hot or popular content"
+    category: "system"
+  heart:
+    lucide: "heart"
+    bg: "success"
+    text: "text-success"
+    tooltip: "Healthy status"
+    category: "system"
+  
+  # Statistics icons
+  statistics:
+    lucide: "chart-no-axes-combined"
+    bg: "accent"
+    text: "text-accent"
+    tooltip: "View statistics and analytics"
+    category: "system"
+  
+  # Activity icons
+  activity:
+    lucide: "activity"
+    bg: "info"
+    text: "text-info"
+    tooltip: "Background job activity"
+    category: "system"
+  
+  # Flash message icons
+  alert_circle:
+    lucide: "alert-circle"
+    bg: "error"
+    text: "text-error"
+    tooltip: "Error message"
+    category: "flash"
+  check_circle:
+    lucide: "check-circle"
+    bg: "success"
+    text: "text-success"
+    tooltip: "Success message"
+    category: "flash"
+  alert_triangle:
+    lucide: "alert-triangle"
+    bg: "warning"
+    text: "text-warning"
+    tooltip: "Warning message"
+    category: "flash"
+  info:
+    lucide: "info"
+    bg: "info"
+    text: "text-info"
+    tooltip: "Information message"
+    category: "flash"
+  x:
+    lucide: "x"
+    bg: "error"
+    text: "text-error"
+    tooltip: "Close or dismiss"
+    category: "flash"

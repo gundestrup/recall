@@ -1,0 +1,112 @@
+<%= render layout: "devise/shared/auth_layout",
+           locals: { title: t("devise.registrations.edit.title") } do %>
+  <% preference = current_user.user_preference || current_user.build_user_preference %>
+  <%= form_with model: resource, as: resource_name, url: registration_path(resource_name), method: :put do |form| %>
+    <%= render "devise/shared/error_messages", resource: resource %>
+
+    <div class="field">
+      <%= form.label :email, class: "label" %>
+      <div class="control"><%= form.email_field :email, autofocus: true, autocomplete: "email", class: "input" %></div>
+    </div>
+
+    <div class="field">
+      <%= form.label :name, class: "label" %>
+      <div class="control"><%= form.text_field :name, autocomplete: "name", class: "input" %></div>
+    </div>
+
+    <div class="field">
+      <%= form.label :title, class: "label" %>
+      <div class="control"><%= form.text_field :title, autocomplete: "organization-title", class: "input" %></div>
+    </div>
+
+    <% if devise_mapping.confirmable? && resource.pending_reconfirmation? %>
+      <div class="notification is-info is-light">
+        <%= t("devise.registrations.edit.currently_waiting_confirmation_for_email", email: resource.unconfirmed_email) %>
+      </div>
+    <% end %>
+
+    <div class="field">
+      <%= form.label :locale, t("locales.preference"), class: "label" %>
+      <div class="control">
+        <div class="select is-fullwidth">
+          <%= form.select :locale,
+                          [ [ t("locales.automatic"), "" ] ] + available_locales.map { |code| [ t("locales.name.#{code}"), code.to_s ] },
+                          selected: resource.locale.to_s %>
+        </div>
+      </div>
+      <p class="help"><%= t("locales.preference_hint") %></p>
+    </div>
+
+    <div class="field">
+      <%= form.label :password, class: "label" %>
+      <div class="control"><%= form.password_field :password, autocomplete: "new-password", class: "input" %></div>
+      <p class="help"><%= t("devise.registrations.edit.leave_blank_if_you_don_t_want_to_change_it") %></p>
+      <% if @minimum_password_length %>
+        <p class="help"><%= t("devise.shared.minimum_password_length", count: @minimum_password_length) %></p>
+      <% end %>
+    </div>
+
+    <div class="field">
+      <%= form.label :password_confirmation, class: "label" %>
+      <div class="control"><%= form.password_field :password_confirmation, autocomplete: "new-password", class: "input" %></div>
+    </div>
+
+    <div class="field">
+      <%= form.label :current_password, class: "label" %>
+      <div class="control"><%= form.password_field :current_password, autocomplete: "current-password", class: "input" %></div>
+      <p class="help"><%= t("devise.registrations.edit.we_need_your_current_password_to_confirm_your_changes") %></p>
+    </div>
+
+    <div class="field">
+      <div class="control">
+        <%= submit_button(:save, t("devise.registrations.edit.update"), color: "is-primary", class: "is-fullwidth") %>
+      </div>
+    </div>
+  <% end %>
+
+  <hr>
+  <h2 class="title is-5"><%= t("devise.registrations.edit.learning_settings") %></h2>
+  <%= form_with model: preference, url: user_preference_path, method: :patch do |preference_form| %>
+    <div class="field">
+      <%= preference_form.label :cards_per_session, class: "label" %>
+      <div class="control">
+        <%= preference_form.number_field :cards_per_session, min: 1, max: 100, required: true, class: "input" %>
+      </div>
+      <p class="help"><%= t("devise.registrations.edit.cards_per_session_hint") %></p>
+    </div>
+    <div class="field">
+      <%= preference_form.label :fsrs_weights, class: "label" %>
+      <div class="control">
+        <%= preference_form.text_area :fsrs_weights,
+                                      value: (preference.fsrs_weights || FsrsScheduler::DEFAULT_WEIGHTS).join(", "),
+                                      rows: 2, class: "textarea" %>
+      </div>
+      <p class="help"><%= t("devise.registrations.edit.fsrs_weights_hint") %></p>
+    </div>
+    <div class="field">
+      <div class="control">
+        <%= submit_button(:save, t("actions.save"), color: "is-primary", class: "is-fullwidth") %>
+      </div>
+    </div>
+  <% end %>
+
+  <hr>
+  <h2 class="title is-5"><%= t("devise.registrations.edit.two_factor") %></h2>
+  <p class="mb-3"><%= resource.otp_required_for_login ? t("devise.registrations.edit.two_factor_on") : t("devise.registrations.edit.two_factor_off") %></p>
+  <%= action_button(:settings, t("devise.registrations.edit.two_factor_manage"), two_factor_path, color: "is-light", class: "is-fullwidth") %>
+
+  <hr>
+  <h2 class="title is-5"><%= t("devise.registrations.edit.unhappy") %></h2>
+  <%= form_with url: registration_path(resource_name), method: :delete, data: { turbo_confirm: t("devise.registrations.edit.are_you_sure") } do %>
+    <div class="field">
+      <label class="label" for="delete_current_password"><%= t("devise.registrations.edit.password_to_delete") %></label>
+      <div class="control"><%= password_field_tag :current_password, nil, id: "delete_current_password", required: true, autocomplete: "current-password", class: "input" %></div>
+    </div>
+    <%= button_tag type: "submit", class: "button is-danger is-light is-fullwidth" do %>
+      <%= icon_label(:delete, t("devise.registrations.edit.cancel_my_account", default: "Cancel my account"), class: "icon") %>
+    <% end %>
+  <% end %>
+  <p class="has-text-centered mt-4">
+    <%= action_button(:back, t("devise.registrations.edit.back_to_recall"), root_path, size: :sm) %>
+  </p>
+<% end %>

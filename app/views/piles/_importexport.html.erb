@@ -1,31 +1,48 @@
-<%= show_box_for @pile, :link_name=> "Import CVS" -%>
+<div class="columns is-multiline">
+  <% if can?(:import, pile) %>
+    <div class="column is-half">
+      <h3 class="title is-6"><%= t(".import_cards") %></h3>
+      <%= form_with url: csv_import_category_pile_path(pile.category, pile), method: :post, multipart: true, local: true do |form| %>
+        <div class="field has-addons">
+          <div class="control is-expanded">
+            <%= file_field_tag "dump[file]", accept: ".csv,text/csv", class: "input" %>
+          </div>
+          <div class="control">
+            <%= submit_button(:import, t(".csv"), color: "is-link is-light") %>
+          </div>
+        </div>
+      <% end %>
+      <%= form_with url: json_import_category_pile_path(pile.category, pile), method: :post, multipart: true, local: true do |form| %>
+        <div class="field has-addons">
+          <div class="control is-expanded">
+            <%= file_field_tag "dump[file]", accept: ".json,application/json", class: "input" %>
+          </div>
+          <div class="control">
+            <%= submit_button(:import, t(".json"), color: "is-link is-light") %>
+          </div>
+        </div>
+      <% end %>
+      <%= form_with url: xml_import_category_pile_path(pile.category, pile), method: :post, multipart: true, local: true do |form| %>
+        <div class="field has-addons">
+          <div class="control is-expanded">
+            <%= file_field_tag "dump[file]", accept: ".xml,application/xml,text/xml", class: "input" %>
+          </div>
+          <div class="control">
+            <%= submit_button(:import, t(".xml"), color: "is-link is-light") %>
+          </div>
+        </div>
+      <% end %>
+    </div>
+  <% end %>
 
-    <% detail_box_for @pile do %>
-    <%= hide_box_for @pile, :link_name=> "close" %>
-        <% form_for :dump, :url=>{:controller=>"piles", :action=>"csv_import", :id => @pile.id}, :html => { :multipart => true } do |f| -%>
-             <table>
-               <tr>
-                 <td>
-                    Select a CSV File :
-                 </td>
-                   </tr>
-                 <tr>
-                 <td >
-                   <%= f.file_field :file, :size => 10 -%>
-                 </td>
-               </tr>
-               <tr>
-                 <td colspan="2">
-                   <%= submit_tag "Import file" -%>
-                 </td>
-               </tr>
-             </table>
-            <% end -%>
-            <hr>
-            <% form_tag({ :action =>  :csv_export, :id => @pile.id })do -%>
-
-            <%= submit_tag "Export Pile To CSV" %><br/>
-            <%= link_to 'what is CSV?', :controller => "accounts", :action => "help" %>
-    <% end %>
-
-  <% end -%>
+  <% if can?(:export, pile) %>
+    <div class="column is-half">
+      <h3 class="title is-6"><%= t(".export_cards") %></h3>
+      <div class="buttons">
+        <%= action_button(:export, t(".csv"), csv_export_category_pile_path(pile.category, pile, format: :csv), color: "is-light") %>
+        <%= action_button(:export, t(".json"), json_export_category_pile_path(pile.category, pile, format: :json), color: "is-light") %>
+        <%= action_button(:export, t(".xml"), xml_export_category_pile_path(pile.category, pile, format: :xml), color: "is-light") %>
+      </div>
+    </div>
+  <% end %>
+</div>

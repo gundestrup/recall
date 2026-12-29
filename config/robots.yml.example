@@ -1,0 +1,38 @@
+# Example configuration for robots.txt
+# Copy this to config/robots.yml and customize as needed
+
+site_url: "https://yourdomain.com"  # Override with SITE_URL env var
+
+user_agents:
+  - name: "*"
+    allow:
+      - "/"
+    disallow: []
+
+  - name: "Googlebot"
+    allow:
+      - "/"
+      - "/api"
+    disallow:
+      - "/admin"
+      - "/private"
+
+  - name: "Bingbot"
+    allow:
+      - "/"
+    disallow:
+      - "/admin"
+
+# Custom rules for specific crawlers or paths
+custom_rules:
+  - "Crawl-delay: 1"
+  - "# Custom comment here"
+
+# Environment-specific overrides
+environments:
+  production:
+    site_url: "https://yourdomain.com"
+  staging:
+    site_url: "https://staging.yourdomain.com"
+  development:
+    site_url: "http://localhost:3000"

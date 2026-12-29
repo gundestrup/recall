@@ -1,27 +1,34 @@
-<h1>Search categories</h1>
+<% content_for :title, t(".title") %>
 
-<% form_tag({:controller => controller.controller_name, :action => controller.action_name}, :method => 'get') do %>
-    <p>
-        <%= text_field_tag :search, params[:search] %>
-        <%= submit_tag "Search", :name => nil %> | <%= link_to "Search cards", :controller => "search", :action => "index" %>
-    </p>
+<div class="level mb-5">
+  <div class="level-left">
+    <div>
+      <h1 class="title is-2 is-flex is-align-items-center">
+        <%= icon_tag(:category, class: "has-text-info mr-2") %>
+        <span><%= t(".heading") %></span>
+      </h1>
+      <p class="subtitle"><%= t(".subtitle") %></p>
+    </div>
+  </div>
+  <% if user_signed_in? && can?(:create, Category) %>
+    <div class="level-right">
+      <%= action_button(:add, t(".new_category"), new_category_path) %>
+    </div>
+  <% end %>
+</div>
 
-<% end %>
-<% if logged_in? && current_user.admin? %>
-<%= link_to '<img src="/images/icons/edit_add.png" width="35" height="35" class="img" />', :action => 'new' %>
-<% end %>
-         <%= will_paginate @categories %>
-    <table>
-        <tr>
-            <th>Category</th><td> (piles | cards)</td>
-        </tr>
-        <% @categories.each do |category| %>
-            <tr>
-                <td><%= link_to category.name, :action => 'show', :id => category.id %></td><td> (<%= Pile.count(:all, :conditions => ["category_id = ?", category.id] ) %> | <%= Card.count(:all, :include => :pile, :conditions => ["category_id = ?", category.id]  ) %>)</td>
-                <% if logged_in? && current_user.admin? %>
-                  <td><%= link_to '<img src="/images/icons/edit.png" width="25" height="25" alt="Edit" class="img" />', :action => 'edit', :id => category.id %></td>
-                  <td><%= link_to '<img src="/images/icons/editdelete.png" width="25" height="25" alt="Destroy" class="img" />', { :action => 'destroy', :id => category.id }, :confirm => 'Are you sure?', :method => :post %></td>
-                <% end %>
-            </tr>            
-        <% end %>
-    </table>
+<div class="box">
+  <%= form_with url: categories_path, method: :get, local: true do %>
+    <div class="field has-addons">
+      <div class="control is-expanded">
+        <%= search_field_tag :search, params[:search], class: "input", placeholder: t(".search_placeholder") %>
+      </div>
+      <div class="control">
+        <%= submit_button(:search, t("actions.search"), color: "is-link") %>
+      </div>
+    </div>
+  <% end %>
+</div>
+
+<%= render "categories/categories_table", categories: @categories %>
+<%= render "shared/pagination", pagy: @pagy %>

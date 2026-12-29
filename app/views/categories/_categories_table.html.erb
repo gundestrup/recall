@@ -1,0 +1,29 @@
+<% if categories.blank? %>
+  <div class="notification is-info is-light">
+    <h3 class="title is-5"><%= t(".empty_heading") %></h3>
+    <p><%= t(".empty_body") %></p>
+  </div>
+<% else %>
+  <div class="table-container box">
+    <table class="table is-fullwidth is-striped is-hoverable">
+      <thead>
+        <tr>
+          <th><%= t(".headers.category") %></th>
+          <th><%= t(".headers.statistics") %></th>
+          <th><%= t(".headers.status") %></th>
+          <th><%= t("piles.show.learn") %></th>
+          <% if user_signed_in? && can?(:manage, Category) %>
+            <th class="has-text-right"><%= t(".headers.actions") %></th>
+          <% end %>
+        </tr>
+      </thead>
+      <tbody id="categories-list">
+        <% categories.each do |category| %>
+          <%= render "categories/category_row", category: category,
+              show_actions: user_signed_in? && can?(:manage, Category),
+              can_update: can?(:update, category) %>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+<% end %>

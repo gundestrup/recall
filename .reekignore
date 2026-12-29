@@ -1,0 +1,17 @@
+# Ignore migration files from Reek analysis
+# Migrations have different patterns and are not typically refactored
+db/migrate/
+
+# Ignore generated files
+db/schema.rb
+
+# Ignore configuration files (often auto-generated or framework-specific)
+config/environments/
+config/initializers/
+
+# Ignore scripts (often simple and don't need refactoring)
+bin/
+
+# Ignore third-party code
+vendor/
+node_modules/

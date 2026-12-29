@@ -1,24 +1,99 @@
-<p>
-<h2><b>This is a very short intro, to ReCALL</b></h2>
-<br />
-<br />
-<b>Use exsistent piles</b>
-<ol>
-    <li>Click on 'Search' in the menu to the right</li>
-    <li>Select the desired category, or use the search function. <br /> Please note, the search is dynamic and ajax, <br /> so for each letter you type you will se result right away</li>
-    <li>Select the desired pile.</li>
-    <li>Click the learn icon, to learn the pile</li>
-</ol>
-<b>Make new pile / cards</b>
-<ol>
-	<li>Login, if you are not a registered user, create one</li>
-    <li>Click on 'Search' in the menu to the right</li>
-    <li>Select the desired category, or use the search function. <br /> Please note, the search is dynamic and ajax, <br /> so for each letter you type you will se result right away</li>
-    <li>Click on the Add pile icon, to add a new pile</li>
-    <li>Input relevant information, when done, press 'Create' when done, or Reset, to reset the form.</li>
-	<li>Click the green "add" icon, to create cards under the pile</li>
-    <li>Please note, for making pile or cards, you need to be logged in.
-</ol>
-<b>Signup to account</b>
-Use the link, in the menu to the right
-</p>
+<% content_for :title, t(".title") %>
+
+<h1 class="title is-2">
+  <%= icon_tag(:getting_started, class: "has-text-info") %>
+  <span><%= t(".heading") %></span>
+</h1>
+
+<nav class="content box" aria-labelledby="contents">
+  <h2 id="contents" class="title is-5"><%= t(".contents") %></h2>
+  <ul>
+    <% { "learn-a-pile" => t(".learn_heading"),
+         "create-cards" => t(".create_heading"),
+         "keyboard-shortcuts" => t(".shortcuts_heading"),
+         "icons-and-features" => t(".icons_heading"),
+         "import-and-export" => t(".import_export_heading"),
+         "publication" => t(".publication_heading") }.each do |id, heading| %>
+      <li><%= link_to heading, "##{id}" %></li>
+    <% end %>
+  </ul>
+</nav>
+
+<div class="content box">
+  <h2 id="learn-a-pile">
+    <%= icon_tag(:learn, class: "has-text-info") %>
+    <span><%= t(".learn_heading") %></span>
+  </h2>
+  <ol>
+    <li>
+      <%= icon_tag(:search, class: "has-text-info") %> <%= t(".learn_step_1") %>
+      <%= image_tag localized_image("getting_started", "learn_search.avif"), alt: t(".learn_step_1"), class: "getting-started-screenshot" %>
+    </li>
+    <li>
+      <%= icon_tag(:pile, class: "has-text-info") %> <%= t(".learn_step_2") %>
+      <%= image_tag localized_image("getting_started", "learn_pile.avif"), alt: t(".learn_step_2"), class: "getting-started-screenshot" %>
+    </li>
+    <li>
+      <%= icon_tag(:learn, class: "has-text-info") %> <%= t(".learn_step_3_html") %>
+      <%= image_tag localized_image("getting_started", "learn_start.avif"), alt: strip_tags(t(".learn_step_3_html")), class: "getting-started-screenshot" %>
+    </li>
+    <li>
+      <%= icon_tag(:reveal_answer, class: "has-text-info") %> <%= t(".learn_step_4") %>
+      <%= image_tag localized_image("getting_started", "learn_reveal.avif"), alt: t(".learn_step_4"), class: "getting-started-screenshot" %>
+    </li>
+  </ol>
+  <p><%= link_to t(".about_learning"), learning_info_index_path %></p>
+
+  <h2 id="create-cards">
+    <%= icon_tag(:add, class: "has-text-info") %>
+    <span><%= t(".create_heading") %></span>
+  </h2>
+  <ol>
+    <li>
+      <%= icon_tag(:account, class: "has-text-info") %> <%= t(".create_step_1") %>
+      <%= image_tag localized_image("getting_started", "create_sign_in.avif"), alt: t(".create_step_1"), class: "getting-started-screenshot" %>
+    </li>
+    <li>
+      <%= icon_tag(:category, class: "has-text-info") %> <%= t(".create_step_2") %>
+      <%= image_tag localized_image("getting_started", "create_category.avif"), alt: t(".create_step_2"), class: "getting-started-screenshot" %>
+    </li>
+    <li>
+      <%= icon_tag(:add, class: "has-text-info") %> <%= t(".create_step_3") %>
+      <%= image_tag localized_image("getting_started", "create_card.avif"), alt: t(".create_step_3"), class: "getting-started-screenshot" %>
+    </li>
+    <li>
+      <%= icon_tag(:import, class: "has-text-info") %> <%= t(".create_step_4") %>
+      <%= image_tag localized_image("getting_started", "create_import.avif"), alt: t(".create_step_4"), class: "getting-started-screenshot" %>
+    </li>
+  </ol>
+
+  <h2 id="keyboard-shortcuts"><%= t(".shortcuts_heading") %></h2>
+  <ul>
+    <li><kbd>↓</kbd> <%= t(".shortcut_reveal") %></li>
+    <li><kbd>←</kbd> <%= t(".shortcut_previous") %></li>
+    <li><kbd>→</kbd> <%= t(".shortcut_next") %></li>
+    <li><kbd>↑</kbd> <%= t(".shortcut_back") %></li>
+    <li><kbd>1</kbd>–<kbd>4</kbd> <%= t(".shortcut_rate") %></li>
+  </ul>
+
+  <h2 id="icons-and-features"><%= t(".icons_heading") %></h2>
+  <div class="table-container">
+    <table class="table is-fullwidth" role="presentation">
+      <tbody>
+        <tr><td><%= icon_tag(:search) %></td><td><%= t(".icon_search") %></td></tr>
+        <tr><td><%= icon_tag(:category) %></td><td><%= t(".icon_categories") %></td></tr>
+        <tr><td><%= icon_tag(:pile) %></td><td><%= t(".icon_piles") %></td></tr>
+        <tr><td><%= icon_tag(:learn) %></td><td><%= t(".icon_learn") %></td></tr>
+        <tr><td><%= icon_tag(:add) %></td><td><%= t(".icon_add") %></td></tr>
+        <tr><td><%= icon_tag(:edit) %></td><td><%= t(".icon_edit") %></td></tr>
+        <tr><td><%= icon_tag(:delete) %></td><td><%= t(".icon_delete") %></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="import-and-export"><%= t(".import_export_heading") %></h2>
+  <p><%= t(".import_export_html") %></p>
+
+  <h2 id="publication"><%= t(".publication_heading") %></h2>
+  <p><%= t(".publication") %></p>
+</div>

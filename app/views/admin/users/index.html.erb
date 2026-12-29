@@ -1,0 +1,69 @@
+<% content_for :title, t(".title") %>
+
+<div class="container is-fluid">
+  <div class="level">
+    <div class="level-left">
+      <div>
+        <h1 class="title is-2 is-flex is-align-items-center">
+          <%= icon_tag(:account, class: "has-text-info mr-2") %>
+          <span><%= t(".heading") %></span>
+        </h1>
+        <p class="subtitle"><%= t(".subtitle") %></p>
+      </div>
+    </div>
+  </div>
+
+  <div id="flash-messages"></div>
+
+  <div class="box">
+    <%= form_with url: admin_users_path, method: :get do |form| %>
+      <div class="field has-addons">
+        <div class="control is-expanded">
+          <%= form.search_field :search, value: params[:search], placeholder: t(".search_placeholder"), class: "input" %>
+        </div>
+        <div class="control">
+          <%= submit_button(:search, t("actions.search"), color: "is-primary") %>
+        </div>
+        <% if params[:search].present? %>
+          <div class="control">
+            <%= action_button(:cancel, t("actions.clear"), admin_users_path, color: "is-light") %>
+          </div>
+        <% end %>
+      </div>
+    <% end %>
+    <% if params[:search].present? %>
+      <p class="help"><%= t(".found", count: @pagy.count, query: params[:search]) %></p>
+    <% end %>
+  </div>
+
+  <div class="box p-0">
+    <div class="table-container">
+      <table class="table is-fullwidth is-striped is-hoverable mb-0">
+        <thead>
+          <tr>
+            <% sort_th = lambda do |key, label|
+                 active = params[:sort] == key
+                 next_dir = active && params[:direction] != "desc" ? "desc" : "asc"
+                 arrow = active ? (params[:direction] == "desc" ? " ▼" : " ▲") : ""
+                 link_to "#{label}#{arrow}", admin_users_path(sort: key, direction: next_dir, search: params[:search])
+               end %>
+            <th><%= sort_th.call("user", t(".headers.user")) %></th>
+            <th><%= sort_th.call("admin_status", t(".headers.admin_status")) %></th>
+            <th><%= sort_th.call("status", t(".headers.status")) %></th>
+            <th><%= sort_th.call("content", t(".headers.content")) %></th>
+            <th><%= sort_th.call("last_login", t(".headers.last_login")) %></th>
+            <th><%= sort_th.call("created", t(".headers.created")) %></th>
+            <th><span class="is-sr-only"><%= t(".headers.actions") %></span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @users.each do |user| %>
+            <%= render "user_row", user: user %>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <%= render "shared/pagination", pagy: @pagy %>
+</div>

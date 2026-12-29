@@ -1,0 +1,88 @@
+<% full_access = user == current_user || current_user&.admin? %>
+<% pile_sorts = { "category" => Category.arel_table[:name], "cards" => Pile.arel_table[:cards_count], "status" => Pile.arel_table[:published], "created" => Pile.arel_table[:created_at] } %>
+<% sort_column = pile_sorts.fetch(params[:sort].to_s, Pile.arel_table[:name]) %>
+<% piles = user.piles.accessible_by(current_ability, :read).includes(:category).references(:category).order(params[:direction] == "desc" ? sort_column.desc : sort_column.asc, Pile.arel_table[:name].asc) %>
+<% sort_link = lambda do |key|
+     active = params[:sort] == key
+     next_dir = active && params[:direction] != "desc" ? "desc" : "asc"
+     icon = active ? (params[:direction] == "desc" ? :arrow_down : :arrow_up) : nil
+     [ url_for(sort: key, direction: next_dir), icon ]
+   end %>
+
+<div class="level mb-5 is-align-items-flex-start">
+  <div class="level-left">
+    <div>
+      <h1 class="title is-2 is-flex is-align-items-center">
+        <%= icon_tag(:account, class: "has-text-info mr-2") %>
+        <span><%= user.display_name %></span>
+      </h1>
+      <% if full_access %>
+        <p class="subtitle"><%= user.email %></p>
+      <% end %>
+    </div>
+  </div>
+  <div class="level-right">
+    <section class="box">
+      <div class="is-flex is-justify-content-space-between is-align-items-center mb-3">
+        <h2 class="title is-5 mb-0"><%= t(".account") %></h2>
+        <div class="buttons are-small mb-0"><%= yield %></div>
+      </div>
+      <p class="is-flex is-align-items-center">
+        <%= icon_tag(user.admin? ? :admin : :account, class: "is-small has-text-info mr-2") %>
+        <span class="tag <%= user.admin? ? "is-danger is-light" : "is-light" %>"><%= user.admin? ? t(".admin") : t(".user") %></span>
+      </p>
+      <p class="is-flex is-align-items-center mt-3">
+        <%= icon_tag(:account, class: "is-small has-text-info mr-2") %>
+        <span><strong><%= t(".title_label") %>:</strong> <%= user.title.presence || t(".not_provided") %></span>
+      </p>
+      <p class="is-flex is-align-items-center mt-3">
+        <%= icon_tag(:history, class: "is-small has-text-info mr-2") %>
+        <span><strong><%= t(".joined") %>:</strong> <%= l(user.created_at.to_date, format: :long) %></span>
+      </p>
+      <p class="is-flex is-align-items-center mt-3">
+        <%= icon_tag(:pile, class: "is-small has-text-info mr-2") %>
+        <span><strong><%= t(".piles") %>:</strong> <%= piles.size %></span>
+      </p>
+      <p class="is-flex is-align-items-center mt-3">
+        <%= icon_tag(:cards, class: "is-small has-text-info mr-2") %>
+        <span><strong><%= t(".cards") %>:</strong> <%= piles.sum(&:cards_count) %></span>
+      </p>
+    </section>
+  </div>
+</div>
+
+<%= local_assigns[:before_piles] %>
+<section class="box">
+  <h2 class="title is-4"><%= t(".piles") %></h2>
+  <% if piles.any? %>
+    <div class="table-container">
+      <table class="table is-fullwidth is-striped">
+        <thead><tr>
+          <% [ [ "pile", :pile ], [ "category", :category ], [ "cards", :cards ], [ "status", :info ], [ "created", :history ] ].each do |key, icon_name| %>
+            <% url, sort_icon = sort_link.call(key) %>
+            <th>
+              <%= link_to url, class: "is-flex is-align-items-center", title: t(".sort_by", column: t(".headers.#{key}")) do %>
+                <%= icon_tag(icon_name, class: "is-small has-text-info mr-1") %>
+                <span><%= t(".headers.#{key}") %></span>
+                <% if sort_icon %><%= icon_tag(sort_icon, class: "is-small has-text-info ml-1") %><% end %>
+              <% end %>
+            </th>
+          <% end %>
+        </tr></thead>
+        <tbody>
+          <% piles.each do |pile| %>
+            <tr>
+              <td><%= link_to pile.name, category_pile_path(pile.category, pile) %></td>
+              <td><%= link_to pile.category.name, category_path(pile.category) %></td>
+              <td><%= pile.cards_count %></td>
+              <td><span class="tag <%= pile.published? ? "is-success is-light" : "is-light" %>"><%= pile.published? ? t("status_badges.published") : t("status_badges.draft") %></span></td>
+              <td><%= l(pile.created_at.to_date, format: :long) %></td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  <% else %>
+    <p class="has-text-grey"><%= t(".no_piles") %></p>
+  <% end %>
+</section>

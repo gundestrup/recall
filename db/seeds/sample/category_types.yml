@@ -1,0 +1,11 @@
+# Made-up sample data, safe to publish. See docs/database.md.
+---
+- id: 1
+  name: General knowledge
+  slug: general-knowledge
+  published: true
+  categories_count: 6
+  piles_count: 7
+  cards_count: 37
+  created_at: 2026-01-01 12:00:00.000000000 Z
+  updated_at: 2026-01-01 12:00:00.000000000 Z

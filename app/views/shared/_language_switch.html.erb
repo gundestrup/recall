@@ -1,0 +1,30 @@
+<%# The button shows the language in use; the menu offers the others. Each option is a plain link whose
+    "?locale=" parameter picks the language, which keeps pages cacheable. Following one saves the choice, so
+    Turbo must not fetch it when the pointer only passes over. %>
+<nav class="level-item is-size-7" aria-label="<%= t("locales.switch") %>" data-controller="dropdown"
+     data-action="click@document->dropdown#closeOnOutsideClick keydown.esc@document->dropdown#closeOnEscape">
+  <div class="dropdown is-up is-right" data-dropdown-target="menu">
+    <div class="dropdown-trigger">
+      <button type="button" class="button is-small is-light language-switch-button"
+              title="<%= t("locales.switch") %>"
+              aria-haspopup="true" aria-expanded="false" aria-controls="language-menu"
+              data-dropdown-target="button" data-action="dropdown#toggle">
+        <% if (flag = locale_flag(I18n.locale)) %><span class="icon is-small"><%= flag %></span><% end %>
+        <span lang="<%= I18n.locale %>"><%= t("locales.name.#{I18n.locale}") %></span>
+        <span class="icon is-small" aria-hidden="true">&#9662;</span>
+      </button>
+    </div>
+    <div class="dropdown-menu" id="language-menu" role="menu">
+      <div class="dropdown-content">
+        <% (available_locales - [ I18n.locale ]).each do |choice| %>
+          <%= link_to language_path(choice),
+                      class: "dropdown-item language-option", role: "menuitem", rel: "nofollow",
+                      hreflang: choice, lang: choice, data: { turbo_prefetch: false } do %>
+            <% if (flag = locale_flag(choice)) %><span class="icon is-small"><%= flag %></span><% end %>
+            <span><%= t("locales.name.#{choice}") %></span>
+          <% end %>
+        <% end %>
+      </div>
+    </div>
+  </div>
+</nav>

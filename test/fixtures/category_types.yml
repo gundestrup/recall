@@ -1,0 +1,52 @@
+# == Schema Information
+#
+# Table name: category_types
+# Database name: primary
+#
+#  id               :integer          not null, primary key
+#  cards_count      :integer          default(0), not null
+#  categories_count :integer          default(0), not null
+#  name             :string           not null
+#  piles_count      :integer          default(0), not null
+#  published        :boolean          default(FALSE), not null
+#  slug             :string
+#  created_at       :datetime         default(2007-03-18 10:00:00.000000000 UTC +00:00), not null
+#  updated_at       :datetime         default(2007-03-18 10:00:00.000000000 UTC +00:00), not null
+#
+# Indexes
+#
+#  index_category_types_on_cards_count       (cards_count)
+#  index_category_types_on_categories_count  (categories_count)
+#  index_category_types_on_created_at        (created_at)
+#  index_category_types_on_name              (name) UNIQUE
+#  index_category_types_on_piles_count       (piles_count)
+#  index_category_types_on_published         (published)
+#  index_category_types_on_slug              (slug) UNIQUE
+#  index_category_types_on_updated_at        (updated_at)
+#
+one:
+  name: Medicine
+  published: true
+  categories_count: 5
+  piles_count: 7
+  cards_count: 9
+  created_at: <%= Time.current %>
+  updated_at: <%= Time.current %>
+
+two:
+  name: Surgery
+  published: true
+  created_at: <%= Time.current %>
+  updated_at: <%= Time.current %>
+
+three:
+  name: Radiology
+  published: false
+  created_at: <%= Time.current %>
+  updated_at: <%= Time.current %>
+
+four:
+  name: Clinical Chemistry
+  published: true
+  created_at: <%= Time.current %>
+  updated_at: <%= Time.current %>

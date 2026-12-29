@@ -1,0 +1,8 @@
+<% content_for :title, @user.display_name %>
+<% learning = capture { render "users/learning", overview: LearningOverview.new(current_user) } if @user == current_user %>
+
+<%= render layout: "shared/user_profile", locals: { user: @user, before_piles: learning } do %>
+  <% if @user == current_user %>
+    <%= action_icon_button(:edit, edit_user_registration_path, size: :xs, color: "is-primary", title: t("users.show.edit_profile")) %>
+  <% end %>
+<% end %>

@@ -1,32 +1,57 @@
-<%= error_messages_for 'cards' %>
-
-<!--[form:card]-->
-<%= show_box_for @pile.id, :link_name=> "Add Seperat heading" %>
-<% detail_box_for @pile.id do %>
-    <%= hide_box_for @pile.id, :link_name=> "close" %>
-    <p><label for="card_head">Head</label><br/>
-	<%= text_field 'cards', 'head'  %></p>
-<% end %>
-<p><label for="card_front">Front</label><br/>
-<%= text_area 'cards', 'front'  %></p>
-
-<p><label for="card_back">Back</label><br/>
-<%= text_area 'cards', 'back'  %></p>
-
-<p><label for="card_user_name">Author</label><br/>
-<%= current_user.name %></p>
-
-<p><label for="card_pile">Pile</label><br/>
-<%= @pile.name %>
-<br/>
-    <%= show_box_for @pile, :link_name=> "Add Note" %>
-                <% detail_box_for @pile do %>
-                    <%= hide_box_for @pile, :link_name=> "close" %>
-                    <p><label for="card_note">Note</label><br/>
-                    <%= text_area 'cards', 'note'  %></p>
-
+<%= form_with model: [category, pile, card], local: true, class: "box", data: { turbo: false } do |form| %>
+  <% if card.errors.any? %>
+    <div class="notification is-danger is-light">
+      <h2 class="title is-5"><%= t(".errors_heading", count: card.errors.count) %></h2>
+      <ul>
+        <% card.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
         <% end %>
-<br/>
+      </ul>
+    </div>
+  <% end %>
 
-<!--[eoform:card]-->
+  <div class="field">
+    <%= form.label :head, t(".head"), class: "label" %>
+    <div class="control">
+      <%= form.text_field :head, class: "input", required: true, maxlength: 200 %>
+    </div>
+  </div>
 
+  <%= render layout: "cards/editors" do %>
+    <div class="column">
+      <div class="field">
+        <%= form.label :front, t("cards.form.front"), class: "label" %>
+        <%= form.rich_text_area :front, placeholder: t("cards.form.front_placeholder") %>
+      </div>
+    </div>
+    <div class="column">
+      <div class="field">
+        <%= form.label :back, t("cards.form.back"), class: "label" %>
+        <%= form.rich_text_area :back, placeholder: t("cards.form.back_placeholder") %>
+      </div>
+    </div>
+  <% end %>
+
+  <div class="field">
+    <%= form.label :note, t(".note"), class: "label" %>
+    <div class="control">
+      <%= form.text_area :note, class: "textarea", rows: 4, maxlength: 2000 %>
+    </div>
+  </div>
+
+  <div class="field">
+    <label class="checkbox">
+      <%= form.check_box :published %>
+      <%= t(".published") %>
+    </label>
+  </div>
+
+  <div class="field is-grouped">
+    <div class="control">
+      <%= submit_button(:save, card.persisted? ? t(".update") : t(".create"), color: "is-primary") %>
+    </div>
+    <div class="control">
+      <%= action_button(:cancel, t("actions.cancel"), category_pile_path(category, pile), color: "is-light") %>
+    </div>
+  </div>
+<% end %>

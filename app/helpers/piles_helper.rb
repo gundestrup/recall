@@ -1,4 +1,0 @@
-module PilesHelper
-
-
-end

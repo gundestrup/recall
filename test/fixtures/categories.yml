@@ -1,9 +1,65 @@
-# Read about fixtures at http://ar.rubyonrails.org/classes/Fixtures.html
+# == Schema Information
+#
+# Table name: categories
+# Database name: primary
+#
+#  id               :integer          not null, primary key
+#  cards_count      :integer          default(0), not null
+#  name             :string           not null
+#  piles_count      :integer          default(0), not null
+#  published        :boolean          default(FALSE), not null
+#  slug             :string
+#  created_at       :datetime         default(2007-03-18 10:00:00.000000000 UTC +00:00), not null
+#  updated_at       :datetime         default(2007-03-18 10:00:00.000000000 UTC +00:00), not null
+#  category_type_id :integer
+#
+# Indexes
+#
+#  index_categories_on_cards_count                (cards_count)
+#  index_categories_on_category_type_id           (category_type_id)
+#  index_categories_on_category_type_id_and_slug  (category_type_id,slug) UNIQUE
+#  index_categories_on_created_at                 (created_at)
+#  index_categories_on_name                       (name)
+#  index_categories_on_piles_count                (piles_count)
+#  index_categories_on_published                  (published)
+#  index_categories_on_updated_at                 (updated_at)
+#
+# Foreign Keys
+#
+#  category_type_id  (category_type_id => category_types.id)
+#
 one:
-  id: 1
-  name: "categories 1"
-  #categories_types_id: 0
+  name: Oto-, Rhino-, Laryngologi
+  category_type: one
+  published: true
+  piles_count: 4
+  cards_count: 6
+
 two:
-  id: 2
-  name: "categories 2"
-  #categories_types_id: 0
+  name: Anesthesiology
+  category_type: one
+  published: true
+  piles_count: 1
+  cards_count: 2
+
+three:
+  name: Hidden Category
+  category_type: one
+  published: false
+
+four:
+  name: Orthopedics
+  category_type: two
+  published: true
+
+five:
+  name: Dermatology
+  category_type: one
+  published: true
+
+six:
+  name: Kardiologi
+  category_type: one
+  published: true
+  piles_count: 1
+  cards_count: 1

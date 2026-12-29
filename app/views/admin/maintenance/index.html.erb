@@ -1,0 +1,113 @@
+<% content_for :title, t(".title") %>
+
+<div class="container is-fluid">
+  <div class="level">
+    <div class="level-left">
+      <div>
+        <h1 class="title is-2 is-flex is-align-items-center">
+          <%= icon_tag(:settings, class: "has-text-info mr-2") %>
+          <span><%= t(".heading") %></span>
+        </h1>
+        <p class="subtitle"><%= t(".subtitle") %></p>
+      </div>
+    </div>
+    <div class="level-right">
+      <%= action_button(:show, t(".view_logs"), admin_maintenance_logs_path, color: "is-link is-light") %>
+    </div>
+  </div>
+
+  <section class="block">
+    <h2 class="title is-4"><%= t(".maintenance_tasks") %></h2>
+    <div class="columns is-multiline">
+      <% @maintenance_tasks.each do |task_key, task| %>
+        <div class="column is-half-tablet is-one-third-widescreen">
+          <article class="card">
+            <div class="card-content">
+              <h3 class="title is-5"><%= task[:name] %></h3>
+              <p class="content"><%= task[:description] %></p>
+              <% if task[:dangerous] %>
+                <div class="notification is-warning is-light">
+                  <strong><%= t(".potentially_destructive") %></strong> <%= t(".confirm_before_running") %>
+                </div>
+              <% end %>
+
+              <%= form_with url: admin_run_maintenance_task_path, method: :post do |form| %>
+                <%= hidden_field_tag :task_id, task_key %>
+                <% if task[:dangerous] %>
+                  <div class="field">
+                    <label class="checkbox">
+                      <%= check_box_tag :confirm, "true", false, required: true %>
+                      <%= t(".confirm_task") %>
+                    </label>
+                  </div>
+                <% end %>
+                <%= submit_button(:activity, t(".run_task"), color: (task[:dangerous] ? "is-danger" : "is-primary"), data: (task[:dangerous] ? { turbo_confirm: t(".run_confirm", name: task[:name]) } : {})) %>
+              <% end %>
+            </div>
+          </article>
+        </div>
+      <% end %>
+    </div>
+  </section>
+
+  <% if @task_results.present? %>
+    <section class="block">
+      <h2 class="title is-4"><%= t(".recent_task_results") %></h2>
+      <% @task_results.each do |result| %>
+        <article class="message is-info">
+          <div class="message-header">
+            <p><%= @maintenance_tasks.dig(result[:task], :name) || result[:task].to_s.humanize %></p>
+            <span><%= l(result[:timestamp], format: :short) %></span>
+          </div>
+          <div class="message-body">
+            <% if result[:result].is_a?(Hash) && (output = result[:result][:output] || result[:result]["output"]) %>
+              <%= simple_format(output) %>
+            <% else %>
+              <pre><%= JSON.pretty_generate(result[:result]) %></pre>
+            <% end %>
+          </div>
+        </article>
+      <% end %>
+    </section>
+  <% end %>
+
+  <section class="block">
+    <div class="level">
+      <div class="level-left"><h2 class="title is-4"><%= t(".log_files") %></h2></div>
+      <div class="level-right">
+        <%= action_button(:show, t(".manage_logs"), admin_maintenance_logs_path, color: "is-light") %>
+      </div>
+    </div>
+
+    <% if @log_files.present? %>
+      <div class="table-container box p-0">
+        <table class="table is-fullwidth is-striped is-hoverable mb-0">
+          <thead>
+            <tr><th><%= t(".headers.file") %></th><th><%= t(".headers.size") %></th><th><%= t(".headers.modified") %></th><th><span class="is-sr-only"><%= t(".headers.actions") %></span></th></tr>
+          </thead>
+          <tbody>
+            <% @log_files.each do |log_file| %>
+              <tr>
+                <td><%= log_file[:name] %></td>
+                <td><%= number_to_human_size(log_file[:size]) %></td>
+                <td><%= l(log_file[:modified], format: :short) %></td>
+                <td>
+                  <div class="buttons is-right are-small mb-0">
+                    <%= action_button(:show, t(".view"), admin_maintenance_logs_path(log_file: log_file[:name]), size: :xs, color: "is-link is-light") %>
+                    <% if %w[development.log test.log production.log].include?(log_file[:name]) %>
+                      <%= action_button(:cancel, t(".truncate"), admin_truncate_log_path(log_file: log_file[:name]), size: :xs, color: "is-warning is-light", method: :post, confirm: t(".truncate_confirm", name: log_file[:name])) %>
+                    <% else %>
+                      <%= action_button(:delete, t(".delete"), admin_delete_log_path(log_file: log_file[:name]), size: :xs, color: "is-danger is-light", method: :delete, confirm: t(".delete_confirm", name: log_file[:name])) %>
+                    <% end %>
+                  </div>
+                </td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      </div>
+    <% else %>
+      <div class="notification is-light"><%= t(".no_log_files") %></div>
+    <% end %>
+  </section>
+</div>

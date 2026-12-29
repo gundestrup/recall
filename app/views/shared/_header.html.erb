@@ -1,0 +1,78 @@
+<nav class="navbar is-primary" role="navigation" aria-label="main navigation" data-controller="dropdown"
+     data-action="click@document->dropdown#closeOnOutsideClick keydown.esc@document->dropdown#closeOnEscape">
+  <div class="container">
+    <div class="navbar-brand">
+      <%= link_to root_path, **navbar_item_attributes(:home, extra_classes: "has-text-weight-bold is-size-5") do %>
+        ReCALL
+      <% end %>
+
+      <button type="button"
+              class="navbar-burger"
+              title="<%= t(".menu") %>" aria-label="<%= t(".menu") %>"
+              aria-expanded="false"
+              data-dropdown-target="button"
+              data-action="dropdown#toggle">
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
+      </button>
+    </div>
+
+    <div class="navbar-menu" data-dropdown-target="menu">
+      <div class="navbar-start">
+        <%= link_to search_index_path, **navbar_item_attributes(:search) do %>
+          <%= icon_tag(:search, class: "is-small") %>
+          <span><%= t(".search") %></span>
+        <% end %>
+        <%= link_to categories_path, **navbar_item_attributes(:categories) do %>
+          <%= icon_tag(:category, class: "is-small") %>
+          <span><%= t(".categories") %></span>
+        <% end %>
+        <%= link_to getting_started_info_index_path, **navbar_item_attributes(:getting_started) do %>
+          <%= icon_tag(:getting_started, class: "is-small") %>
+          <span><%= t(".getting_started") %></span>
+        <% end %>
+        <%= link_to statistics_info_index_path, **navbar_item_attributes(:statistics) do %>
+          <%= icon_tag(:statistics, class: "is-small") %>
+          <span><%= t(".statistics") %></span>
+        <% end %>
+        <%= link_to learning_info_index_path, **navbar_item_attributes(:learning) do %>
+          <%= icon_tag(:learn, class: "is-small") %>
+          <span><%= t(".learning") %></span>
+        <% end %>
+      </div>
+
+      <div class="navbar-end">
+        <div class="navbar-item">
+          <%= render "shared/dark_mode_toggle" %>
+        </div>
+
+        <% if user_signed_in? %>
+          <% if current_user.admin? %>
+            <%= link_to admin_root_path, **navbar_item_attributes(:admin) do %>
+              <%= icon_tag(:admin, class: "is-small") %>
+              <span><%= t(".admin") %></span>
+            <% end %>
+          <% end %>
+          <%= link_to user_path(current_user), **navbar_item_attributes(:account, title: t("shared.user_profile.account")) do %>
+            <%= icon_tag(:account, class: "is-small") %>
+            <span><%= current_user.display_name %></span>
+          <% end %>
+          <div class="navbar-item">
+            <%= action_button(:log_out, t(".sign_out"), destroy_user_session_path, size: :sm, color: "is-light", method: :delete) %>
+          </div>
+        <% else %>
+          <div class="navbar-item">
+            <div class="buttons">
+              <% if SiteSetting.allow_signups? %>
+                <%= action_button(:account, t(".sign_up"), new_user_registration_path, size: :sm, color: "is-light") %>
+              <% end %>
+              <%= action_button(:log_in, t(".sign_in"), new_user_session_path, size: :sm, color: "is-dark") %>
+            </div>
+          </div>
+        <% end %>
+      </div>
+    </div>
+  </div>
+</nav>

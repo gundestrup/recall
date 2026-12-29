@@ -1,0 +1,5 @@
+<% if pagy && pagy.pages > 1 %>
+  <div class="is-flex is-justify-content-center mt-5">
+    <%== pagy.series_nav(:bulma, classes: "pagination is-small") %>
+  </div>
+<% end %>

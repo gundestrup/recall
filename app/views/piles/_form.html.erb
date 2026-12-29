@@ -1,21 +1,42 @@
-<%= error_messages_for 'piles' %>
+<%= form_with model: [category, pile], local: true, class: "box" do |form| %>
+  <% if pile.errors.any? %>
+    <div class="notification is-danger is-light">
+      <h2 class="title is-5"><%= t(".errors_heading", count: pile.errors.count) %></h2>
+      <ul>
+        <% pile.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
 
-<!--[form:pile]-->
-<p><label for="pile_name">Name</label><br/>
-<%= text_field 'piles', 'name'  %></p>
+  <div class="field">
+    <%= form.label :name, t(".name"), class: "label" %>
+    <div class="control">
+      <%= form.text_field :name, class: "input", required: true, maxlength: 100 %>
+    </div>
+  </div>
 
-<!--<p><label for="pile_user_id">Author</label><br/>-->
-<!--<%= select("piles", "user_id", User.find(:all).collect {|c| [c.name, c.id] }) %></p>-->
+  <div class="field">
+    <%= form.label :description, t(".description"), class: "label" %>
+    <div class="control">
+      <%= form.text_area :description, class: "textarea", rows: 5 %>
+    </div>
+  </div>
 
-<p><label for="pile_user_id">Author</label><br/>
-<%= current_user.name %></p>
+  <div class="field">
+    <label class="checkbox">
+      <%= form.check_box :published %>
+      <%= t(".published") %>
+    </label>
+  </div>
 
-<p><label for="pile_category_id">Category</label><br/>
-<% if controller.action_name != "edit" %>
-<%= session[:cat].name %>
+  <div class="field is-grouped">
+    <div class="control">
+      <%= submit_button(:save, pile.persisted? ? t(".update") : t(".create"), color: "is-primary") %>
+    </div>
+    <div class="control">
+      <%= action_button(:cancel, t("actions.cancel"), category_path(category), color: "is-light") %>
+    </div>
+  </div>
 <% end %>
-<% if controller.action_name == "edit" %>
-<%= select("piles", "category_id", Category.find(:all).collect {|c| [c.name, c.id] }) %>
-<% end %>
-</p>
-<!--[eoform:pile]-->

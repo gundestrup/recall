@@ -1,0 +1,88 @@
+<%
+  # Server settings come from .env.local beside this app (ignored by git, listed
+  # in .env.example). Without SERVER, the .invalid placeholder deploys nowhere.
+  require "dotenv"
+  require "json"
+  settings = Dotenv.parse(".env.local")
+  setting = ->(key, fallback = "") { settings[key].to_s.strip.then { |value| value.empty? ? fallback : value } }
+  service = setting.("SERVICE", "recall")
+  host = setting.("APP_HOST", "recall.invalid")
+  extra_hosts = setting.("ALLOWED_HOSTS").split(",").map(&:strip).reject(&:empty?)
+  optional = %w[CONTACT_EMAIL TURNSTILE_SITE_KEY DEFAULT_FROM_EMAIL SMTP_ADDRESS SMTP_PORT SMTP_DOMAIN SMTP_USERNAME RAILS_LOG_LEVEL RAILS_MAX_THREADS].reject { |key| setting.(key).empty? }
+%>
+service: <%= service %>
+image: <%= service %>
+
+# One server: SQLite cannot be shared. Solid Queue runs inside Puma.
+servers:
+  web:
+    hosts:
+      - <%= setting.("SERVER", "recall-server.invalid") %>
+
+# kamal-proxy switches to a new version only after its /up answers 200.
+proxy:
+  hosts: <%= [ host, *extra_hosts ].to_json %>
+  app_port: 3000
+  # Shared by every app on the server, so keep `run` identical in all of them.
+  run:
+    http_port: <%= setting.("KAMAL_HTTP_PORT", "9898") %>
+    https_port: <%= setting.("KAMAL_HTTPS_PORT", "9899") %>
+
+# Show the backup (.kamal/hooks/pre-deploy) in the deploy output.
+hooks_output:
+  pre-deploy: :verbose
+
+# A registry Kamal runs on this machine. The server pulls through an SSH tunnel.
+registry:
+  server: localhost:5555
+
+env:
+  secret:
+    - SECRET_KEY_BASE
+<% unless setting.("SMTP_PASSWORD").empty? %>
+    - SMTP_PASSWORD
+<% end %>
+<% unless setting.("TURNSTILE_SECRET_KEY").empty? %>
+    - TURNSTILE_SECRET_KEY
+<% end %>
+<% unless setting.("HEALTH_CHECK_API_KEY").empty? %>
+    - HEALTH_CHECK_API_KEY
+<% end %>
+  clear:
+    FORCE_SSL: <%= setting.("FORCE_SSL", "true").to_json %>
+    APP_HOST: <%= host.to_json %>
+    ALLOWED_HOSTS: <%= extra_hosts.join(",").to_json %>
+    RAILS_LOG_TO_STDOUT: "true"
+    RUBY_YJIT_ENABLE: <%= setting.("RUBY_YJIT_ENABLE", "1").to_json %>
+<% optional.each do |key| %>
+    <%= key %>: <%= setting.(key).to_json %>
+<% end %>
+
+logging:
+  driver: json-file
+  options:
+    max-size: "50m"
+    max-file: "3"
+
+# The databases, uploads and pre-deploy backups.
+volumes:
+  - "<%= service %>_storage:/rails/storage"
+
+# Keep the CSS and JavaScript of both versions available during a deploy.
+asset_path: /rails/public/assets
+
+builder:
+  arch: amd64
+  args:
+    RUBY_VERSION: <%= File.read(".ruby-version").strip %>
+
+# Only the dedicated deploy key. Its passphrase comes from ssh-agent.
+ssh:
+  user: <%= setting.("SERVER_USER", "deploy") %>
+  keys_only: true
+  keys: [ "<%= setting.("KAMAL_SSH_KEY", "~/.ssh/id_ed25519") %>" ]
+
+aliases:
+  console: app exec --interactive --reuse "bin/rails console"
+  shell: app exec --interactive --reuse "bash"
+  logs: app logs -f

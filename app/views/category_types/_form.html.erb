@@ -1,0 +1,17 @@
+<div class="field">
+  <%= form.label :name, class: "label" %>
+  <div class="control">
+    <%= form.text_field :name, class: "input", autofocus: true, required: true, maxlength: 100,
+                        placeholder: t(".name_placeholder") %>
+  </div>
+  <% if category_type.errors[:name].any? %>
+    <p class="help is-danger"><%= category_type.errors[:name].first %></p>
+  <% end %>
+</div>
+
+<div class="field">
+  <label class="checkbox">
+    <%= form.check_box :published %>
+    <%= t(".published") %>
+  </label>
+</div>

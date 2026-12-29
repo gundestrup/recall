@@ -1,22 +1,30 @@
-# Settings specified here will take precedence over those in config/environment.rb
+# frozen_string_literal: true
 
-# The test environment is used exclusively to run your application's
-# test suite.  You never need to work with it otherwise.  Remember that
-# your test database is "scratch space" for the test suite and is wiped
-# and recreated between test runs.  Don't rely on the data there!
-config.cache_classes = true
+Rails.application.configure do
+  config.enable_reloading = false
+  config.eager_load = ENV["CI"].present?
+  config.public_file_server.enabled = true
+  config.consider_all_requests_local = true
 
-# Log error messages when you accidentally call methods on nil.
-config.whiny_nils = true
+  config.action_controller.perform_caching = true
+  config.cache_store = :null_store
 
-# Show full error reports and disable caching
-config.action_controller.consider_all_requests_local = true
-config.action_controller.perform_caching             = false
+  # The null cache store cannot count requests, so throttling is off unless a test turns it on with this store.
+  config.x.rate_limiting = false
+  config.x.rate_limit_store = ActiveSupport::Cache::MemoryStore.new
 
-# Disable request forgery protection in test environment
-config.action_controller.allow_forgery_protection    = false
+  config.action_dispatch.show_exceptions = :rescuable
+  config.action_controller.allow_forgery_protection = false
 
-# Tell ActionMailer not to deliver emails to the real world.
-# The :test delivery method accumulates sent emails in the
-# ActionMailer::Base.deliveries array.
-config.action_mailer.delivery_method = :test
+  config.active_storage.service = :test
+
+  config.action_mailer.perform_caching = false
+  config.action_mailer.delivery_method = :test
+  config.action_mailer.default_url_options = { host: "www.example.com" }
+
+  config.active_support.deprecation = :stderr
+  config.action_controller.raise_on_missing_callback_actions = true
+
+  # A missing text is an error, so that a test finds it. Otherwise the page shows a guess made from the key.
+  config.i18n.raise_on_missing_translations = true
+end

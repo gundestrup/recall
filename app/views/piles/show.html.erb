@@ -1,65 +1,113 @@
-<script type="text/javascript">
-                document.observe('keydown', function(k) {
-                        if (k.keyCode != 38) return;
-                        //pressing up
-                        window.location='/category/show/<%=@pile.category.id %>'
-                });
-                document.observe('keydown', function(k) {
-                        if (k.keyCode != 40) return;
-                        //pressing down
-                        window.location='/pile/learn/<%=@pile.id %>'
-                });
+<% content_for :title, "#{@pile.name} - ReCALL" %>
+<%= realtime_streams(@pile) %>
 
-        </script>
-<big><big><big><big><%= @pile.name %></big></big></big></big>
-<%= link_to '<img src="/images/buttons/Learn_icon.png" width="100" height="36" alt="Learn" class="img" />', :action => 'learn', :id => @pile %>
-<% if logged_in? %>
-    <%if allowed(@pile) %>
-        <%= link_to '<img src="/images/icons/edit.png" width="20" height="20" alt="Edit" class="img" />', :action => 'edit', :id => @pile %>
-        <%= link_to '<img src="/images/icons/editdelete.png" width="20" height="20" alt="Destroy" class="img" />', { :controller =>'piles', :action => 'destroy', :id => @pile.id }, :confirm => 'Are you sure?', :method => :post %>
-    <% end %>
-<% end %>
-<br />
-Author: <%= @pile.user.name  %>
-<span class="infobox">
-  Shortcuts:<br/>
-  Press "Up", gets you back to the category<br/>
-  Press "Down", starts learn<br/>
-  <br/>
-  During learning:<br/>
-  Press: "Up", gets you back to the pile<br/>
-  Press: "Down", to see the anwser<br/>
-  Press: "Right", to see next card<br/>
-  Press: "Left", to see previours card<br/>
-</span>
-<br />
-<% if logged_in? %>
-    	<% if allowed(@pile) %>
-        <%= show_box_for @pile.id, :link_name=> '<img src="/images/icons/edit_add.png" width="35" height="35" class="img" />' %>
-		                    <% detail_box_for @pile.id do %>
-		                    <%= hide_box_for @pile.id, :link_name=> 'Close' %> 
-							 | <%= link_to 'Add advanced cards', :controller =>'cards', :action => 'new' %>
-		            <% form_remote_tag(:url => {:action => :create_card},
-		                              :update => 'cards',
-									  :complete => visual_effect(:highlight, "cards")
-		                              #:html => {:id => 'card_form'}
-		                              ) do  %>
-									<%= error_messages_for :card %>					
-									<%= flash[:status] %>
-		            <table>
-							<tr>
-		                        <th>Front</th><th>Back<th/>
-		                    </tr>
-		                    <tr>
-		                        <td><%= text_area :card, :front, :rows=> "15", :cols=> "30" %></td>
-								<td><%= text_area :card, :back, :rows=> "15", :cols=> "30" %></td>
-		                    </tr>
-							<%= hidden_field :card, :pile_id, :value => @pile.id %>
+<div id="pile-show-<%= @pile.id %>">
+  <nav class="breadcrumb" aria-label="breadcrumbs">
+    <ul>
+      <li><%= link_to t("navigation.categories"), categories_path %></li>
+      <li><%= link_to @category.name, category_path(@category) %></li>
+      <li class="is-active"><a aria-current="page"><%= @pile.name %></a></li>
+    </ul>
+  </nav>
 
-		            </table>
-		            <%= submit_tag 'Add' %>
-		        <% end %>
-		    <% end %>
-    <% end %>
-<% end %>
-<%= render :partial => 'cards' %>
+  <div class="level mb-4"
+       data-controller="keyboard-navigation"
+       data-action="keydown@document->keyboard-navigation#handleKeydown"
+       data-keyboard-navigation-up-url-value="<%= category_path(@category) %>"
+       data-keyboard-navigation-down-url-value="<%= learn_category_pile_path(@category, @pile) %>">
+    <div class="level-left">
+      <div>
+        <h1 class="title is-2 is-flex is-align-items-center">
+          <%= icon_tag(:pile, class: "is-small has-text-info mr-2") %>
+          <span><%= @pile.name %></span>
+        </h1>
+        <p class="subtitle is-flex is-align-items-center is-flex-wrap-wrap">
+          <%= icon_tag(:account, class: "is-small has-text-info mr-1") %>
+          <span class="mr-3">
+            <% if @pile.user %>
+              <%= link_to t(".by", author: @pile.user.display_name), user_path(@pile.user) %>
+            <% else %>
+              <%= t(".by", author: @pile.user&.display_name) %>
+            <% end %>
+          </span>
+          <%= icon_tag(:cards, class: "is-small has-text-info mr-1") %>
+          <span class="mr-3"><%= t("counts.cards", count: @pile.cards_count) %></span>
+          <%= icon_tag(:learn, class: "is-small has-text-info mr-1") %>
+          <span><%= t("counts.uses", count: @pile.popularity) %></span>
+        </p>
+      </div>
+    </div>
+    <div class="level-right">
+      <div class="buttons">
+        <%= action_button(:learn, learn_button_text(@pile), learn_category_pile_path(@category, @pile), data: { turbo_prefetch: false }) %>
+        <% if can?(:update, @pile) %>
+          <%= action_button(:edit, t(".edit_pile"), edit_category_pile_path(@category, @pile)) %>
+        <% end %>
+        <% if can?(:destroy, @pile) %>
+          <%= action_button(:delete, t("actions.delete"), category_pile_path(@category, @pile), method: :delete, confirm: t(".delete_confirm", name: @pile.name)) %>
+        <% end %>
+      </div>
+    </div>
+  </div>
+
+  <% if @pile.description.present? %>
+    <div class="content box"><%= simple_format(@pile.description) %></div>
+  <% end %>
+
+  <div class="is-flex is-justify-content-space-between is-align-items-center mb-3">
+    <h2 class="title is-4 is-flex is-align-items-center mb-0">
+      <%= icon_tag(:cards, class: "is-small has-text-info mr-2") %>
+      <span><%= t(".cards") %></span>
+    </h2>
+    <%= render "shared/publish_toggle", resource: @pile, url: toggle_publish_category_pile_path(@category, @pile),
+               can_update: can?(:update, @pile) %>
+  </div>
+
+  <% if can?(:update, @pile) %>
+    <div class="mb-4">
+      <%= render "piles/add_card_section", pile: @pile %>
+    </div>
+  <% end %>
+
+  <%# Both are always here, so that a live update can fill an empty list. The stylesheet shows the right one. %>
+  <div class="card-list">
+    <div class="table-container box">
+      <table class="table is-fullwidth is-striped is-hoverable">
+        <thead>
+          <tr>
+            <th><%= t(".headers.number") %></th>
+            <th><%= t(".headers.head") %></th>
+            <th><%= t(".headers.preview") %></th>
+            <th><%= t(".headers.status") %></th>
+            <% if can?(:update, @pile) %>
+              <th class="has-text-right"><%= t(".headers.actions") %></th>
+            <% end %>
+          </tr>
+        </thead>
+        <tbody id="<%= @pile.cards_list_id %>"
+               <% if can?(:update, @pile) %>
+                 data-controller="card-sort"
+                 data-card-sort-url-value="<%= sort_category_pile_path(@category, @pile) %>"
+                 data-action="dragstart->card-sort#start dragover->card-sort#over drop->card-sort#drop"
+               <% end %>>
+          <% @cards.each do |card| %>
+            <%= render "cards/card_row", card: card, show_actions: can?(:update, @pile),
+                       can_update: can?(:update, card) %>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+    <div class="notification is-info is-light card-list-empty"><%= t(".empty") %></div>
+    <%= render "shared/pagination", pagy: @pagy %>
+  </div>
+
+  <% if can?(:export, @pile) || can?(:import, @pile) %>
+    <div class="box">
+      <h2 class="title is-5 is-flex is-align-items-center">
+        <%= icon_tag(:export, class: "is-small has-text-info mr-2") %>
+        <span><%= t(".import_export") %></span>
+      </h2>
+      <%= render "piles/importexport", pile: @pile %>
+    </div>
+  <% end %>
+</div>

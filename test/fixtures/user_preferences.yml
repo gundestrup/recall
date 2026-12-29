@@ -1,0 +1,28 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+# User two has a preference, user one doesn't (for testing preference creation)
+# == Schema Information
+#
+# Table name: user_preferences
+# Database name: primary
+#
+#  id                :integer          not null, primary key
+#  cards_per_session :integer          default(20), not null
+#  fsrs_weights      :json
+#  created_at        :datetime         not null
+#  updated_at        :datetime         not null
+#  user_id           :integer          not null
+#
+# Indexes
+#
+#  index_user_preferences_on_user_id  (user_id) UNIQUE
+#
+# Foreign Keys
+#
+#  user_id  (user_id => users.id)
+#
+two:
+  user: two
+  cards_per_session: 30
+  created_at: <%= Time.current %>
+  updated_at: <%= Time.current %>

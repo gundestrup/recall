@@ -1,0 +1,335 @@
+# Made-up sample data, safe to publish. See docs/database.md.
+---
+- id: 1
+  head: Capital of Denmark
+  slug: capital-of-denmark
+  note: ''
+  pile_id: 1
+  position: 1
+  published: true
+  created_at: 2026-01-01 12:00:00.000000000 Z
+  updated_at: 2026-01-01 12:00:00.000000000 Z
+- id: 2
+  head: Capital of Norway
+  slug: capital-of-norway
+  note: ''
+  pile_id: 1
+  position: 2
+  published: true
+  created_at: 2026-01-01 12:00:00.000000000 Z
+  updated_at: 2026-01-01 12:00:00.000000000 Z
+- id: 3
+  head: Capital of Sweden
+  slug: capital-of-sweden
+  note: ''
+  pile_id: 1
+  position: 3
+  published: true
+  created_at: 2026-01-01 12:00:00.000000000 Z
+  updated_at: 2026-01-01 12:00:00.000000000 Z
+- id: 4
+  head: Capital of Finland
+  slug: capital-of-finland
+  note: ''
+  pile_id: 1
+  position: 4
+  published: true
+  created_at: 2026-01-01 12:00:00.000000000 Z
+  updated_at: 2026-01-01 12:00:00.000000000 Z
+- id: 5
+  head: Capital of Iceland
+  slug: capital-of-iceland
+  note: ''
+  pile_id: 1
+  position: 5
+  published: true
+  created_at: 2026-01-01 12:00:00.000000000 Z
+  updated_at: 2026-01-01 12:00:00.000000000 Z
+- id: 6
+  head: Capital of Germany
+  slug: capital-of-germany
+  note: ''
+  pile_id: 1
+  position: 6
+  published: true
+  created_at: 2026-01-01 12:00:00.000000000 Z
+  updated_at: 2026-01-01 12:00:00.000000000 Z
+- id: 7
+  head: Capital of France
+  slug: capital-of-france
+  note: ''
+  pile_id: 1
+  position: 7
+  published: true
+  created_at: 2026-01-01 12:00:00.000000000 Z
+  updated_at: 2026-01-01 12:00:00.000000000 Z
+- id: 8
+  head: Capital of Spain
+  slug: capital-of-spain
+  note: ''
+  pile_id: 1
+  position: 8
+  published: true
+  created_at: 2026-01-01 12:00:00.000000000 Z
+  updated_at: 2026-01-01 12:00:00.000000000 Z
+- id: 9
+  head: Capital of Portugal
+  slug: capital-of-portugal
+  note: ''
+  pile_id: 1
+  position: 9
+  published: true
+  created_at: 2026-01-01 12:00:00.000000000 Z
+  updated_at: 2026-01-01 12:00:00.000000000 Z
+- id: 10
+  head: Capital of Italy
+  slug: capital-of-italy
+  note: ''
+  pile_id: 1
+  position: 10
+  published: true
+  created_at: 2026-01-01 12:00:00.000000000 Z
+  updated_at: 2026-01-01 12:00:00.000000000 Z
+- id: 11
+  head: Capital of Greece
+  slug: capital-of-greece
+  note: ''
+  pile_id: 1
+  position: 11
+  published: true
+  created_at: 2026-01-01 12:00:00.000000000 Z
+  updated_at: 2026-01-01 12:00:00.000000000 Z
+- id: 12
+  head: Capital of Poland
+  slug: capital-of-poland
+  note: ''
+  pile_id: 1
+  position: 12
+  published: true
+  created_at: 2026-01-01 12:00:00.000000000 Z
+  updated_at: 2026-01-01 12:00:00.000000000 Z
+- id: 13
+  head: Capital of Austria
+  slug: capital-of-austria
+  note: ''
+  pile_id: 1
+  position: 13
+  published: true
+  created_at: 2026-01-01 12:00:00.000000000 Z
+  updated_at: 2026-01-01 12:00:00.000000000 Z
+- id: 14
+  head: Capital of Hungary
+  slug: capital-of-hungary
+  note: ''
+  pile_id: 1
+  position: 14
+  published: true
+  created_at: 2026-01-01 12:00:00.000000000 Z
+  updated_at: 2026-01-01 12:00:00.000000000 Z
+- id: 15
+  head: Capital of Czechia
+  slug: capital-of-czechia
+  note: ''
+  pile_id: 1
+  position: 15
+  published: true
+  created_at: 2026-01-01 12:00:00.000000000 Z
+  updated_at: 2026-01-01 12:00:00.000000000 Z
+- id: 16
+  head: Capital of Ireland
+  slug: capital-of-ireland
+  note: ''
+  pile_id: 1
+  position: 16
+  published: true
+  created_at: 2026-01-01 12:00:00.000000000 Z
+  updated_at: 2026-01-01 12:00:00.000000000 Z
+- id: 17
+  head: Capital of Belgium
+  slug: capital-of-belgium
+  note: ''
+  pile_id: 1
+  position: 17
+  published: true
+  created_at: 2026-01-01 12:00:00.000000000 Z
+  updated_at: 2026-01-01 12:00:00.000000000 Z
+- id: 18
+  head: Capital of Netherlands
+  slug: capital-of-netherlands
+  note: ''
+  pile_id: 1
+  position: 18
+  published: true
+  created_at: 2026-01-01 12:00:00.000000000 Z
+  updated_at: 2026-01-01 12:00:00.000000000 Z
+- id: 19
+  head: Capital of Estonia
+  slug: capital-of-estonia
+  note: ''
+  pile_id: 1
+  position: 19
+  published: true
+  created_at: 2026-01-01 12:00:00.000000000 Z
+  updated_at: 2026-01-01 12:00:00.000000000 Z
+- id: 20
+  head: Capital of Latvia
+  slug: capital-of-latvia
+  note: ''
+  pile_id: 1
+  position: 20
+  published: true
+  created_at: 2026-01-01 12:00:00.000000000 Z
+  updated_at: 2026-01-01 12:00:00.000000000 Z
+- id: 21
+  head: Capital of Lithuania
+  slug: capital-of-lithuania
+  note: ''
+  pile_id: 1
+  position: 21
+  published: true
+  created_at: 2026-01-01 12:00:00.000000000 Z
+  updated_at: 2026-01-01 12:00:00.000000000 Z
+- id: 22
+  head: Capital of Croatia
+  slug: capital-of-croatia
+  note: ''
+  pile_id: 1
+  position: 22
+  published: true
+  created_at: 2026-01-01 12:00:00.000000000 Z
+  updated_at: 2026-01-01 12:00:00.000000000 Z
+- id: 23
+  head: Largest island
+  slug: largest-island
+  note: ''
+  pile_id: 2
+  position: 1
+  published: true
+  created_at: 2026-01-01 12:00:00.000000000 Z
+  updated_at: 2026-01-01 12:00:00.000000000 Z
+- id: 24
+  head: Baltic island
+  slug: baltic-island
+  note: ''
+  pile_id: 2
+  position: 2
+  published: true
+  created_at: 2026-01-01 12:00:00.000000000 Z
+  updated_at: 2026-01-01 12:00:00.000000000 Z
+- id: 25
+  head: Island in the Kattegat
+  slug: island-in-the-kattegat
+  note: ''
+  pile_id: 2
+  position: 3
+  published: true
+  created_at: 2026-01-01 12:00:00.000000000 Z
+  updated_at: 2026-01-01 12:00:00.000000000 Z
+- id: 26
+  head: Nucleus
+  slug: nucleus
+  note: ''
+  pile_id: 3
+  position: 1
+  published: true
+  created_at: 2026-01-01 12:00:00.000000000 Z
+  updated_at: 2026-01-01 12:00:00.000000000 Z
+- id: 27
+  head: Mitochondrion
+  slug: mitochondrion
+  note: ''
+  pile_id: 3
+  position: 2
+  published: true
+  created_at: 2026-01-01 12:00:00.000000000 Z
+  updated_at: 2026-01-01 12:00:00.000000000 Z
+- id: 28
+  head: Ribosome
+  slug: ribosome
+  note: ''
+  pile_id: 3
+  position: 3
+  published: true
+  created_at: 2026-01-01 12:00:00.000000000 Z
+  updated_at: 2026-01-01 12:00:00.000000000 Z
+- id: 29
+  head: Gold
+  slug: gold
+  note: ''
+  pile_id: 4
+  position: 1
+  published: true
+  created_at: 2026-01-01 12:00:00.000000000 Z
+  updated_at: 2026-01-01 12:00:00.000000000 Z
+- id: 30
+  head: Iron
+  slug: iron
+  note: ''
+  pile_id: 4
+  position: 2
+  published: true
+  created_at: 2026-01-01 12:00:00.000000000 Z
+  updated_at: 2026-01-01 12:00:00.000000000 Z
+- id: 31
+  head: Sodium
+  slug: sodium
+  note: ''
+  pile_id: 4
+  position: 3
+  published: true
+  created_at: 2026-01-01 12:00:00.000000000 Z
+  updated_at: 2026-01-01 12:00:00.000000000 Z
+- id: 32
+  head: Closest planet
+  slug: closest-planet
+  note: ''
+  pile_id: 5
+  position: 1
+  published: true
+  created_at: 2026-01-01 12:00:00.000000000 Z
+  updated_at: 2026-01-01 12:00:00.000000000 Z
+- id: 33
+  head: Largest planet
+  slug: largest-planet
+  note: ''
+  pile_id: 5
+  position: 2
+  published: true
+  created_at: 2026-01-01 12:00:00.000000000 Z
+  updated_at: 2026-01-01 12:00:00.000000000 Z
+- id: 34
+  head: Number of planets
+  slug: number-of-planets
+  note: ''
+  pile_id: 5
+  position: 3
+  published: true
+  created_at: 2026-01-01 12:00:00.000000000 Z
+  updated_at: 2026-01-01 12:00:00.000000000 Z
+- id: 35
+  head: Whole note
+  slug: whole-note
+  note: ''
+  pile_id: 6
+  position: 1
+  published: true
+  created_at: 2026-01-01 12:00:00.000000000 Z
+  updated_at: 2026-01-01 12:00:00.000000000 Z
+- id: 36
+  head: Octave
+  slug: octave
+  note: ''
+  pile_id: 6
+  position: 2
+  published: true
+  created_at: 2026-01-01 12:00:00.000000000 Z
+  updated_at: 2026-01-01 12:00:00.000000000 Z
+- id: 37
+  head: Draft card
+  slug: draft-card
+  note: ''
+  pile_id: 7
+  position: 1
+  published: false
+  created_at: 2026-01-01 12:00:00.000000000 Z
+  updated_at: 2026-01-01 12:00:00.000000000 Z

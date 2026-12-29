@@ -1,0 +1,41 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+# == Schema Information
+#
+# Table name: user_roles
+# Database name: primary
+#
+#  id         :integer          not null, primary key
+#  created_at :datetime         not null
+#  updated_at :datetime         not null
+#  role_id    :integer          not null
+#  user_id    :integer          not null
+#
+# Indexes
+#
+#  index_user_roles_on_role_id              (role_id)
+#  index_user_roles_on_user_id              (user_id)
+#  index_user_roles_on_user_id_and_role_id  (user_id,role_id) UNIQUE
+#
+# Foreign Keys
+#
+#  role_id  (role_id => roles.id)
+#  user_id  (user_id => users.id)
+#
+admin_user_role:
+  user: one
+  role: admin
+  created_at: <%= Time.current %>
+  updated_at: <%= Time.current %>
+
+regular_user_role:
+  user: two
+  role: user
+  created_at: <%= Time.current %>
+  updated_at: <%= Time.current %>
+
+other_user_role:
+  user: three
+  role: user
+  created_at: <%= Time.current %>
+  updated_at: <%= Time.current %>

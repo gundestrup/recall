@@ -1,98 +1,104 @@
-<table class="box">
-    <tr>
-        <th colspan="4">Overview</th>
-    </tr>
-    <tr>
-        <td>
-            Categories
-        </td>
-        <td>
-            Piles
-        </td>
-        <td>
-            Cards
-        </td>
-        <td>
-            Users
-        </td>
-    </tr>
-    <tr>
-        <td>
-            <%= @total_categories %>
-        </td>
-        <td>
-           <%= @total_piles %>
-        </td>
-        <td>
-            <%= @total_cards %>
-        </td>
-        <td>
-            <%= @total_users %>
-        </td>
+<% content_for :title, t(".title") %>
 
-    </tr>
-</table>
-<table class="box" align="right">
-    <tr>
-        <td><b>Most popular piles</b></td>
-    </tr>
-    <% for pile in @popular_pile %>
-        <tr>
-            <td>
-                <%= link_to pile.name, :controller => "piles", :action => 'show', :id => pile.id %>(<%= pile.popularity %>)
-                <br/>
-                <small>(<%=  pile.category.name %>)</small>
-            </td>
-        </tr>
-    <% end %>
-</table>
-<table class="box" >
-    <tr>
-        <td>
-            <b>Newest Piles</b>
-        </td>
-    </tr>
-    <% for pile in @latest_pile %>
-        <tr>
-            <td>
-                <%= link_to pile.name, :controller => "piles", :action => 'show', :id => pile.id %>(<%= Card.count(:all, :conditions => ["pile_id = ?", pile.id]) %>)
-                <br/>
-                <small>(<%=  pile.category.name %>)</small>
-            </td>
-        </tr>
-    <% end %>
-</table>
+<h1 class="title is-2">
+  <%= icon_tag(:statistics, class: "has-text-info") %>
+  <span><%= t(".heading") %></span>
+</h1>
 
-<br />
-<table class="box">
-<tr>
-	<td>
-		<b>Updated Cards</b>
-	</td>
-</tr>
-<% for card in @updated_card %>
-<tr>
-    <td><%= link_to card.head, :controller => "cards", :action => 'show', :id => card %>
-    <br/>
-        <small>(<%=  card.pile.category.name %>)</small>
-    </td>
-    <td><small>( <%= link_to card.pile.name, :controller => "piles", :action => "show", :id => card.pile_id %> )</small></td>
-</tr>
-<% end %>
-</table>
-<table class="box">
-    <tr>
-        <td>
-            <b>Newest Cards</b>
-        </td>
-    </tr>
-    <% for card in @latest_card %>
-        <tr>
-            <td><%= link_to card.head, :controller => "cards", :action => 'show', :id => card %>
-            <br/>
-                <small>(<%=  card.pile.category.name %>)</small>
-            </td>
-            <td><small>( <%= link_to card.pile.name, :controller => "piles", :action => "show", :id => card.pile_id %> )</small></td>
-        </tr>
-    <% end %>
-</table>
+<div class="box">
+  <h2 class="title is-4"><%= t(".overview") %></h2>
+  <div class="columns is-multiline has-text-centered">
+    <div class="column">
+      <div class="stat-item">
+        <span class="stat-item-icon has-text-info"><%= lucide_icon(:category, size: :xxl) %></span>
+        <div><p class="heading"><%= t(".categories") %></p><p class="title is-3"><%= @total_categories %></p></div>
+      </div>
+    </div>
+    <div class="column">
+      <div class="stat-item">
+        <span class="stat-item-icon has-text-info"><%= lucide_icon(:pile, size: :xxl) %></span>
+        <div><p class="heading"><%= t(".piles") %></p><p class="title is-3"><%= @total_piles %></p></div>
+      </div>
+    </div>
+    <div class="column">
+      <div class="stat-item">
+        <span class="stat-item-icon has-text-info"><%= lucide_icon(:cards, size: :xxl) %></span>
+        <div><p class="heading"><%= t(".cards") %></p><p class="title is-3"><%= @total_cards %></p></div>
+      </div>
+    </div>
+    <div class="column">
+      <div class="stat-item">
+        <span class="stat-item-icon has-text-info"><%= lucide_icon(:account, size: :xxl) %></span>
+        <div><p class="heading"><%= t(".users") %></p><p class="title is-3"><%= @total_users %></p></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="columns is-multiline">
+  <div class="column is-half">
+    <div class="card">
+      <header class="card-header"><h2 class="card-header-title"><%= icon_tag(:flame, class: "has-text-info") %> <%= t(".most_popular_piles") %></h2></header>
+      <div class="card-content">
+        <% Array(@popular_piles).each do |pile| %>
+          <p><%= icon_tag(:pile, class: "has-text-info") %> <%= link_to pile.name, category_pile_path(pile.category, pile) %> <span class="tag is-light"><%= icon_tag(:learn, class: "is-small") %> <span><%= pile.popularity %></span></span></p>
+        <% end %>
+      </div>
+    </div>
+  </div>
+
+  <div class="column is-half">
+    <div class="card">
+      <header class="card-header"><h2 class="card-header-title"><%= icon_tag(:pile, class: "has-text-info") %> <%= t(".newest_piles") %></h2></header>
+      <div class="card-content">
+        <% Array(@latest_piles).each do |pile| %>
+          <p><%= icon_tag(:pile, class: "has-text-info") %> <%= link_to pile.name, category_pile_path(pile.category, pile) %></p>
+        <% end %>
+      </div>
+    </div>
+  </div>
+
+  <div class="column is-half">
+    <div class="card">
+      <header class="card-header"><h2 class="card-header-title"><%= icon_tag(:cards, class: "has-text-info") %> <%= t(".updated_cards") %></h2></header>
+      <div class="card-content">
+        <% Array(@updated_cards).each do |card| %>
+          <p><%= icon_tag(:cards, class: "has-text-info") %> <%= link_to card.head, category_pile_card_path(card.pile.category, card.pile, card) %></p>
+        <% end %>
+      </div>
+    </div>
+  </div>
+
+  <div class="column is-half">
+    <div class="card">
+      <header class="card-header"><h2 class="card-header-title"><%= icon_tag(:cards, class: "has-text-info") %> <%= t(".newest_cards") %></h2></header>
+      <div class="card-content">
+        <% Array(@latest_cards).each do |card| %>
+          <p><%= icon_tag(:cards, class: "has-text-info") %> <%= link_to card.head, category_pile_card_path(card.pile.category, card.pile, card) %></p>
+        <% end %>
+      </div>
+    </div>
+  </div>
+
+  <div class="column is-half">
+    <div class="card">
+      <header class="card-header"><h2 class="card-header-title"><%= icon_tag(:account, class: "has-text-info") %> <%= t(".top_card_creators") %></h2></header>
+      <div class="card-content">
+        <% Array(@top_card_creators).each do |entry| %>
+          <p><%= icon_tag(:account, class: "has-text-info") %> <%= entry[:user].display_name %> <span class="tag is-light"><%= icon_tag(:cards, class: "is-small") %> <span><%= t("counts.cards", count: entry[:cards_count]) %></span></span></p>
+        <% end %>
+      </div>
+    </div>
+  </div>
+
+  <div class="column is-half">
+    <div class="card">
+      <header class="card-header"><h2 class="card-header-title"><%= icon_tag(:account, class: "has-text-info") %> <%= t(".top_pile_creators") %></h2></header>
+      <div class="card-content">
+        <% Array(@top_pile_creators).each do |entry| %>
+          <p><%= icon_tag(:account, class: "has-text-info") %> <%= entry[:user].display_name %> <span class="tag is-light"><%= icon_tag(:learn, class: "is-small") %> <span><%= t(".popularity", count: entry[:total_popularity]) %></span></span></p>
+        <% end %>
+      </div>
+    </div>
+  </div>
+</div>

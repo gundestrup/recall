@@ -1,0 +1,36 @@
+
+<%# Counters and popularity change without touching updated_at, so they are part of the key. %>
+<% cache [ "pile-row", pile, pile.cards_count, pile.popularity, pile.user&.display_name, pile.user&.to_param, pile.category&.to_param, local_assigns.fetch(:can_update, false), I18n.locale, url_options[:locale] ] do %>
+  <tr id="<%= dom_id(pile) %>">
+    <td>
+      <div class="is-flex is-align-items-center">
+        <%= icon_tag(:pile, class: "is-small has-text-info mr-2") %>
+        <%= link_to pile.name, category_pile_path(pile.category, pile), class: "has-text-weight-semibold" %>
+      </div>
+    </td>
+    <td>
+      <div class="is-flex is-align-items-center">
+        <%= icon_tag(:account, class: "is-small has-text-info mr-2") %>
+        <span><%= link_to(pile.user.display_name, user_path(pile.user)) if pile.user %></span>
+      </div>
+    </td>
+    <td>
+      <span class="tag is-light count-tag" title="<%= t("counts.cards", count: pile.cards_count) %>">
+        <%= icon_tag(:cards, class: "is-small") %>
+        <span><%= t("counts.cards", count: pile.cards_count) %></span>
+      </span>
+    </td>
+    <td>
+      <span class="is-flex is-align-items-center" title="<%= t("counts.uses", count: pile.popularity) %>">
+        <%= icon_tag(:learn, class: "is-small has-text-info mr-2") %>
+        <span><%= pile.popularity %></span>
+      </span>
+    </td>
+    <td>
+      <% if pile.category %>
+        <%= render "shared/publish_toggle", resource: pile, url: toggle_publish_category_pile_path(pile.category, pile),
+                   can_update: local_assigns.fetch(:can_update, false) %>
+      <% end %>
+    </td>
+  </tr>
+<% end %>

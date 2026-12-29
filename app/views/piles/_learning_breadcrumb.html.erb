@@ -1,0 +1,9 @@
+<%# locals: (pile:, category:) -%>
+<nav class="breadcrumb" aria-label="breadcrumbs">
+  <ul>
+    <li><%= link_to t("navigation.categories"), categories_path %></li>
+    <li><%= link_to category.name, category_path(category) %></li>
+    <li><%= link_to pile.name, category_pile_path(category, pile) %></li>
+    <li class="is-active"><a aria-current="page"><%= t(".learn") %></a></li>
+  </ul>
+</nav>

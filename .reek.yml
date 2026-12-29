@@ -1,0 +1,96 @@
+# Reek configuration for code smell detection
+# https://github.com/troessner/reek
+
+detectors:
+  # Rails-specific: Allow control parameters in controllers
+  ControlParameter:
+    enabled: false
+  
+  # Rails-specific: Allow instance variables in controllers (Rails MVC pattern)
+  InstanceVariableAssumption:
+    enabled: false
+  
+  # Rails-specific: Allow manual dispatch in helpers
+  ManualDispatch:
+    enabled: false
+    
+  # Rails-specific: Allow utility functions in helpers
+  UtilityFunction:
+    enabled: false
+
+  # Complexity limits - keep enabled with reasonable thresholds
+  LongParameterList:
+    enabled: true
+    max_params: 5
+    overrides:
+      initialize:
+        max_params: 7  # Allow more params in constructors
+    
+  NestedIterators:
+    enabled: true
+    max_allowed_nesting: 2
+    
+  TooManyInstanceVariables:
+    enabled: true
+    max_instance_variables: 10
+    
+  TooManyMethods:
+    enabled: true
+    max_methods: 20
+    exclude:
+      - 'ApplicationController'  # Base controller has many helper methods
+      
+  TooManyStatements:
+    enabled: true
+    max_statements: 15
+    exclude:
+      - 'initialize'  # Setup methods can be longer
+      
+  # Code quality detectors - should be enabled
+  DuplicateMethodCall:
+    enabled: true
+    max_calls: 2
+    allow_calls: []
+    
+  FeatureEnvy:
+    enabled: true
+    
+  DataClump:
+    enabled: true
+    max_copies: 2
+    min_clump_size: 3
+    
+  UncommunicativeVariableName:
+    enabled: true
+    reject:
+      - '/^[a-z]$/'
+      - '/[0-9]$/'
+      - '/[A-Z]/'
+    accept:
+      - _
+      
+  # Documentation
+  IrresponsibleModule:
+    enabled: false  # Can enable if you want to enforce documentation
+    
+  # Naming
+  UncommunicativeMethodName:
+    enabled: true
+    reject:
+      - '/^[a-z]$/'
+      - '/[0-9]$/'
+    accept: []
+    
+  # Boolean checks
+  BooleanParameter:
+    enabled: true
+    exclude:
+      - 'initialize'  # Allow boolean params in constructors
+
+exclude_paths:
+  - db/migrate
+  - db/schema.rb
+  - config/
+  - bin/
+  - vendor/
+  - node_modules/

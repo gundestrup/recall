@@ -1,0 +1,335 @@
+@use "bulma";
+
+:root {
+  color-scheme: light dark;
+  --bulma-family-primary: "Avenir Next", "Segoe UI", sans-serif;
+  --bulma-family-secondary: "Avenir Next", "Segoe UI", sans-serif;
+}
+
+html {
+  min-height: 100%;
+}
+
+html[data-theme="light"] {
+  color-scheme: light;
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+// The dark mode button shows the icon of the theme it switches to.
+html[data-theme="dark"] .theme-icon-light,
+html:not([data-theme="dark"]) .theme-icon-dark {
+  display: none;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bulma-background);
+  background-image: radial-gradient(
+    circle at 1px 1px,
+    color-mix(in srgb, var(--bulma-primary) 10%, transparent) 1px,
+    transparent 0
+  );
+  background-size: 28px 28px;
+  font-family: var(--bulma-family-primary);
+}
+
+.app-main {
+  flex: 1 0 auto;
+}
+
+.app-footer {
+  flex-shrink: 0;
+}
+
+.icon {
+  width: 1em;
+  height: 1em;
+}
+
+.icon svg {
+  width: 1em;
+  height: 1em;
+}
+
+.lucide-icon.icon-size-xs {
+  width: 0.75em;
+  height: 0.75em;
+}
+
+.lucide-icon.icon-size-sm {
+  width: 0.875em;
+  height: 0.875em;
+}
+
+.lucide-icon.icon-size-md {
+  width: 1em;
+  height: 1em;
+}
+
+.lucide-icon.icon-size-lg {
+  width: 1.5em;
+  height: 1.5em;
+}
+
+.lucide-icon.icon-size-xl {
+  width: 2em;
+  height: 2em;
+}
+
+.lucide-icon.icon-size-xxl {
+  width: 3em;
+  height: 3em;
+}
+
+// A button already scales its text, so small icons keep the text size and large ones stop at Bulma's 1.5em container.
+.button .lucide-icon:is(.icon-size-xs, .icon-size-sm) {
+  width: 1em;
+  height: 1em;
+}
+
+.button .lucide-icon:is(.icon-size-xl, .icon-size-xxl) {
+  width: 1.5em;
+  height: 1.5em;
+}
+
+.flash-messages {
+  position: fixed;
+  top: 4.5rem;
+  right: 1rem;
+  z-index: 40;
+  width: min(28rem, calc(100vw - 2rem));
+}
+
+.flash-messages .notification {
+  transition: opacity 200ms ease, transform 200ms ease;
+}
+
+.flash-messages .notification.is-fading {
+  opacity: 0;
+  transform: translateY(-0.25rem);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flash-messages .notification {
+    transition: none;
+  }
+}
+
+.card-content trix-editor,
+trix-editor {
+  min-height: 10rem;
+  background: var(--bulma-scheme-main);
+  color: var(--bulma-text-strong);
+  border-color: var(--bulma-border);
+  border-radius: var(--bulma-radius);
+}
+
+// Without wrapping, the buttons push the second editor out of the card form.
+trix-toolbar .trix-button-row {
+  flex-wrap: wrap;
+}
+
+// Cards need only simple formatting.
+trix-toolbar .trix-button:is(
+  [data-trix-attribute="quote"],
+  [data-trix-attribute="code"],
+  [data-trix-attribute="href"],
+  [data-trix-attribute="strike"],
+  [data-trix-action="increaseNestingLevel"],
+  [data-trix-action="decreaseNestingLevel"]
+) {
+  display: none;
+}
+
+trix-toolbar .trix-button-group,
+trix-toolbar .trix-button,
+trix-toolbar .trix-button:not(:first-child) {
+  border-color: var(--bulma-border);
+}
+
+trix-toolbar .trix-button {
+  color: var(--bulma-text);
+}
+
+trix-toolbar .trix-button.trix-active {
+  background: var(--bulma-primary);
+  color: var(--bulma-primary-invert);
+}
+
+html[data-theme="dark"] trix-toolbar .trix-button--icon::before {
+  filter: invert(1);
+}
+
+.trix-content {
+  overflow-wrap: break-word;
+}
+
+// Not "display: none", which the programs that this field is meant for look out for.
+.leave-empty {
+  position: absolute;
+  left: -100vw;
+}
+
+.card-list:not(:has(tbody tr)) .table-container,
+.card-list:has(tbody tr) .card-list-empty {
+  display: none;
+}
+
+.learning-card {
+  min-height: 18rem;
+}
+
+.browse-category-grid {
+  grid-template-rows: none;
+  grid-auto-rows: 1fr;
+}
+
+.browse-category-grid > .cell {
+  display: flex;
+}
+
+.browse-category-card {
+  width: 100%;
+  margin-bottom: 0;
+  gap: 0.75rem;
+}
+
+.stat-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.stat-item-icon {
+  display: inline-flex;
+}
+
+.getting-started-screenshot {
+  display: block;
+  max-width: 42rem;
+  margin-top: 0.5rem;
+  border: 1px solid var(--bulma-border);
+  border-radius: 6px;
+}
+
+.browse-category-card .tag {
+  flex-shrink: 0;
+}
+
+.count-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.tag .icon {
+  width: 1em;
+  height: 1em;
+}
+
+.log-viewer {
+  max-height: 40rem;
+  overflow: auto;
+  padding: 1rem;
+  border-radius: var(--bulma-radius);
+  background: var(--bulma-scheme-main-bis);
+  font-family: var(--bulma-family-code);
+  font-size: var(--bulma-size-small);
+}
+
+.log-line {
+  display: block;
+  padding: 0.15rem 0;
+  border-bottom: 1px solid var(--bulma-border-weak);
+  overflow-wrap: anywhere;
+}
+
+.log-timestamp {
+  margin-right: 0.75rem;
+  color: var(--bulma-text-weak);
+}
+
+.log-line.error {
+  color: var(--bulma-danger);
+}
+
+.log-line.warning {
+  color: var(--bulma-warning);
+}
+
+.log-line.success {
+  color: var(--bulma-success);
+}
+
+.sortable-ghost {
+  opacity: 0.45;
+}
+
+// Placed by tooltip_controller.js. The resets undo the browser's own popover style.
+.tooltip {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  border: 0;
+  max-width: min(20rem, calc(100vw - 1rem));
+  padding: 0.25rem 0.5rem;
+  border-radius: var(--bulma-radius-small);
+  background: var(--bulma-text-strong);
+  color: var(--bulma-scheme-main);
+  font-size: var(--bulma-size-small);
+  overflow-wrap: anywhere;
+}
+
+// button_to wraps its button in a form. Without a box of its own, the button lines up with the links beside it.
+form.button_to {
+  display: contents;
+
+  // Looks like the links beside it in a card footer.
+  .card-footer-item {
+    border: 0;
+    background: none;
+    font: inherit;
+    cursor: pointer;
+  }
+}
+
+.navbar-item .buttons {
+  align-items: center;
+}
+
+.navbar-item.is-active {
+  background-color: color-mix(in srgb, currentColor 18%, transparent);
+  box-shadow: inset 0 -0.1875rem 0 currentColor;
+  font-weight: var(--bulma-weight-semibold);
+}
+
+// Language switch (footer dropdown)
+.language-flag {
+  border-radius: 2px;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.2);
+  object-fit: cover;
+}
+
+.language-switch-button .icon + span,
+.language-option .icon + span {
+  margin-left: 0.25rem;
+}
+
+.app-footer .dropdown-menu {
+  z-index: 40;
+}
+
+@media print {
+  .navbar,
+  .app-footer,
+  .flash-messages,
+  .no-print {
+    display: none !important;
+  }
+}

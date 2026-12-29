@@ -1,0 +1,27 @@
+#!/bin/bash
+# Back up the production database to storage/backups and keep the newest 14.
+# Safe while the app runs. Used by .kamal/hooks/pre-deploy.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+database="${DATABASE_PATH:-storage/recall_production.sqlite3}"
+keep=14
+
+if [ ! -s "$database" ]; then
+  echo "No database yet, nothing to back up"
+  exit 0
+fi
+
+mkdir -p storage/backups
+backup="storage/backups/pre-deploy-$(date +%Y%m%d-%H%M%S).sqlite3"
+sqlite3 "$database" ".timeout 5000" ".backup '$backup'"
+
+result=$(sqlite3 "$backup" "PRAGMA quick_check")
+if [ "$result" != "ok" ]; then
+  rm -f "$backup"
+  echo "The backup is damaged: $result" >&2
+  exit 1
+fi
+
+echo "Backed up to $backup"
+find storage/backups -name 'pre-deploy-*.sqlite3' | sort -r | tail -n "+$((keep + 1))" | xargs -r rm -f --

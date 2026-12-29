@@ -1,0 +1,521 @@
+# Made-up sample data, safe to publish. See docs/database.md.
+---
+- id: 1
+  name: front
+  body: "<div>What is the capital of Denmark?</div>"
+  record_type: Card
+  record_id: 1
+  created_at: 2026-01-01 12:00:00.000000000 Z
+  updated_at: 2026-01-01 12:00:00.000000000 Z
+- id: 2
+  name: back
+  body: "<div>Copenhagen</div>"
+  record_type: Card
+  record_id: 1
+  created_at: 2026-01-01 12:00:00.000000000 Z
+  updated_at: 2026-01-01 12:00:00.000000000 Z
+- id: 3
+  name: front
+  body: "<div>What is the capital of Norway?</div>"
+  record_type: Card
+  record_id: 2
+  created_at: 2026-01-01 12:00:00.000000000 Z
+  updated_at: 2026-01-01 12:00:00.000000000 Z
+- id: 4
+  name: back
+  body: "<div>Oslo</div>"
+  record_type: Card
+  record_id: 2
+  created_at: 2026-01-01 12:00:00.000000000 Z
+  updated_at: 2026-01-01 12:00:00.000000000 Z
+- id: 5
+  name: front
+  body: "<div>What is the capital of Sweden?</div>"
+  record_type: Card
+  record_id: 3
+  created_at: 2026-01-01 12:00:00.000000000 Z
+  updated_at: 2026-01-01 12:00:00.000000000 Z
+- id: 6
+  name: back
+  body: "<div>Stockholm</div>"
+  record_type: Card
+  record_id: 3
+  created_at: 2026-01-01 12:00:00.000000000 Z
+  updated_at: 2026-01-01 12:00:00.000000000 Z
+- id: 7
+  name: front
+  body: "<div>What is the capital of Finland?</div>"
+  record_type: Card
+  record_id: 4
+  created_at: 2026-01-01 12:00:00.000000000 Z
+  updated_at: 2026-01-01 12:00:00.000000000 Z
+- id: 8
+  name: back
+  body: "<div>Helsinki</div>"
+  record_type: Card
+  record_id: 4
+  created_at: 2026-01-01 12:00:00.000000000 Z
+  updated_at: 2026-01-01 12:00:00.000000000 Z
+- id: 9
+  name: front
+  body: "<div>What is the capital of Iceland?</div>"
+  record_type: Card
+  record_id: 5
+  created_at: 2026-01-01 12:00:00.000000000 Z
+  updated_at: 2026-01-01 12:00:00.000000000 Z
+- id: 10
+  name: back
+  body: "<div>Reykjavik</div>"
+  record_type: Card
+  record_id: 5
+  created_at: 2026-01-01 12:00:00.000000000 Z
+  updated_at: 2026-01-01 12:00:00.000000000 Z
+- id: 11
+  name: front
+  body: "<div>What is the capital of Germany?</div>"
+  record_type: Card
+  record_id: 6
+  created_at: 2026-01-01 12:00:00.000000000 Z
+  updated_at: 2026-01-01 12:00:00.000000000 Z
+- id: 12
+  name: back
+  body: "<div>Berlin</div>"
+  record_type: Card
+  record_id: 6
+  created_at: 2026-01-01 12:00:00.000000000 Z
+  updated_at: 2026-01-01 12:00:00.000000000 Z
+- id: 13
+  name: front
+  body: "<div>What is the capital of France?</div>"
+  record_type: Card
+  record_id: 7
+  created_at: 2026-01-01 12:00:00.000000000 Z
+  updated_at: 2026-01-01 12:00:00.000000000 Z
+- id: 14
+  name: back
+  body: "<div>Paris</div>"
+  record_type: Card
+  record_id: 7
+  created_at: 2026-01-01 12:00:00.000000000 Z
+  updated_at: 2026-01-01 12:00:00.000000000 Z
+- id: 15
+  name: front
+  body: "<div>What is the capital of Spain?</div>"
+  record_type: Card
+  record_id: 8
+  created_at: 2026-01-01 12:00:00.000000000 Z
+  updated_at: 2026-01-01 12:00:00.000000000 Z
+- id: 16
+  name: back
+  body: "<div>Madrid</div>"
+  record_type: Card
+  record_id: 8
+  created_at: 2026-01-01 12:00:00.000000000 Z
+  updated_at: 2026-01-01 12:00:00.000000000 Z
+- id: 17
+  name: front
+  body: "<div>What is the capital of Portugal?</div>"
+  record_type: Card
+  record_id: 9
+  created_at: 2026-01-01 12:00:00.000000000 Z
+  updated_at: 2026-01-01 12:00:00.000000000 Z
+- id: 18
+  name: back
+  body: "<div>Lisbon</div>"
+  record_type: Card
+  record_id: 9
+  created_at: 2026-01-01 12:00:00.000000000 Z
+  updated_at: 2026-01-01 12:00:00.000000000 Z
+- id: 19
+  name: front
+  body: "<div>What is the capital of Italy?</div>"
+  record_type: Card
+  record_id: 10
+  created_at: 2026-01-01 12:00:00.000000000 Z
+  updated_at: 2026-01-01 12:00:00.000000000 Z
+- id: 20
+  name: back
+  body: "<div>Rome</div>"
+  record_type: Card
+  record_id: 10
+  created_at: 2026-01-01 12:00:00.000000000 Z
+  updated_at: 2026-01-01 12:00:00.000000000 Z
+- id: 21
+  name: front
+  body: "<div>What is the capital of Greece?</div>"
+  record_type: Card
+  record_id: 11
+  created_at: 2026-01-01 12:00:00.000000000 Z
+  updated_at: 2026-01-01 12:00:00.000000000 Z
+- id: 22
+  name: back
+  body: "<div>Athens</div>"
+  record_type: Card
+  record_id: 11
+  created_at: 2026-01-01 12:00:00.000000000 Z
+  updated_at: 2026-01-01 12:00:00.000000000 Z
+- id: 23
+  name: front
+  body: "<div>What is the capital of Poland?</div>"
+  record_type: Card
+  record_id: 12
+  created_at: 2026-01-01 12:00:00.000000000 Z
+  updated_at: 2026-01-01 12:00:00.000000000 Z
+- id: 24
+  name: back
+  body: "<div>Warsaw</div>"
+  record_type: Card
+  record_id: 12
+  created_at: 2026-01-01 12:00:00.000000000 Z
+  updated_at: 2026-01-01 12:00:00.000000000 Z
+- id: 25
+  name: front
+  body: "<div>What is the capital of Austria?</div>"
+  record_type: Card
+  record_id: 13
+  created_at: 2026-01-01 12:00:00.000000000 Z
+  updated_at: 2026-01-01 12:00:00.000000000 Z
+- id: 26
+  name: back
+  body: "<div>Vienna</div>"
+  record_type: Card
+  record_id: 13
+  created_at: 2026-01-01 12:00:00.000000000 Z
+  updated_at: 2026-01-01 12:00:00.000000000 Z
+- id: 27
+  name: front
+  body: "<div>What is the capital of Hungary?</div>"
+  record_type: Card
+  record_id: 14
+  created_at: 2026-01-01 12:00:00.000000000 Z
+  updated_at: 2026-01-01 12:00:00.000000000 Z
+- id: 28
+  name: back
+  body: "<div>Budapest</div>"
+  record_type: Card
+  record_id: 14
+  created_at: 2026-01-01 12:00:00.000000000 Z
+  updated_at: 2026-01-01 12:00:00.000000000 Z
+- id: 29
+  name: front
+  body: "<div>What is the capital of Czechia?</div>"
+  record_type: Card
+  record_id: 15
+  created_at: 2026-01-01 12:00:00.000000000 Z
+  updated_at: 2026-01-01 12:00:00.000000000 Z
+- id: 30
+  name: back
+  body: "<div>Prague</div>"
+  record_type: Card
+  record_id: 15
+  created_at: 2026-01-01 12:00:00.000000000 Z
+  updated_at: 2026-01-01 12:00:00.000000000 Z
+- id: 31
+  name: front
+  body: "<div>What is the capital of Ireland?</div>"
+  record_type: Card
+  record_id: 16
+  created_at: 2026-01-01 12:00:00.000000000 Z
+  updated_at: 2026-01-01 12:00:00.000000000 Z
+- id: 32
+  name: back
+  body: "<div>Dublin</div>"
+  record_type: Card
+  record_id: 16
+  created_at: 2026-01-01 12:00:00.000000000 Z
+  updated_at: 2026-01-01 12:00:00.000000000 Z
+- id: 33
+  name: front
+  body: "<div>What is the capital of Belgium?</div>"
+  record_type: Card
+  record_id: 17
+  created_at: 2026-01-01 12:00:00.000000000 Z
+  updated_at: 2026-01-01 12:00:00.000000000 Z
+- id: 34
+  name: back
+  body: "<div>Brussels</div>"
+  record_type: Card
+  record_id: 17
+  created_at: 2026-01-01 12:00:00.000000000 Z
+  updated_at: 2026-01-01 12:00:00.000000000 Z
+- id: 35
+  name: front
+  body: "<div>What is the capital of Netherlands?</div>"
+  record_type: Card
+  record_id: 18
+  created_at: 2026-01-01 12:00:00.000000000 Z
+  updated_at: 2026-01-01 12:00:00.000000000 Z
+- id: 36
+  name: back
+  body: "<div>Amsterdam</div>"
+  record_type: Card
+  record_id: 18
+  created_at: 2026-01-01 12:00:00.000000000 Z
+  updated_at: 2026-01-01 12:00:00.000000000 Z
+- id: 37
+  name: front
+  body: "<div>What is the capital of Estonia?</div>"
+  record_type: Card
+  record_id: 19
+  created_at: 2026-01-01 12:00:00.000000000 Z
+  updated_at: 2026-01-01 12:00:00.000000000 Z
+- id: 38
+  name: back
+  body: "<div>Tallinn</div>"
+  record_type: Card
+  record_id: 19
+  created_at: 2026-01-01 12:00:00.000000000 Z
+  updated_at: 2026-01-01 12:00:00.000000000 Z
+- id: 39
+  name: front
+  body: "<div>What is the capital of Latvia?</div>"
+  record_type: Card
+  record_id: 20
+  created_at: 2026-01-01 12:00:00.000000000 Z
+  updated_at: 2026-01-01 12:00:00.000000000 Z
+- id: 40
+  name: back
+  body: "<div>Riga</div>"
+  record_type: Card
+  record_id: 20
+  created_at: 2026-01-01 12:00:00.000000000 Z
+  updated_at: 2026-01-01 12:00:00.000000000 Z
+- id: 41
+  name: front
+  body: "<div>What is the capital of Lithuania?</div>"
+  record_type: Card
+  record_id: 21
+  created_at: 2026-01-01 12:00:00.000000000 Z
+  updated_at: 2026-01-01 12:00:00.000000000 Z
+- id: 42
+  name: back
+  body: "<div>Vilnius</div>"
+  record_type: Card
+  record_id: 21
+  created_at: 2026-01-01 12:00:00.000000000 Z
+  updated_at: 2026-01-01 12:00:00.000000000 Z
+- id: 43
+  name: front
+  body: "<div>What is the capital of Croatia?</div>"
+  record_type: Card
+  record_id: 22
+  created_at: 2026-01-01 12:00:00.000000000 Z
+  updated_at: 2026-01-01 12:00:00.000000000 Z
+- id: 44
+  name: back
+  body: "<div>Zagreb</div>"
+  record_type: Card
+  record_id: 22
+  created_at: 2026-01-01 12:00:00.000000000 Z
+  updated_at: 2026-01-01 12:00:00.000000000 Z
+- id: 45
+  name: front
+  body: "<div>Which is the largest island in Denmark, apart from Greenland?</div>"
+  record_type: Card
+  record_id: 23
+  created_at: 2026-01-01 12:00:00.000000000 Z
+  updated_at: 2026-01-01 12:00:00.000000000 Z
+- id: 46
+  name: back
+  body: "<div>Sjælland (Zealand)</div>"
+  record_type: Card
+  record_id: 23
+  created_at: 2026-01-01 12:00:00.000000000 Z
+  updated_at: 2026-01-01 12:00:00.000000000 Z
+- id: 47
+  name: front
+  body: "<div>Which Danish island lies in the Baltic Sea, east of Sweden's southern
+    tip?</div>"
+  record_type: Card
+  record_id: 24
+  created_at: 2026-01-01 12:00:00.000000000 Z
+  updated_at: 2026-01-01 12:00:00.000000000 Z
+- id: 48
+  name: back
+  body: "<div>Bornholm</div>"
+  record_type: Card
+  record_id: 24
+  created_at: 2026-01-01 12:00:00.000000000 Z
+  updated_at: 2026-01-01 12:00:00.000000000 Z
+- id: 49
+  name: front
+  body: "<div>Which Danish island in the Kattegat is known for its beaches and seals?</div>"
+  record_type: Card
+  record_id: 25
+  created_at: 2026-01-01 12:00:00.000000000 Z
+  updated_at: 2026-01-01 12:00:00.000000000 Z
+- id: 50
+  name: back
+  body: "<div>Anholt</div>"
+  record_type: Card
+  record_id: 25
+  created_at: 2026-01-01 12:00:00.000000000 Z
+  updated_at: 2026-01-01 12:00:00.000000000 Z
+- id: 51
+  name: front
+  body: "<div>Where is most of the DNA in a human cell?</div>"
+  record_type: Card
+  record_id: 26
+  created_at: 2026-01-01 12:00:00.000000000 Z
+  updated_at: 2026-01-01 12:00:00.000000000 Z
+- id: 52
+  name: back
+  body: "<div>In the nucleus</div>"
+  record_type: Card
+  record_id: 26
+  created_at: 2026-01-01 12:00:00.000000000 Z
+  updated_at: 2026-01-01 12:00:00.000000000 Z
+- id: 53
+  name: front
+  body: "<div>Which part of the cell makes most of its ATP?</div>"
+  record_type: Card
+  record_id: 27
+  created_at: 2026-01-01 12:00:00.000000000 Z
+  updated_at: 2026-01-01 12:00:00.000000000 Z
+- id: 54
+  name: back
+  body: "<div>The mitochondrion</div>"
+  record_type: Card
+  record_id: 27
+  created_at: 2026-01-01 12:00:00.000000000 Z
+  updated_at: 2026-01-01 12:00:00.000000000 Z
+- id: 55
+  name: front
+  body: "<div>What do ribosomes make?</div>"
+  record_type: Card
+  record_id: 28
+  created_at: 2026-01-01 12:00:00.000000000 Z
+  updated_at: 2026-01-01 12:00:00.000000000 Z
+- id: 56
+  name: back
+  body: "<div>Proteins</div>"
+  record_type: Card
+  record_id: 28
+  created_at: 2026-01-01 12:00:00.000000000 Z
+  updated_at: 2026-01-01 12:00:00.000000000 Z
+- id: 57
+  name: front
+  body: "<div>What is the symbol for gold?</div>"
+  record_type: Card
+  record_id: 29
+  created_at: 2026-01-01 12:00:00.000000000 Z
+  updated_at: 2026-01-01 12:00:00.000000000 Z
+- id: 58
+  name: back
+  body: "<div>Au</div>"
+  record_type: Card
+  record_id: 29
+  created_at: 2026-01-01 12:00:00.000000000 Z
+  updated_at: 2026-01-01 12:00:00.000000000 Z
+- id: 59
+  name: front
+  body: "<div>What is the symbol for iron?</div>"
+  record_type: Card
+  record_id: 30
+  created_at: 2026-01-01 12:00:00.000000000 Z
+  updated_at: 2026-01-01 12:00:00.000000000 Z
+- id: 60
+  name: back
+  body: "<div>Fe</div>"
+  record_type: Card
+  record_id: 30
+  created_at: 2026-01-01 12:00:00.000000000 Z
+  updated_at: 2026-01-01 12:00:00.000000000 Z
+- id: 61
+  name: front
+  body: "<div>What is the symbol for sodium?</div>"
+  record_type: Card
+  record_id: 31
+  created_at: 2026-01-01 12:00:00.000000000 Z
+  updated_at: 2026-01-01 12:00:00.000000000 Z
+- id: 62
+  name: back
+  body: "<div>Na</div>"
+  record_type: Card
+  record_id: 31
+  created_at: 2026-01-01 12:00:00.000000000 Z
+  updated_at: 2026-01-01 12:00:00.000000000 Z
+- id: 63
+  name: front
+  body: "<div>Which planet is closest to the Sun?</div>"
+  record_type: Card
+  record_id: 32
+  created_at: 2026-01-01 12:00:00.000000000 Z
+  updated_at: 2026-01-01 12:00:00.000000000 Z
+- id: 64
+  name: back
+  body: "<div>Mercury</div>"
+  record_type: Card
+  record_id: 32
+  created_at: 2026-01-01 12:00:00.000000000 Z
+  updated_at: 2026-01-01 12:00:00.000000000 Z
+- id: 65
+  name: front
+  body: "<div>Which planet is the largest?</div>"
+  record_type: Card
+  record_id: 33
+  created_at: 2026-01-01 12:00:00.000000000 Z
+  updated_at: 2026-01-01 12:00:00.000000000 Z
+- id: 66
+  name: back
+  body: "<div>Jupiter</div>"
+  record_type: Card
+  record_id: 33
+  created_at: 2026-01-01 12:00:00.000000000 Z
+  updated_at: 2026-01-01 12:00:00.000000000 Z
+- id: 67
+  name: front
+  body: "<div>How many planets are there in the solar system?</div>"
+  record_type: Card
+  record_id: 34
+  created_at: 2026-01-01 12:00:00.000000000 Z
+  updated_at: 2026-01-01 12:00:00.000000000 Z
+- id: 68
+  name: back
+  body: "<div>Eight</div>"
+  record_type: Card
+  record_id: 34
+  created_at: 2026-01-01 12:00:00.000000000 Z
+  updated_at: 2026-01-01 12:00:00.000000000 Z
+- id: 69
+  name: front
+  body: "<div>How many beats does a whole note last in 4/4 time?</div>"
+  record_type: Card
+  record_id: 35
+  created_at: 2026-01-01 12:00:00.000000000 Z
+  updated_at: 2026-01-01 12:00:00.000000000 Z
+- id: 70
+  name: back
+  body: "<div>Four</div>"
+  record_type: Card
+  record_id: 35
+  created_at: 2026-01-01 12:00:00.000000000 Z
+  updated_at: 2026-01-01 12:00:00.000000000 Z
+- id: 71
+  name: front
+  body: "<div>How many semitones are there in an octave?</div>"
+  record_type: Card
+  record_id: 36
+  created_at: 2026-01-01 12:00:00.000000000 Z
+  updated_at: 2026-01-01 12:00:00.000000000 Z
+- id: 72
+  name: back
+  body: "<div>Twelve</div>"
+  record_type: Card
+  record_id: 36
+  created_at: 2026-01-01 12:00:00.000000000 Z
+  updated_at: 2026-01-01 12:00:00.000000000 Z
+- id: 73
+  name: front
+  body: "<div>Who can see an unpublished card?</div>"
+  record_type: Card
+  record_id: 37
+  created_at: 2026-01-01 12:00:00.000000000 Z
+  updated_at: 2026-01-01 12:00:00.000000000 Z
+- id: 74
+  name: back
+  body: "<div>Its owner and the admin</div>"
+  record_type: Card
+  record_id: 37
+  created_at: 2026-01-01 12:00:00.000000000 Z
+  updated_at: 2026-01-01 12:00:00.000000000 Z

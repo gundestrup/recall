@@ -1,0 +1,32 @@
+<%# Live updates are rendered without a signed-in user, so they say what the receiver may do. %>
+<% can_update = local_assigns.fetch(:can_manage) { can?(:update, category_type) } %>
+<% can_destroy = local_assigns.fetch(:can_manage) { can?(:destroy, category_type) } %>
+<tr id="<%= dom_id(category_type) %>">
+  <td>
+    <div class="is-flex is-align-items-center">
+      <%= icon_tag(:category, class: "has-text-info mr-2") %>
+      <%= link_to category_type.name, category_type_path(category_type), class: "has-text-weight-semibold" %>
+    </div>
+  </td>
+  <td>
+    <span class="tag is-light count-tag" title="<%= t("counts.categories", count: category_type.categories_count) %>">
+      <%= icon_tag(:category, class: "is-small") %>
+      <span><%= category_type.categories_count %></span>
+    </span>
+  </td>
+  <td>
+    <%= render "shared/publish_toggle", resource: category_type, url: toggle_publish_category_type_path(category_type),
+               can_update: can_update %>
+  </td>
+  <td>
+    <div class="buttons is-right are-small mb-0">
+      <%= action_icon_button(:show, category_type_path(category_type), size: :md, title: t(".view")) %>
+      <% if can_update %>
+        <%= action_icon_button(:edit, edit_category_type_path(category_type), size: :md, title: t(".edit")) %>
+      <% end %>
+      <% if can_destroy %>
+        <%= action_icon_button(:delete, category_type_path(category_type), size: :md, title: t(".delete"), method: :delete, confirm: t(".delete_confirm")) %>
+      <% end %>
+    </div>
+  </td>
+</tr>

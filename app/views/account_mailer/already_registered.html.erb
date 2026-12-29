@@ -1,0 +1,9 @@
+<p><%= t(".greeting", recipient: @user.email) %></p>
+
+<p><%= t(".message") %></p>
+<p><%= link_to t(".sign_in"), new_user_session_url %></p>
+
+<p><%= t(".forgot") %></p>
+<p><%= link_to t(".reset"), new_user_password_url %></p>
+
+<p><%= t(".not_you") %></p>

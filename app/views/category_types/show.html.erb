@@ -1,0 +1,54 @@
+<% content_for :title, t(".title", name: @category_type.name) %>
+
+<nav class="breadcrumb" aria-label="breadcrumbs">
+  <ul>
+    <li><%= link_to t(".category_types"), category_types_path %></li>
+    <li class="is-active"><a aria-current="page"><%= @category_type.name %></a></li>
+  </ul>
+</nav>
+
+<div class="container is-max-desktop">
+  <div class="card">
+    <header class="card-header">
+      <h1 class="card-header-title is-flex is-align-items-center">
+        <%= icon_tag(:category, class: "has-text-info mr-2") %>
+        <span><%= @category_type.name %></span>
+      </h1>
+      <div class="card-header-icon">
+        <span class="tag <%= @category_type.published? ? "is-success is-light" : "is-light" %>">
+          <%= @category_type.published? ? t(".published") : t(".draft") %>
+        </span>
+      </div>
+    </header>
+    <div class="card-content">
+      <dl class="columns is-multiline">
+        <div class="column is-half">
+          <dt class="heading"><%= t(".status") %></dt>
+          <dd><%= @category_type.published? ? t(".published_visible") : t(".draft_not_visible") %></dd>
+        </div>
+        <div class="column is-half">
+          <dt class="heading"><%= t(".created") %></dt>
+          <dd><%= l(@category_type.created_at, format: :long) %></dd>
+        </div>
+        <div class="column is-half">
+          <dt class="heading"><%= t(".last_updated") %></dt>
+          <dd><%= l(@category_type.updated_at, format: :long) %></dd>
+        </div>
+        <div class="column is-half">
+          <dt class="heading"><%= t(".categories_count") %></dt>
+          <dd><%= t(".categories_count_value", count: @category_type.categories_count) %></dd>
+        </div>
+      </dl>
+    </div>
+    <footer class="card-footer">
+      <%= link_to category_types_path, class: "card-footer-item" do %>
+        <%= icon_label(:back, t(".back")) %>
+      <% end %>
+      <% if can?(:update, @category_type) %>
+        <%= link_to edit_category_type_path(@category_type), class: "card-footer-item" do %>
+          <%= icon_label(:edit, t("actions.edit")) %>
+        <% end %>
+      <% end %>
+    </footer>
+  </div>
+</div>

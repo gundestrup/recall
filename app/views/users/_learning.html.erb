@@ -1,0 +1,79 @@
+<%# locals: (overview:) -%>
+<section class="box mb-6" id="learning">
+  <div class="level">
+    <div class="level-left">
+      <div>
+        <h2 class="title is-4 is-flex is-align-items-center">
+          <%= icon_tag(:learn, class: "has-text-info mr-2") %>
+          <span><%= t(".heading") %></span>
+        </h2>
+        <p class="subtitle is-6"><%= t(".private") %></p>
+      </div>
+    </div>
+    <div class="level-right">
+      <% if overview.due_count.positive? %>
+        <%= review_button(overview.due_count) %>
+      <% end %>
+    </div>
+  </div>
+
+  <% if overview.empty? %>
+    <div class="notification is-info is-light"><%= t(".empty") %></div>
+  <% else %>
+    <h3 class="title is-5"><%= t(".weakest_piles") %></h3>
+    <p class="mb-3"><%= t(".recall_help") %></p>
+    <div class="table-container">
+      <table class="table is-fullwidth is-striped">
+        <thead>
+          <tr>
+            <th><%= t(".headers.pile") %></th>
+            <th><%= t(".headers.recall") %></th>
+            <th><%= t(".headers.due") %></th>
+            <th><%= t(".headers.unseen") %></th>
+            <th><%= t(".headers.mastered") %></th>
+          </tr>
+        </thead>
+        <tbody>
+          <% overview.weakest_piles.each do |progress| %>
+            <% percent = (progress.recall * 100).round %>
+            <tr>
+              <td><%= link_to progress.pile.name, category_pile_path(progress.pile.category, progress.pile) %> (<%= progress.pile.category.name %>)</td>
+              <td>
+                <%= number_to_percentage(percent, precision: 0) %>
+                <progress class="progress is-small <%= recall_color(progress.recall) %>" value="<%= percent %>" max="100" aria-hidden="true"></progress>
+              </td>
+              <td><%= progress.due %></td>
+              <td><%= progress.unseen %></td>
+              <td><%= progress.mastered %></td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+
+    <% if overview.difficult_cards.any? %>
+      <h3 class="title is-5"><%= t(".difficult_cards") %></h3>
+      <div class="table-container">
+        <table class="table is-fullwidth is-striped">
+          <thead>
+            <tr>
+              <th><%= t(".headers.card") %></th>
+              <th><%= t(".headers.pile") %></th>
+              <th><%= t(".headers.forgotten") %></th>
+            </tr>
+          </thead>
+          <tbody>
+            <% overview.difficult_cards.each do |learning| %>
+              <% pile = learning.card.pile %>
+              <tr>
+                <td><%= link_to learning.card.head, category_pile_card_path(pile.category, pile, learning.card) %></td>
+                <td><%= pile.name %> (<%= pile.category.name %>)</td>
+                <td><%= t(".times", count: learning.incorrect_count) %></td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      </div>
+    <% end %>
+  <% end %>
+</section>

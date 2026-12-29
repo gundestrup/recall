@@ -1,0 +1,18 @@
+<footer class="footer app-footer py-5">
+  <div class="container">
+    <div class="level is-mobile">
+      <div class="level-left">
+        <p class="level-item is-size-7">
+          &copy; 2006-<%= Time.current.year %> ReCALL
+        </p>
+      </div>
+      <div class="level-right">
+        <%= render "shared/language_switch" %>
+        <%= link_to t(".about"), about_info_index_path, class: "level-item is-size-7" %>
+        <%= link_to t(".privacy"), privacy_info_index_path, class: "level-item is-size-7" %>
+        <%= link_to t(".history"), history_info_index_path, class: "level-item is-size-7" %>
+        <%= link_to t(".rss"), feeds_path(format: :rss), class: "level-item is-size-7" %>
+      </div>
+    </div>
+  </div>
+</footer>

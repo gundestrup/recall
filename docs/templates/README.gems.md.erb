@@ -1,0 +1,105 @@
+<!-- Generated from docs/templates/README.gems.md.erb. Edit the template, then run `make update-readmes`. -->
+
+# Key Gems Used
+
+This document outlines the key Ruby gems used in the <%= application_name %> application. For the complete dependency set, use `Gemfile` and `Gemfile.lock`. The versions are read from `Gemfile.lock` at each release, or when you
+run `make update-readmes`.
+
+## 📚 Core Rails Stack
+
+### Rails Framework
+
+- **[Rails](https://github.com/rails/rails)** <%= rails_version %> — full-stack web framework
+- **[Propshaft](https://github.com/rails/propshaft)** <%= gem_version("propshaft") %> — asset pipeline
+- **[Puma](https://github.com/puma/puma)** <%= gem_version("puma") %> — web server
+- **[Bootsnap](https://github.com/Shopify/bootsnap)** <%= gem_version("bootsnap") %> — boot-time caching
+
+### Database & Search
+
+- **[SQLite3](https://github.com/sparklemotion/sqlite3-ruby)** <%= gem_version("sqlite3") %> — database adapter (ships its own SQLite)
+- **[activerecord-searchable](https://github.com/mattlins/activerecord-searchable)** <%= gem_version("activerecord-searchable") %> — FTS5 full-text search
+- **[CSV](https://github.com/ruby/csv)** <%= gem_version("csv") %> — CSV import/export (Ruby 3.4+)
+- **[FriendlyId](https://github.com/norman/friendly_id)** <%= gem_version("friendly_id") %> — human-readable slugs
+
+## 🔐 Authentication & Authorization
+
+- **[Devise](https://github.com/heartcombo/devise)** <%= gem_version("devise") %> — authentication
+- **[Devise I18n](https://github.com/tigrish/devise-i18n)** <%= gem_version("devise-i18n") %> — authentication translations
+- **[Rails I18n](https://github.com/svenfuchs/rails-i18n)** <%= gem_version("rails-i18n") %> — framework translations
+- **[devise-two-factor](https://github.com/devise-two-factor/devise-two-factor)** <%= gem_version("devise-two-factor") %> — optional two-step sign-in
+- **[rqrcode](https://github.com/whomwah/rqrcode)** <%= gem_version("rqrcode") %> — the QR code that sets it up
+- **[rails_error_dashboard](https://github.com/AnjanJ/rails_error_dashboard)** <%= gem_version("rails_error_dashboard") %> — records errors for admins
+- **[CanCanCan](https://github.com/CanCanCommunity/cancancan)** <%= gem_version("cancancan") %> — authorization
+- **[Responders](https://github.com/heartcombo/responders)** <%= gem_version("responders") %> — dependency of Devise
+
+## 🎨 Frontend & Assets
+
+- **[Importmap Rails](https://github.com/rails/importmap-rails)** <%= gem_version("importmap-rails") %> — JavaScript module system
+- **[Turbo Rails](https://github.com/hotwired/turbo-rails)** <%= gem_version("turbo-rails") %> — navigation and page updates
+- **[Stimulus Rails](https://github.com/hotwired/stimulus-rails)** <%= gem_version("stimulus-rails") %> — JavaScript framework
+- **[Bulma Rails](https://github.com/joshuajansen/bulma-rails)** <%= gem_version("bulma-rails") %> — Bulma CSS framework
+- **[Dart Sass Rails](https://github.com/rails/dartsass-rails)** <%= gem_version("dartsass-rails") %> — Sass compilation
+- **[Lucide Rails](https://github.com/heyvito/lucide-rails)** <%= gem_version("lucide-rails") %> — icon system
+- **[Action Text Trix](https://github.com/rails/actiontext)** <%= gem_version("action_text-trix") %> — rich text editor (via Rails Action Text)
+
+## 📦 Background Jobs & Caching
+
+- **[Solid Queue](https://github.com/rails/solid_queue)** <%= gem_version("solid_queue") %> — background job processing
+- **[Solid Cache](https://github.com/rails/solid_cache)** <%= gem_version("solid_cache") %> — database-backed caching
+- **[Solid Cable](https://github.com/rails/solid_cable)** <%= gem_version("solid_cable") %> — Action Cable adapter
+
+## 📊 Data & Utilities
+
+- **[Pagy](https://github.com/ddnexus/pagy)** <%= gem_version("pagy") %> — pagination
+- **[Counter Culture](https://github.com/magnusvk/counter_culture)** <%= gem_version("counter_culture") %> — counter caches
+- **[Positioning](https://github.com/brendon/positioning)** <%= gem_version("positioning") %> — list ordering
+- **[fsrs_ruby](https://github.com/ondrejrohon/fsrs_ruby)** <%= gem_version("fsrs_ruby") %> — spaced repetition scheduling (FSRS-6), pinned
+- **[Image Processing](https://github.com/janko/image_processing)** <%= gem_version("image_processing") %> — Active Storage image variants
+- **[ruby-vips](https://github.com/libvips/ruby-vips)** <%= gem_version("ruby-vips") %> — libvips binding
+- **[Dotenv Rails](https://github.com/bkeepers/dotenv)** <%= gem_version("dotenv-rails") %> — `.env` loading in development and test
+
+## 🧪 Development & Quality Tools
+
+### Code Quality & Security
+
+- **[Brakeman](https://github.com/presidentbeef/brakeman)** <%= gem_version("brakeman") %> — security scanner
+- **[Bundler Audit](https://github.com/rubysec/bundler-audit)** <%= gem_version("bundler-audit") %> — gem vulnerability audit
+- **[Reek](https://github.com/troessner/reek)** <%= gem_version("reek") %> — code smell detection (advisory in CI)
+- **[RuboCop Rails Omakase](https://github.com/rails/rubocop-rails-omakase)** <%= gem_version("rubocop-rails-omakase") %> — Rails style
+- **[RuboCop Performance](https://github.com/rubocop/rubocop-performance)** <%= gem_version("rubocop-performance") %> — performance cops (via Omakase)
+- **[i18n-tasks](https://github.com/glebm/i18n-tasks)** <%= gem_version("i18n-tasks") %> — translation management
+- **[AnnotateRb](https://github.com/drwl/annotaterb)** <%= gem_version("annotaterb") %> — model and route annotations
+- **[Kamal](https://kamal-deploy.org)** <%= gem_version("kamal") %> — deployment
+
+### Development Helpers
+
+- **[Debug](https://github.com/ruby/debug)** <%= gem_version("debug") %> — debugging
+- **[Web Console](https://github.com/rails/web-console)** <%= gem_version("web-console") %> — browser console
+
+## 🧪 Testing
+
+- **[Minitest](https://github.com/minitest/minitest)** <%= gem_version("minitest") %> — test framework (via Rails)
+- **[Capybara](https://github.com/teamcapybara/capybara)** <%= gem_version("capybara") %> — system testing
+- **[Selenium WebDriver](https://github.com/SeleniumHQ/selenium)** <%= gem_version("selenium-webdriver") %> — browser automation
+- **[SimpleCov](https://github.com/simplecov-ruby/simplecov)** <%= gem_version("simplecov") %> — code coverage
+- **[SimpleCov Cobertura](https://github.com/simplecov-ruby/simplecov-cobertura)** <%= gem_version("simplecov-cobertura") %> — coverage report format for Codecov
+
+## 📋 Gem Management
+
+### Version Strategy
+
+- **Rails**: pinned minor version in `Gemfile` and locked in `Gemfile.lock`
+- **SQLite**: pinned by `Gemfile.lock`; no external database server
+- **Frontend**: Importmap pins and `dartsass-rails`; no Node.js toolchain
+- **Development/test tools**: loaded only in the appropriate Bundler groups
+
+### Security
+
+- **Regular Updates**: keep gems updated for security
+- **Vulnerability Scanning**: `bundle exec bundler-audit --update`
+- **Importmap Audit**: `bin/importmap audit`
+- **Security Patches**: apply promptly when needed
+
+---
+
+[Documentation Index](README.md) · *Last updated: <%= template_updated_at %>*

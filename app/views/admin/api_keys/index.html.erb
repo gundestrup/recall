@@ -1,0 +1,61 @@
+<section class="section">
+  <div class="container">
+    <h1 class="title"><%= t(".title") %></h1>
+    <p class="mb-4"><%= t(".intro") %></p>
+
+    <% if @api_key.token %>
+      <div class="notification is-warning">
+        <p class="mb-2"><%= t(".copy_now", name: @api_key.name) %></p>
+        <input class="input is-family-monospace" type="text" readonly value="<%= @api_key.token %>" aria-label="<%= t(".new_key") %>">
+      </div>
+    <% end %>
+
+    <%= form_with model: ApiKey.new, url: admin_api_keys_path, data: { turbo: false }, class: "box" do |form| %>
+      <% if @api_key.errors.any? %>
+        <p class="notification is-danger"><%= @api_key.errors.full_messages.to_sentence %></p>
+      <% end %>
+      <label class="label" for="api_key_name"><%= t(".name") %></label>
+      <div class="field has-addons">
+        <div class="control is-expanded"><%= form.text_field :name, required: true, maxlength: 100, class: "input" %></div>
+        <div class="control"><%= form.submit t(".create"), class: "button is-primary" %></div>
+      </div>
+    <% end %>
+
+    <% if @api_keys.empty? %>
+      <p><%= t(".none") %></p>
+    <% else %>
+      <div class="table-container">
+        <table class="table is-fullwidth is-striped">
+          <thead>
+            <tr>
+              <th><%= t(".name") %></th>
+              <th><%= t(".ends_in") %></th>
+              <th><%= t(".created") %></th>
+              <th><%= t(".last_used") %></th>
+              <th><%= t(".state") %></th>
+            </tr>
+          </thead>
+          <tbody>
+            <% @api_keys.each do |key| %>
+              <tr>
+                <td><%= key.name %></td>
+                <td class="is-family-monospace">…<%= key.token_hint %></td>
+                <td><%= l(key.created_at.to_date) %> <%= key.user&.name %></td>
+                <td><%= key.last_used_at ? l(key.last_used_at, format: :short) : t(".never") %></td>
+                <td>
+                  <% if key.revoked? %>
+                    <%= t(".revoked", date: l(key.revoked_at.to_date)) %>
+                  <% else %>
+                    <%= action_button(:delete, t(".revoke"), admin_api_key_path(key), method: :delete, size: :sm, color: "is-danger is-light", confirm: t(".confirm_revoke", name: key.name)) %>
+                  <% end %>
+                </td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      </div>
+    <% end %>
+
+    <p class="mt-4"><%= action_button(:back, t(".back"), admin_root_path, size: :sm) %></p>
+  </div>
+</section>

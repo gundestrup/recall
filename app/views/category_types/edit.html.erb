@@ -1,0 +1,26 @@
+<% content_for :title, t(".title") %>
+
+<div class="container is-max-desktop">
+  <h1 class="title is-2 is-flex is-align-items-center">
+    <%= icon_tag(:category, class: "has-text-info mr-2") %>
+    <span><%= t(".heading") %></span>
+  </h1>
+  <p class="subtitle"><%= t(".subtitle") %></p>
+
+  <%= form_with model: @category_type, class: "box" do |form| %>
+    <%= render "shared/form_errors", resource: @category_type %>
+    <%= render "form", form: form, category_type: @category_type %>
+
+    <div class="field is-grouped">
+      <div class="control">
+        <%= submit_button(:save, t(".update"), color: "is-primary") %>
+      </div>
+      <div class="control">
+        <%= action_button(:show, t(".view"), @category_type) %>
+      </div>
+      <div class="control">
+        <%= action_button(:cancel, t("actions.cancel"), category_types_path, color: "is-light") %>
+      </div>
+    </div>
+  <% end %>
+</div>

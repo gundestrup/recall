@@ -1,37 +1,65 @@
-<h1>Listing cards</h1>
-<% form_tag({:controller => controller.controller_name, :action => controller.action_name}, :method => 'get') do %>
-    <p>
-        <%= text_field_tag :search, params[:search] %>
-        <%= submit_tag "Search", :name => nil %>
-    </p>
+<% content_for :title, t(".title", pile: @pile.name) %>
 
-<% end %>
-<table>
-  <tr>
-      <th>Head</th>
-      <th>&nbsp;</th>	
-      <% if logged_in? && current_user.admin? %>
-         <th>&nbsp;</th>
-         <th>&nbsp;</th>
-	     <th>Author</th>
-      <% end %>
-      <th>Pile</th>
-  </tr>
-  
-<% for card in @cards %>
-  <tr>
-    <td><%= link_to card.head, :action => 'show', :id => card %></td>
-	<td><%= card.created_at %></td>
-        <% if logged_in? && current_user.admin? %>
-            <td><%= link_to '<img src="/images/icons/edit.png" width="25" height="25" alt="Edit" class="img" />', :action => 'edit', :id => card %></td>
-            <td><%= link_to '<img src="/images/icons/editdelete.png" width="25" height="25" alt="Destroy" class="img" />', :action => 'destroy', :id => card  %></td>
-            <td><%= link_to card.user.login, :controller => "admin", :action => "user", :id => card.user_id %></td>
+<nav class="breadcrumb" aria-label="breadcrumbs">
+  <ul>
+    <li><%= link_to t("navigation.categories"), categories_path %></li>
+    <li><%= link_to @category.name, category_path(@category) %></li>
+    <li><%= link_to @pile.name, category_pile_path(@category, @pile) %></li>
+    <li class="is-active"><a aria-current="page"><%= t("navigation.cards") %></a></li>
+  </ul>
+</nav>
+
+<div class="level mb-5">
+  <div class="level-left">
+    <div>
+      <h1 class="title is-2 is-flex is-align-items-center">
+        <%= icon_tag(:cards, class: "has-text-info mr-2") %>
+        <span><%= t(".heading", pile: @pile.name) %></span>
+      </h1>
+      <p class="subtitle"><%= t("counts.cards", count: @pile.cards_count) %></p>
+    </div>
+  </div>
+  <% if can?(:update, @pile) %>
+    <div class="level-right">
+      <%= action_button(:add, t(".new_card"), new_category_pile_card_path(@category, @pile)) %>
+    </div>
+  <% end %>
+</div>
+
+<div class="box">
+  <%= form_with url: category_pile_cards_path(@category, @pile), method: :get, local: true do %>
+    <div class="field has-addons">
+      <div class="control is-expanded">
+        <%= search_field_tag :search, params[:search], class: "input", placeholder: t(".search_placeholder") %>
+      </div>
+      <div class="control">
+        <%= submit_button(:search, t("actions.search"), color: "is-link") %>
+      </div>
+    </div>
+  <% end %>
+</div>
+
+<% if @cards.present? %>
+  <div class="table-container box">
+    <table class="table is-fullwidth is-striped is-hoverable">
+      <thead>
+        <tr>
+          <th><%= t(".headers.number") %></th>
+          <th><%= t(".headers.head") %></th>
+          <th><%= t(".headers.preview") %></th>
+          <th><%= t(".headers.status") %></th>
+          <% if can?(:update, @pile) %><th class="has-text-right"><%= t(".headers.actions") %></th><% end %>
+        </tr>
+      </thead>
+      <tbody id="cards-list">
+        <% @cards.each do |card| %>
+          <%= render "cards/card_row", card: card, show_actions: can?(:update, @pile),
+                     can_update: can?(:update, card) %>
         <% end %>
-	<td><%= link_to card.pile.name, :controller => "piles", :action => "show", :id => card.pile_id %></td>
-  </tr>
+      </tbody>
+    </table>
+  </div>
+  <%= render "shared/pagination", pagy: @pagy %>
+<% else %>
+  <div class="notification is-info is-light"><%= t(".empty") %></div>
 <% end %>
-</table>
-
-<%= will_paginate @cards %>
-
-<br />

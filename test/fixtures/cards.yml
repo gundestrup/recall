@@ -1,27 +1,83 @@
-# Read about fixtures at http://ar.rubyonrails.org/classes/Fixtures.html
+# == Schema Information
+#
+# Table name: cards
+# Database name: primary
+#
+#  id         :integer          not null, primary key
+#  head       :string           not null
+#  note       :text
+#  position   :integer
+#  published  :boolean          default(FALSE), not null
+#  slug       :string
+#  created_at :datetime
+#  updated_at :datetime
+#  pile_id    :integer
+#
+# Indexes
+#
+#  index_cards_on_head              (head)
+#  index_cards_on_pile_id           (pile_id)
+#  index_cards_on_pile_id_and_slug  (pile_id,slug) UNIQUE
+#  index_cards_on_published         (published)
+#  unique_card_head_per_pile        (pile_id, lower(head)) UNIQUE
+#
+# Foreign Keys
+#
+#  pile_id  (pile_id => piles.id)
+#
 one:
-  id: 1
-  head: "this is the head of cards 1 piles 1 user ID 1"
-  front: "this is the head of cards 1 piles 1 user ID 1"
-  back: "this is the head of cards 1 piles 1 user ID 1"
-  note: "this is the head of cards 1 piles 1 user ID 1"
-  user_id: 1
-  pile_id: 1
-  
-two:
-  id: 2
-  head: "this is the head of cards 2 piles 2 user ID 2"
-  front: "this is the head of cards 2 piles 2 user ID 2"
-  back: "this is the head of cards 2 piles 2 user ID 2"
-  note: "this is the head of cards 2 piles 2 user ID 2"
-  user_id: 2
-  pile_id: 2
+  head: HLR (Basic Life Support)
+  note: Review the current local guidelines.
+  pile: one
+  published: false
+  position: 1
 
 two:
-  id: 3
-  head: "this is the head of cards 3 piles 2 user ID 2"
-  front: "this is the head of cards 3 piles 2 user ID 2"
-  back: "this is the head of cards 3 piles 2 user ID 2"
-  note: "this is the head of cards 3 piles 2 user ID 2"
-  user_id: 2
-  pile_id: 2
+  head: HLR at children
+  note: Pediatric resuscitation.
+  pile: two
+  published: false
+  position: 1
+
+three:
+  head: Public search card
+  note: Public reference card.
+  pile: three
+  published: true
+  position: 1
+
+four:
+  head: Public ability card
+  pile: four
+  published: true
+  position: 1
+
+five:
+  head: Second public ability card
+  pile: four
+  published: true
+  position: 2
+
+six:
+  head: Kardiology card
+  pile: five
+  published: true
+  position: 1
+
+seven:
+  head: Second public search card
+  pile: three
+  published: true
+  position: 2
+
+eight:
+  head: Second resuscitation card
+  pile: one
+  published: false
+  position: 2
+
+nine:
+  head: Private user card
+  pile: six
+  published: false
+  position: 1

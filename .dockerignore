@@ -1,0 +1,87 @@
+# See https://docs.docker.com/engine/reference/builder/#dockerignore-file for more about ignoring files.
+
+# Ignore git directory.
+/.git/
+/.gitignore
+
+# Ignore bundler config.
+/.bundle
+
+# Ignore all environment files (except templates).
+/.env*
+!/.env*.erb
+
+# Ignore all default key files.
+/config/master.key
+/config/credentials/*.key
+
+# Local TLS certificate and private key must never be baked into an image.
+/ssl/
+**/*.pem
+**/*.key
+
+# Ignore all logfiles and tempfiles.
+/log/*
+/tmp/*
+!/log/.keep
+!/tmp/.keep
+
+# Ignore pidfiles, but keep the directory.
+/tmp/pids/*
+!/tmp/pids/.keep
+
+# Ignore storage (uploaded files in development and any SQLite databases).
+/storage/*
+!/storage/.keep
+/tmp/storage/*
+!/tmp/storage/.keep
+
+# Databases and backups must never be baked into an image.
+**/*.sqlite*
+/backups/
+
+# Ignore assets.
+/node_modules/
+/app/assets/builds/*
+!/app/assets/builds/.keep
+/public/assets
+
+# Ignore CI service files.
+/.github
+
+# Ignore development files
+/.devcontainer
+/.idea/
+/.ruby-lsp/
+/.vscode/
+/coverage/
+
+# Ignore deployment settings
+/.kamal/
+/config/deploy.yml
+
+# Ignore documentation and AI/editor configuration
+/.agents
+/.claude
+/.devin
+/.windsurf
+/CLAUDE.md
+/AGENTS.md
+/docs
+/CONTRIBUTING.md
+/CHANGELOG.md
+/README.development.md
+/README.todo.md
+/SECURITY.md
+
+# Private data from the old site must never be baked into an image (see docs/database.md).
+/db/seeds/current/
+/db/seeds/2009/
+
+# Ignore test files
+/test
+
+# Ignore Docker-related files
+/.dockerignore
+/Dockerfile*
+/docker-compose.yml

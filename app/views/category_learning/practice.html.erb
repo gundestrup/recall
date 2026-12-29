@@ -1,0 +1,42 @@
+<% content_for :title, t(".title", category: @category.name) %>
+<% card = @deck.card %>
+<% page_path = ->(page) { practice_category_path(@category, seed: @deck.seed, page: page) if page } %>
+
+<%= render "category_learning/breadcrumb", category: @category, current: t(".practice") %>
+
+<div data-controller="card-reveal keyboard-navigation"
+     data-action="keydown@document->card-reveal#handleKeydown keydown@document->keyboard-navigation#handleKeydown"
+     data-keyboard-navigation-up-url-value="<%= category_path(@category) %>"
+     data-keyboard-navigation-left-url-value="<%= page_path.(@deck.previous_page) %>"
+     data-keyboard-navigation-right-url-value="<%= page_path.(@deck.next_page) %>">
+  <div class="level">
+    <div class="level-left"><%= render "category_learning/heading", category: @category, card: card %></div>
+    <% if card %>
+      <div class="level-right">
+        <span class="tag is-light"><%= t("piles.learning_page.card_of", page: @deck.page, pages: @deck.size) %></span>
+      </div>
+    <% end %>
+  </div>
+
+  <% if card %>
+    <p class="mb-4"><%= t(".help") %></p>
+    <%= render "piles/learning_card", card: card, keyboard_help: t("piles.learning_page.keyboard_help_html") %>
+
+    <div class="level mt-4">
+      <div class="level-left">
+        <% if @deck.previous_page %>
+          <%= action_button(:back, t("piles.learning_page.previous"), page_path.(@deck.previous_page)) %>
+        <% end %>
+      </div>
+      <div class="level-right">
+        <% if @deck.next_page %>
+          <%= action_button(:forward, t("piles.learning_page.next"), page_path.(@deck.next_page)) %>
+        <% else %>
+          <%= action_button(:cards, t(".again"), practice_category_path(@category), color: "is-light") %>
+        <% end %>
+      </div>
+    </div>
+  <% else %>
+    <div class="notification is-info is-light"><%= t(".empty") %></div>
+  <% end %>
+</div>

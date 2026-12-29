@@ -1,0 +1,155 @@
+<% content_for :title, t(".title") %>
+<% health_status = @health_status || {} %>
+<% queue_status = @background_jobs_status || {} %>
+<% database_stats = @database_stats || {} %>
+<% health_label = case health_status[:status]
+   when "healthy" then t(".health.healthy")
+   when "warning" then t(".health.warning")
+   when "unhealthy" then t(".health.unhealthy")
+   else t(".health.error")
+   end %>
+<% queue_label = case queue_status[:status]
+   when "active" then t(".queue_status.active")
+   when "inactive" then t(".queue_status.inactive")
+   else t(".queue_status.error")
+   end %>
+
+<div class="container is-fluid">
+  <div class="level">
+    <div class="level-left">
+      <div>
+        <h1 class="title is-2 is-flex is-align-items-center">
+          <%= icon_tag(:admin, class: "has-text-info mr-2") %>
+          <span><%= t(".heading") %></span>
+        </h1>
+        <p class="subtitle"><%= t(".welcome", name: current_user.display_name) %></p>
+      </div>
+    </div>
+    <div class="level-right">
+      <span class="tag <%= health_status[:status] == "healthy" ? "is-success is-light" : "is-warning is-light" %>">
+        <%= t(".system_status", status: health_label) %>
+      </span>
+    </div>
+  </div>
+
+  <div class="fixed-grid has-4-cols-desktop has-2-cols-tablet">
+    <div class="grid">
+      <% [
+        [t(".stats.users"), @total_users, admin_users_path, :account, t(".manage_users")],
+        [t(".stats.categories"), @total_categories, categories_path, :category, t(".manage_categories")],
+        [t(".stats.piles"), @total_piles, categories_path, :pile, t(".manage_piles")],
+        [t(".stats.cards"), @total_cards, categories_path, :cards, t(".manage_cards")]
+      ].each do |label, count, path, icon, manage_label| %>
+        <div class="cell">
+          <article class="box">
+            <p class="heading"><%= icon_tag(icon) %> <%= label %></p>
+            <p class="title is-3"><%= number_with_delimiter(count || 0) %></p>
+            <%= link_to path, class: "is-size-7" do %>
+              <%= icon_label(:forward, manage_label) %>
+            <% end %>
+          </article>
+        </div>
+      <% end %>
+    </div>
+  </div>
+
+  <div class="columns is-multiline">
+    <div class="column is-two-thirds-desktop">
+      <section class="box">
+        <h2 class="title is-4"><%= t(".system_status_heading") %></h2>
+        <div class="columns is-multiline">
+          <div class="column is-half">
+            <p class="heading"><%= t(".database") %></p>
+            <p><%= health_status[:database].presence || t(".status_unavailable") %></p>
+            <p class="help"><%= t(".size_and_connections", size: database_stats[:size].presence || t(".unavailable"), connections: database_stats[:connections].presence || t(".unavailable")) %></p>
+          </div>
+          <div class="column is-half">
+            <p class="heading"><%= t(".background_jobs") %></p>
+            <p><span class="tag <%= queue_status[:status] == "active" ? "is-success is-light" : "is-warning is-light" %>"><%= queue_status[:status].present? ? queue_label : t(".unknown") %></span></p>
+            <% if queue_status[:configured] %>
+              <p class="help"><%= t(".jobs_and_failed", jobs: queue_status[:jobs_count], failed: queue_status[:failed_jobs_count]) %></p>
+            <% else %>
+              <p class="help"><%= t(".solid_queue_not_configured") %></p>
+            <% end %>
+          </div>
+          <div class="column is-half">
+            <p class="heading">YJIT</p>
+            <% if @yjit_stats && @yjit_stats[:enabled] %>
+              <p><%= t(".optimized", percent: @yjit_stats.dig(:current, :ratio_in_yjit)) %></p>
+            <% else %>
+              <p><%= @yjit_stats&.dig(:message) || t(".not_enabled") %></p>
+            <% end %>
+            <%= link_to admin_yjit_performance_path, class: "is-size-7" do %>
+              <%= icon_label(:show, t(".performance_details")) %>
+            <% end %>
+          </div>
+          <div class="column is-half">
+            <p class="heading"><%= t(".logs") %></p>
+            <p><%= t(".application_log_files") %></p>
+            <%= link_to admin_maintenance_logs_path, class: "is-size-7" do %>
+              <%= icon_label(:show, t(".manage_logs")) %>
+            <% end %>
+          </div>
+        </div>
+      </section>
+
+      <section class="box">
+        <div class="level">
+          <div class="level-left"><h2 class="title is-4"><%= t(".top_creators") %></h2></div>
+          <div class="level-right">
+            <%= action_button(:account, t(".manage_users"), admin_users_path, size: :sm, color: "is-light") %>
+          </div>
+        </div>
+        <div class="columns">
+          <div class="column">
+            <h3 class="title is-6"><%= t(".stats.cards") %></h3>
+            <%= render "shared/statistics_cards_top_creators", creators: @top_card_creators %>
+          </div>
+          <div class="column">
+            <h3 class="title is-6"><%= t(".stats.piles") %></h3>
+            <%= render "shared/statistics_piles_top_creators", creators: @top_pile_creators %>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <aside class="column is-one-third-desktop">
+      <% signups = SiteSetting.allow_signups? %>
+      <section class="box">
+        <h2 class="title is-4"><%= t(".signup_heading") %></h2>
+        <p class="mb-3">
+          <span class="tag <%= signups ? "is-success is-light" : "is-warning is-light" %>"><%= t(signups ? ".signup_open" : ".signup_closed") %></span>
+        </p>
+        <%= action_button(:settings, t(signups ? ".signup_turn_off" : ".signup_turn_on"),
+              admin_site_setting_path(site_setting: { allow_signups: !signups }), method: :patch, color: "is-light", class: "is-fullwidth") %>
+      </section>
+      <section class="box">
+        <h2 class="title is-4"><%= t(".quick_actions") %></h2>
+        <div class="buttons">
+          <%= action_button(:account, t(".manage_users"), admin_users_path, color: "is-primary", class: "is-fullwidth") %>
+          <%= action_button(:category, t(".browse_categories"), categories_path, color: "is-light", class: "is-fullwidth") %>
+          <%= action_button(:search, t(".search_content"), search_index_path, color: "is-light", class: "is-fullwidth") %>
+          <%# Its own layout and scripts, so it is loaded as a full page. %>
+          <%= action_button(:search, t(".errors"), rails_error_dashboard_path, color: "is-light", class: "is-fullwidth", data: { turbo: false }) %>
+          <%= action_button(:settings, t(".api_keys"), admin_api_keys_path, color: "is-light", class: "is-fullwidth") %>
+          <%= action_button(:settings, t(".system_maintenance"), admin_maintenance_path, color: "is-light", class: "is-fullwidth") %>
+        </div>
+      </section>
+
+      <section class="box">
+        <h2 class="title is-4"><%= t(".scheduled_tasks") %></h2>
+        <% if @scheduled_tasks.present? %>
+          <div class="content">
+            <ul>
+              <% @scheduled_tasks.each do |task| %>
+                <li><strong><%= task[:name] %></strong><br><span class="is-size-7"><%= task[:schedule] %></span></li>
+              <% end %>
+            </ul>
+          </div>
+        <% else %>
+          <p class="has-text-grey"><%= t(".no_scheduled_tasks") %></p>
+        <% end %>
+      </section>
+    </aside>
+  </div>
+</div>

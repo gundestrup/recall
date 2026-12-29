@@ -1,0 +1,55 @@
+<%# locals: (pile:, category:, pagy:, cards:) -%>
+<% content_for :title, t(".title", pile: pile.name) %>
+<% card = cards.first %>
+
+<%= render "piles/learning_breadcrumb", pile: pile, category: category %>
+
+<% if card.present? %>
+  <% previous_page = pagy.previous || pagy.page %>
+  <% next_page = pagy.next || pagy.page %>
+  <%# Opening the learn page counts as a use, so Turbo must not fetch it when the pointer passes over a link. %>
+<div data-controller="card-reveal keyboard-navigation" data-turbo-prefetch="false"
+       data-action="keydown@document->card-reveal#handleKeydown keydown@document->keyboard-navigation#handleKeydown"
+       data-keyboard-navigation-up-url-value="<%= category_pile_path(category, pile) %>"
+       data-keyboard-navigation-left-url-value="<%= learn_category_pile_path(category, pile, page: previous_page) %>"
+       data-keyboard-navigation-right-url-value="<%= learn_category_pile_path(category, pile, page: next_page) %>">
+    <div class="level">
+      <div class="level-left">
+        <h1 class="title is-3 is-flex is-align-items-center">
+          <%= icon_tag(:pile, class: "has-text-info mr-2") %>
+          <span><%= pile.name %></span>
+        </h1>
+      </div>
+      <div class="level-right">
+        <span class="tag is-light count-tag">
+          <%= icon_tag(:cards, class: "is-small") %>
+          <span><%= t(".card_of", page: pagy.page, pages: pagy.pages) %></span>
+        </span>
+      </div>
+    </div>
+
+    <%= render "piles/learning_card", card: card, keyboard_help: t(".keyboard_help_html") %>
+
+    <div class="level mt-4">
+      <div class="level-left">
+        <% if pagy.previous %>
+          <%= action_button(:back, t(".previous"), learn_category_pile_path(category, pile, page: pagy.previous)) %>
+        <% end %>
+      </div>
+      <div class="level-right">
+        <% if pagy.next %>
+          <%= action_button(:forward, t(".next"), learn_category_pile_path(category, pile, page: pagy.next)) %>
+        <% end %>
+      </div>
+    </div>
+  </div>
+<% else %>
+  <div class="notification is-info is-light">
+    <h1 class="title is-4 is-flex is-align-items-center">
+      <%= icon_tag(:pile, class: "has-text-info mr-2") %>
+      <span><%= pile.name %></span>
+    </h1>
+    <p><%= t(".empty") %></p>
+    <%= action_button(:back, t(".back_to_pile"), category_pile_path(category, pile), color: "is-link is-light", class: "mt-3") %>
+  </div>
+<% end %>

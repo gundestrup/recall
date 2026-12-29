@@ -1,0 +1,38 @@
+# Made-up sample data, safe to publish. See docs/database.md.
+---
+- id: 1
+  email: admin@irecall.dk
+  title: Admin
+  name: Sample Admin
+  slug: sample-admin
+  admin: true
+  encrypted_password: ''
+  confirmed_at: 2026-01-01 12:00:00.000000000 Z
+  piles_count: 2
+  cards_count: 25
+  created_at: 2026-01-01 12:00:00.000000000 Z
+  updated_at: 2026-01-01 12:00:00.000000000 Z
+- id: 2
+  email: student1@example.com
+  title: Student
+  name: Sample Student One
+  slug: sample-student-one
+  admin: false
+  encrypted_password: ''
+  confirmed_at: 2026-01-01 12:00:00.000000000 Z
+  piles_count: 3
+  cards_count: 7
+  created_at: 2026-01-01 12:00:00.000000000 Z
+  updated_at: 2026-01-01 12:00:00.000000000 Z
+- id: 3
+  email: student2@example.com
+  title: Student
+  name: Sample Student Two
+  slug: sample-student-two
+  admin: false
+  encrypted_password: ''
+  confirmed_at: 2026-01-01 12:00:00.000000000 Z
+  piles_count: 2
+  cards_count: 5
+  created_at: 2026-01-01 12:00:00.000000000 Z
+  updated_at: 2026-01-01 12:00:00.000000000 Z
