@@ -9,7 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- The search page shows the results while you type, without pressing Enter.
+- The search page shows the results while you type, without pressing Enter. It says that nothing was found only after a search.
 - `bin/rails 'version:bump[patch]'` (or `minor`, `major`) raises the version in `VERSION`, dates
   the changelog and regenerates the docs, which read their gem versions from `Gemfile.lock`. Pushing the tag of the version publishes a GitHub release when all checks pass.
 - `bin/rails db:import_old_site` brings users, categories, piles and cards over from an SQLite copy of the old site's

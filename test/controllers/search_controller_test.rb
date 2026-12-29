@@ -31,12 +31,12 @@ class SearchControllerTest < ActionDispatch::IntegrationTest
     assert_select "nav", count: 0
   end
 
-  test "blank search renders the empty state" do
-    get search_index_path, params: { search: "" }
-
-    assert_response :success
-    assert_select "h3", text: "No results found"
-    assert_select "h4", text: "Browse Categories"
+  test "a search without text shows the categories and no message about results" do
+    [ {}, { search: "" }, { search: "  " } ].each do |params|
+      get search_index_path, params: params
+      assert_select ".notification", { count: 0 }, params.inspect
+      assert_select "h4[data-live-search-target=summary]", { text: "Browse Categories" }, params.inspect
+    end
     assert_select ".browse-category-grid .cell .box.browse-category-card", minimum: 1
     assert_select ".browse-category-card svg.lucide-tags", minimum: 1
     assert_select ".browse-category-card .count-tag svg.lucide-layers", minimum: 1
@@ -63,7 +63,7 @@ class SearchControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "search page is translated to Danish" do
-    get search_index_path(locale: "da")
+    get search_index_path(locale: "da", search: "zzzqqq")
 
     assert_response :success
     assert_select "h1", text: "Søg"

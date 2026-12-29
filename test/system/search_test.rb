@@ -112,6 +112,8 @@ class SearchTest < ApplicationSystemTestCase
 
     assert_selector ".browse-category-card"
     assert_no_selector "tr.search-result"
+    assert_no_text "No results found"
+    assert_selector "[role=status]", text: "Browse Categories", visible: :all
   end
 
   test "Enter searches once, without waiting for the pause" do
