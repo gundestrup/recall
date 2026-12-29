@@ -29,21 +29,26 @@ module RealtimeBroadcastable
   end
 
   def broadcast_realtime_operation(operation)
-    stream = operation.fetch(:stream)
-    locals = realtime_broadcast_locals.merge(operation.fetch(:locals, {}))
-
     case operation.fetch(:action)
-    when :append
-      broadcast_append_later_to stream, target: realtime_broadcast_target,
-        partial: realtime_broadcast_partial, locals: locals
-    when :replace
-      broadcast_replace_later_to stream,
-        partial: realtime_broadcast_partial, locals: locals
+    when :append, :replace
+      broadcast_realtime_row(operation)
     when :remove
-      broadcast_remove_to stream
+      broadcast_remove_to operation.fetch(:stream)
     else
       raise ArgumentError, "Unknown realtime broadcast action: #{operation[:action].inspect}"
     end
+  end
+
+  # Appends the row to the list, or replaces the one that is there.
+  def broadcast_realtime_row(operation)
+    stream = operation.fetch(:stream)
+    row = {
+      partial: realtime_broadcast_partial,
+      locals: realtime_broadcast_locals.merge(operation.fetch(:locals, {})),
+    }
+    return broadcast_replace_later_to(stream, **row) if operation[:action] == :replace
+
+    broadcast_append_later_to(stream, target: realtime_broadcast_target, **row)
   end
 
   def realtime_public_stream_action(event, was_public: public?)
