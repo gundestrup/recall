@@ -693,7 +693,7 @@ en:
       search_piles: Search piles
       subtitle: Learn anything with simple, searchable flashcard piles.
       title: iReCALL - Because you can
-      welcome: Welcome to iReCALL
+      welcome_html: Welcome to %{name}
     learning:
       again_html: "<strong>Again</strong> (red): you had forgotten it. It comes back within minutes."
       browse_categories: Browse categories

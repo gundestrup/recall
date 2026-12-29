@@ -18,7 +18,7 @@ class InfoControllerTest < ActionDispatch::IntegrationTest
     get root_path
 
     assert_response :success
-    assert_includes response.body, "Welcome to iReCALL"
+    assert_select "h1", text: "Welcome to iReCALL"
     assert_includes response.body, "Most Popular Piles"
     assert_includes response.body, "Newest Piles"
     assert_includes response.body, @pile.name
@@ -30,7 +30,7 @@ class InfoControllerTest < ActionDispatch::IntegrationTest
     get root_path
 
     assert_response :success
-    assert_includes response.body, "Welcome to iReCALL"
+    assert_select "h1", text: "Welcome to iReCALL"
     assert_includes response.body, @pile.name
   end
 
@@ -40,7 +40,7 @@ class InfoControllerTest < ActionDispatch::IntegrationTest
     get root_path
 
     assert_response :success
-    assert_includes response.body, "Welcome to iReCALL"
+    assert_select "h1", text: "Welcome to iReCALL"
     assert_includes response.body, @pile.name
   end
 
@@ -155,7 +155,7 @@ class InfoControllerTest < ActionDispatch::IntegrationTest
     get root_path(locale: "da")
 
     assert_response :success
-    assert_includes response.body, "Velkommen til iReCALL"
+    assert_select "h1", text: "Velkommen til iReCALL"
     assert_includes response.body, "Mest populære bunker"
     assert_includes response.body, "Nyeste bunker"
   end

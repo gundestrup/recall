@@ -707,7 +707,7 @@ da:
       search_piles: Søg i bunker
       subtitle: Lær hvad som helst med enkle, søgbare kortbunker.
       title: iReCALL - Fordi du kan
-      welcome: Velkommen til iReCALL
+      welcome_html: Velkommen til %{name}
     learning:
       again_html: "<strong>Igen</strong> (rød): du havde glemt det. Det kommer igen inden for få minutter."
       browse_categories: Gennemse kategorier

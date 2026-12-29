@@ -83,6 +83,7 @@ class BasicFunctionalityTest < ActionDispatch::IntegrationTest
 
     # Should find the test category
     assert_select "h1", text: "Welcome to iReCALL"
+    assert_select "h1 span.has-text-link-40, .navbar-brand span.has-text-link-40", text: "i", count: 2
     # Look for any search results (the actual content might vary)
     assert_select "p, td, li, span", minimum: 1
   end

@@ -10,6 +10,11 @@ module ApplicationHelper
     image_tag(path, alt: "", width: 20, height: 14, class: "language-flag", aria: { hidden: true })
   end
 
+  # The name of the site with a blue i, for a green background. The lighter blue of the icons cannot be read there.
+  def brand_name
+    safe_join([ tag.span("i", class: "has-text-link-40"), "ReCALL" ])
+  end
+
   # This page in another language. A page that answers a refused form has an address that only takes POST, so there
   # the link leads back to the page with the form.
   def language_path(locale)

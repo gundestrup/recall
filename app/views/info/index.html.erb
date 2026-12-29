@@ -2,7 +2,7 @@
 
 <section class="hero is-primary is-small mb-5">
   <div class="hero-body">
-    <h1 class="title"><%= t(".welcome") %></h1>
+    <h1 class="title"><%= t(".welcome_html", name: brand_name) %></h1>
     <p class="subtitle"><%= t(".subtitle") %></p>
     <div class="buttons">
       <%= action_button(:search, t(".search_piles"), search_index_path, color: "is-light") %>
