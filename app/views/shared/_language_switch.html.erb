@@ -17,7 +17,7 @@
     <div class="dropdown-menu" id="language-menu" role="menu">
       <div class="dropdown-content">
         <% (available_locales - [ I18n.locale ]).each do |choice| %>
-          <%= link_to "#{request.path}?#{request.query_parameters.merge("locale" => choice.to_s).to_query}",
+          <%= link_to language_path(choice),
                       class: "dropdown-item language-option", role: "menuitem", rel: "nofollow",
                       hreflang: choice, lang: choice, data: { turbo_prefetch: false } do %>
             <% if (flag = locale_flag(choice)) %><span class="icon is-small"><%= flag %></span><% end %>

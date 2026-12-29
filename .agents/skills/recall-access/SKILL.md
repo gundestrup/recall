@@ -24,7 +24,7 @@ description: Use when changing sign-in, sign-up, roles, permissions or request s
 
 - Ask about a **record**, not a class. `can?(:manage, Pile)` is true for every signed-in user, because they can manage some piles. To check for an admin, use `can?(:access, :admin)`.
 - The admin area needs the admin **role**. `User#admin?` is also true for the old `users.admin` column, and `Ability` ignores that column.
-- Owners of an unpublished pile can read, learn and export it, but not update it or import into it. This is the current rule, so do not loosen it in passing.
+- Owners manage their own piles and cards, published or not, as long as the category and its type are public. Only importing needs a published pile. In a category that is not public they can read, learn and export, but not change anything. Do not loosen this in passing.
 - `User#last_admin?` protects the last admin from removal. Keep that check in anything that deletes users or changes roles.
 
 ### Devise

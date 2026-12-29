@@ -187,4 +187,18 @@ class LocaleSwitchingTest < ActionDispatch::IntegrationTest
   def sign_in_as(user)
     post user_session_path, params: { user: { email: user.email, password: "password1234" } }
   end
+
+  test "after a refused form the language link leads back to the form" do
+    form = { user: { email: "x", password: "short" } }
+
+    post user_registration_path, params: form, headers: { "Referer" => new_user_registration_url }
+    assert_response :unprocessable_content
+    assert_select "footer a[hreflang=da][href=?]", "#{new_user_registration_path}?locale=da"
+
+    # Refused twice without Turbo: the browser then names the address that only takes POST.
+    [ user_registration_url, nil, "not a url" ].each do |referer|
+      post user_registration_path, params: form, headers: { "Referer" => referer }.compact
+      assert_select "footer a[hreflang=da][href=?]", "/?locale=da"
+    end
+  end
 end

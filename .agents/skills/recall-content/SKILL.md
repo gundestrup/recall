@@ -47,6 +47,7 @@ The hierarchy is `CategoryType` → `Category` → `Pile` → `Card`. `AGENTS.md
 - Renaming a record keeps its old slug, so links keep working.
 - A slug is unique in the whole table: a second pile with the same name gets a UUID suffix.
 - Names such as "New", "Edit" and "Admin" are reserved and fail validation with "Friendly is reserved" (`config/initializers/friendly_id.rb`).
+- A name of digits only gets the kind of record in front (`card-1984`), and `/cards/12` and `/piles/12` look for the id first (`find_by_old_address`), because links to the old site use ids. Some older cards still have a number as slug.
 - `admin:slugs_generate` fills in missing slugs only. Do not reset existing ones: no slug history is kept, so old links would break.
 
 ### Order of cards (positioning)

@@ -52,6 +52,13 @@
       </div>
     </div>
 
+    <div class="field">
+      <label class="checkbox">
+        <%= check_box_tag :card_published, "1", card ? card.published? : true %>
+        <%= t("cards.form.published") %>
+      </label>
+    </div>
+
     <div class="field is-grouped is-grouped-right">
       <div class="control">
         <%= action_button(:cancel, t("actions.cancel"), show_add_card_section_category_pile_path(pile.category, pile), color: "is-light", data: { turbo_stream: true }) %>

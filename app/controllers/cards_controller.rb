@@ -110,7 +110,7 @@ class CardsController < ApplicationController
       @category = Category.friendly.find(params[:category_id])
       @pile = @category.piles.friendly.find(params[:pile_id])
     else
-      @card = Card.friendly.find(params[:id])
+      @card = find_by_old_address(Card)
       @pile = @card.pile
       @category = @pile.category
     end

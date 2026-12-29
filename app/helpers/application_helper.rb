@@ -9,6 +9,14 @@ module ApplicationHelper
     image_tag(path, alt: "", width: 20, height: 14, class: "language-flag", aria: { hidden: true })
   end
 
+  # This page in another language. A page that answers a refused form has an address that only takes POST, so there
+  # the link leads back to the page with the form.
+  def language_path(locale)
+    return "#{request.path}?#{request.query_parameters.merge("locale" => locale.to_s).to_query}" if request.get? || request.head?
+
+    "#{form_page_path}?#{{ locale: locale }.to_query}"
+  end
+
   def navbar_item_attributes(section, extra_classes: nil, title: nil)
     active = navbar_active?(section)
     classes = [ "navbar-item", extra_classes, ("is-active" if active) ].compact.join(" ")
@@ -39,6 +47,15 @@ module ApplicationHelper
     else
       false
     end
+  end
+
+  # Browsers name the page the form was on, unless that was itself the answer to a refused form.
+  def form_page_path
+    path = URI.parse(request.referer.to_s).path.presence or return root_path(locale: nil)
+    route = Rails.application.routes.recognize_path(path, method: :get)
+    route[:action] == "error404" ? root_path(locale: nil) : path
+  rescue URI::InvalidURIError, ActionController::RoutingError
+    root_path(locale: nil)
   end
 
   # Localized screenshot lookup — variants live at images/<dir>/<locale>/<name>

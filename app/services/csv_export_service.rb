@@ -4,6 +4,10 @@
 class CsvExportService
   require 'csv'
 
+  # A spreadsheet would run a text that starts like this as a formula, so it gets an apostrophe in front. Texts that
+  # already have one get another, so that CsvImportService can always take exactly one away.
+  FORMULA = /\A'*[=+\-@\t\r]/
+
   class << self
     def export_pile(pile, cards = nil)
       # Use provided cards or default to all pile cards
@@ -36,7 +40,7 @@ class CsvExportService
 
     def sanitize_csv_field(value)
       value = value.to_s
-      value.match?(/\A[=+\-@\t\r]/) ? "'#{value}" : value
+      value.match?(FORMULA) ? "'#{value}" : value
     end
   end
 end

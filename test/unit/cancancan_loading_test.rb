@@ -10,7 +10,7 @@ class CanCanCanLoadingTest < ActiveSupport::TestCase
 
     assert guest_ability.can?(:read, piles(:four))
     assert_not guest_ability.can?(:read, piles(:six))
-    assert_not user_ability.can?(:update, piles(:six))
+    assert user_ability.can?(:update, piles(:six))
     assert user_ability.can?(:read, piles(:six))
     assert_not user_ability.can?(:destroy, piles(:one))
     assert admin_ability.can?(:destroy, piles(:six))

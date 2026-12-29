@@ -155,7 +155,7 @@ class PilesController < ApplicationController
 
   # Looked up inside the category in the address. /piles/:id has none.
   def set_pile
-    @pile = (@category ? @category.piles : Pile).friendly.find(params[:id])
+    @pile = @category ? @category.piles.friendly.find(params[:id]) : find_by_old_address(Pile)
     @category ||= @pile.category
   end
 

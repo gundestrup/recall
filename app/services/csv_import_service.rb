@@ -30,7 +30,7 @@ class CsvImportService
         return error_result("Empty CSV file") if rows.empty?
 
         # Validate headers
-        headers = rows.first.headers.map(&:downcase)
+        headers = rows.first.headers.compact # A spreadsheet can leave empty columns at the end.
         missing_headers = REQUIRED_HEADERS - headers
         if missing_headers.any?
           return error_result("Missing required headers: #{missing_headers.join(', ')}")
@@ -107,15 +107,15 @@ class CsvImportService
     def process_card_row(row, pile, user, row_number)
       begin
         # Extract and validate required fields
-        head = row['head']&.strip
-        front = row['front']&.strip
+        head = text_of(row, 'head')
+        front = text_of(row, 'front')
 
         return error_result("Head is required") if head.blank?
         return error_result("Front is required") if front.blank?
 
         # Get optional fields
-        back = row['back']&.strip
-        note = row['note']&.strip
+        back = text_of(row, 'back')
+        note = text_of(row, 'note')
 
         # Handle duplicate card heads by adding suffix
         original_head = head
@@ -146,6 +146,13 @@ class CsvImportService
         Rails.logger.error("[CsvImportService] unexpected #{e.class} while processing row #{row_number}")
         error_result("Row processing failed: #{e.message}")
       end
+    end
+
+    # Without the apostrophe that CsvExportService puts in front of formulas.
+    def text_of(row, column)
+      text = row[column]
+      text = text.delete_prefix("'") if text&.match?(CsvExportService::FORMULA)
+      text&.strip
     end
 
     def generate_unique_head(head, pile)

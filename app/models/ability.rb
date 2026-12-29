@@ -40,11 +40,11 @@ class Ability
     public_category = { published: true, category_type: { published: true } }
     public_pile = { published: true, category: public_category }
 
-    # Owners can read their own piles and cards regardless of publication state.
-    # Management remains subject to the publication hierarchy below.
-    can :manage, Pile, user_id: user.id, published: true, category: public_category
+    # Owners can read their own piles and cards regardless of publication state, and manage them, published or not,
+    # as long as the category is public.
+    can :manage, Pile, user_id: user.id, category: public_category
     can :read, Pile, user_id: user.id
-    can :manage, Card, pile: { user_id: user.id, published: true, category: public_category }
+    can :manage, Card, pile: { user_id: user.id, category: public_category }
     can :read, Card, pile: { user_id: user.id }
 
     # Learning own piles regardless of published state
@@ -59,7 +59,7 @@ class Ability
     can :export, Pile, user_id: user.id
 
     # Import: users can only import to their own published piles in public categories
-    can :import, Pile, user_id: user.id, published: true, category: public_category
+    cannot :import, Pile, published: false
   end
 
   # -------------------------------------------------

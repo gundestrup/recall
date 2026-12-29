@@ -25,6 +25,15 @@ FriendlyId.defaults do |config|
 
   # config.treat_reserved_as_conflict = true
 
+  # A name that is only a number, such as "1984", would get the address of the record with that id.
+  config.use :slugged
+  config.use(Module.new do
+    def normalize_friendly_id(value)
+      slug = super
+      slug.match?(/\A\d+\z/) ? "#{model_name.element}-#{slug}" : slug
+    end
+  end)
+
   #  ## Friendly Finders
   #
   # Uncomment this to use friendly finders in all models. By default, if

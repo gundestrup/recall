@@ -23,6 +23,25 @@ class OldAddressesTest < ActionDispatch::IntegrationTest
     end
   end
 
+  test "an old address keeps its record when another one is named with that number" do
+    pile = piles(:four)
+    old_card = pile.cards.create!(head: "The old card", front: "Front", published: true)
+    numbered = pile.cards.create!(head: "Numbered", front: "Front", published: true)
+    numbered.update_columns(slug: old_card.id.to_s) # as cards from before got it
+
+    get "/cards/#{old_card.id}"
+    assert_select "h1", /The old card/
+
+    get category_pile_card_path(pile.category, pile, numbered)
+    assert_select "h1", /Numbered/
+  end
+
+  test "a name that is only a number does not become an address of numbers" do
+    assert_equal "category-1984", Category.create!(name: "1984", category_type: category_types(:one)).slug
+    assert_equal "card-1984", piles(:four).cards.create!(head: "1984", front: "Front").slug
+    assert_equal "heart-2", piles(:four).cards.create!(head: "Heart 2", front: "Front").slug
+  end
+
   test "the old feeds lead to the new ones" do
     { "/piles/feed.rss" => "/feeds/global.rss",
       "/categories/show/#{categories(:one).id}.rss" => "/feeds/category/#{categories(:one).id}.rss" }.each do |old, new|

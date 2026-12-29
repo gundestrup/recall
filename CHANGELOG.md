@@ -103,6 +103,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Someone who unpublished their own pile could not publish, change or delete it again. Owners now manage their piles and
+  cards whether they are published or not. Importing still needs a published pile.
+- Cards added with the quick form on a pile's page were never published. The form now has a box for it, which is ticked.
+- A CSV file with empty columns at the end could not be imported, and texts such as "-5" came back from an export with an
+  apostrophe in front.
+- A link to the old site, such as `/cards/12`, could show another card whose title was that number.
+- Changing the language after a refused form led to "page not found".
+- The backup before a deploy used the volume `recall_storage` also when `SERVICE` gives it another name.
 - Dragging a card to a new place showed the new order even when it was not saved. The page now shows the saved order.
 - An empty `RAILS_MAX_THREADS=` in `.env.local` stopped the server from starting.
 - The health page could answer 503 with the database as "disconnected" although it worked.

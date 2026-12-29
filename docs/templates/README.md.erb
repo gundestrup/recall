@@ -119,7 +119,7 @@ The [Documentation Index](docs/README.md) lists every document. Start with:
 | Role | Permissions |
 |------|-------------|
 | **Guest** | Read published categories, piles and cards; learn published piles; export published piles; use feeds |
-| **User** | Create piles in public categories; manage own published piles and cards; read own unpublished content; export own piles; import into own published piles in public categories |
+| **User** | Create piles in public categories; manage own piles and cards there, published or not; read all own content; export own piles; import into own published piles in public categories |
 | **Admin** | Full access, category types, user management, import/export and health/background-job access |
 
 #### Key Gems Used

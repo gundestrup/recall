@@ -191,7 +191,7 @@ Abilities live in `app/models/ability.rb`.
 - **Signed-in user**:
   - read published categories, piles and cards (category type must be published)
   - create piles in publicly visible categories
-  - manage own published piles and cards in public categories
+  - manage own piles and cards in public categories, published or not
   - read own piles and cards regardless of publication
   - learn own piles
   - export published piles and own piles; import into own published piles in public categories

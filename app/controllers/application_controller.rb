@@ -63,6 +63,13 @@ class ApplicationController < ActionController::Base
     end
   end
 
+  # /cards/12 and /piles/12 come from links to the old site, so a number is an id here, also when another record has
+  # that number as its slug.
+  def find_by_old_address(model)
+    id = params[:id].to_s
+    (model.find_by(id: id) if id.match?(/\A\d+\z/)) || model.friendly.find(id)
+  end
+
   def configure_permitted_parameters
     devise_parameter_sanitizer.permit(:sign_in, keys: [ :otp_attempt ])
     devise_parameter_sanitizer.permit(:sign_up, keys: [ :name, :title ])

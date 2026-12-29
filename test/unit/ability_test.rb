@@ -62,7 +62,7 @@ class AbilityTest < ActiveSupport::TestCase
   test "regular user can create piles only in public categories" do
     assert_can @user_ability, :create, Pile.new(category: @public_category)
     assert_cannot @user_ability, :create, Pile.new(category: @private_category)
-    assert_cannot @user_ability, :create, Card.new(pile: @private_pile)
+    assert_can @user_ability, :create, Card.new(pile: @private_pile)
     assert_cannot @user_ability, :create, Card.new(pile: @other_private_pile)
     assert_cannot @user_ability, :create, Category
   end
@@ -72,10 +72,7 @@ class AbilityTest < ActiveSupport::TestCase
     assert_can @user_ability, :update, @public_card
 
     [ @private_pile, @private_card ].each do |resource|
-      assert_can @user_ability, :read, resource
-      %i[update destroy].each do |action|
-        assert_cannot @user_ability, action, resource
-      end
+      %i[read update destroy].each { |action| assert_can @user_ability, action, resource }
     end
 
     assert_can @user_ability, :export, @private_pile

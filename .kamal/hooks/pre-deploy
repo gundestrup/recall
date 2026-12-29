@@ -4,11 +4,14 @@
 # own data, so nothing here may replace it.
 #
 # Uses a one-off container from the image being deployed, so it also works when
-# the app is stopped. The volume name must match config/deploy.yml.
+# the app is stopped. The names of the image and the volume come from config/deploy.yml.
 set -eu
 
-image=$(bin/kamal config --version "$KAMAL_VERSION" | sed -n 's/^ *:repository: //p' | head -1 | tr -d "\"'")
+config=$(bin/kamal config --version "$KAMAL_VERSION")
+image=$(echo "$config" | sed -n 's/^ *:repository: //p' | head -1 | tr -d "\"'")
 [ -n "$image" ] || { echo "Could not read the image name from Kamal" >&2; exit 1; }
+volume=$(echo "$config" | tr -d "\"' " | sed -n 's|^-\(.*\):/rails/storage$|\1|p' | head -1)
+[ -n "$volume" ] || { echo "Could not read the volume name from Kamal" >&2; exit 1; }
 
 bin/kamal server exec --primary ${KAMAL_DESTINATION:+--destination "$KAMAL_DESTINATION"} \
-  "docker run --rm --network none --volume recall_storage:/rails/storage $image:$KAMAL_VERSION bin/backup-database"
+  "docker run --rm --network none --volume $volume:/rails/storage $image:$KAMAL_VERSION bin/backup-database"
