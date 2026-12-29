@@ -75,17 +75,20 @@ class OldSiteImport
 
   def users
     owners = @old["piles"].pluck("user_id").to_set
-    rows = @old["users"].select { |row| row["activated_at"] || owners.include?(row["id"]) }.map do |row|
-      confirmed_at = time(row["activated_at"])
-      created_at = time(row["created_at"]) || confirmed_at
-      # Owners of piles who never activated are confirmed too, or they could not choose a new password.
-      { id: row["id"], email: row["email"].strip.downcase, name: plain(row["name"]), title: plain(row["title"]).presence || "-",
-        admin: row["admin"] == 1, confirmed_at: confirmed_at || created_at, last_sign_in_at: time(row["last_visit"]),
-        created_at: created_at, updated_at: time(row["updated_at"]) || created_at }
-    end
+    selected = @old["users"].select { |row| row["activated_at"] || owners.include?(row["id"]) }
+    rows = selected.map { |row| user_attributes(row) }
     added, changed = write_newer(User, rows, %i[email name title confirmed_at last_sign_in_at updated_at])
     make_admins(rows.select { |row| row[:admin] }.pluck(:id) & added)
     Result.new(rows.size, added.size, changed.size)
+  end
+
+  def user_attributes(row)
+    confirmed_at = time(row["activated_at"])
+    created_at = time(row["created_at"]) || confirmed_at
+    # Owners of piles who never activated are confirmed too, or they could not choose a new password.
+    { id: row["id"], email: row["email"].strip.downcase, name: plain(row["name"]), title: plain(row["title"]).presence || "-",
+      admin: row["admin"] == 1, confirmed_at: confirmed_at || created_at, last_sign_in_at: time(row["last_visit"]),
+      created_at: created_at, updated_at: time(row["updated_at"]) || created_at }
   end
 
   def make_admins(ids)

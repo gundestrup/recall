@@ -5,17 +5,11 @@ module RealtimeStreamsHelper
 
   def realtime_streams_for(resource)
     resources = [ resource ]
-    resources << Card if resource.is_a?(Pile) && realtime_public?(resource) && !owned_by_current_user?(resource)
+    resources << Card if follows_public_cards?(resource)
 
     streams = resources.flat_map { |page_resource| realtime_streams_for_resource(page_resource) }
-    if resource.is_a?(Pile) && user_signed_in?
-      if realtime_admin?
-        streams << [ :admin, :cards ]
-      elsif can?(:manage, resource) || (!realtime_public?(resource) && can?(:read, resource))
-        streams << [ current_user, :cards ]
-      end
-    end
-    streams.uniq
+    streams << pile_cards_stream(resource) if resource.is_a?(Pile)
+    streams.compact.uniq
   end
 
   def realtime_streams(resource)
@@ -24,25 +18,38 @@ module RealtimeStreamsHelper
 
   private
 
+  def follows_public_cards?(resource)
+    resource.is_a?(Pile) && realtime_public?(resource) && !owned_by_current_user?(resource)
+  end
+
+  # The cards of a pile that only some users may see.
+  def pile_cards_stream(pile)
+    return unless user_signed_in?
+    return [ :admin, :cards ] if realtime_admin?
+
+    [ current_user, :cards ] if can?(:manage, pile) || (!realtime_public?(pile) && can?(:read, pile))
+  end
+
   def realtime_streams_for_resource(resource)
     klass = resource.is_a?(Class) ? resource : resource.class
     return [] unless STREAMABLE_CLASSES.include?(klass)
 
-    streams = []
-    if realtime_admin?
-      streams << [ :admin, stream_name_for(klass) ]
-    elsif resource.is_a?(Class)
-      streams << [ :public, stream_name_for(klass) ] if PUBLIC_STREAMABLE_CLASSES.include?(klass)
-    elsif realtime_public?(resource) && !owned_by_current_user?(resource)
-      # Owners follow their own stream instead: the public one removes a card when it is unpublished.
-      streams << [ :public, stream_name_for(klass) ]
-    end
+    streams = [ shared_stream(resource, klass) ]
+    streams << [ current_user, stream_name_for(klass) ] if !resource.is_a?(Class) && owned_by_current_user?(resource)
+    streams.compact
+  end
 
-    if !resource.is_a?(Class) && owned_by_current_user?(resource)
-      streams << [ current_user, stream_name_for(klass) ]
-    end
+  def shared_stream(resource, klass)
+    return [ :admin, stream_name_for(klass) ] if realtime_admin?
 
-    streams
+    [ :public, stream_name_for(klass) ] if follows_public_stream?(resource, klass)
+  end
+
+  def follows_public_stream?(resource, klass)
+    return PUBLIC_STREAMABLE_CLASSES.include?(klass) if resource.is_a?(Class)
+
+    # Owners follow their own stream instead: the public one removes a card when it is unpublished.
+    realtime_public?(resource) && !owned_by_current_user?(resource)
   end
 
   # Admin streams carry everyone's drafts. can?(:manage, Pile) would not do here: asked about a class,
