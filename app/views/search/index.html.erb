@@ -1,7 +1,10 @@
 <% content_for :title, t(".title") %>
 
 <div class="mb-5">
-  <h1 class="title is-2"><%= t(".heading") %></h1>
+  <h1 class="title is-2 is-flex is-align-items-center">
+    <%= icon_tag(:search, class: "has-text-info mr-2") %>
+    <span><%= t(".heading") %></span>
+  </h1>
   <p class="subtitle"><%= t(".subtitle") %></p>
 </div>
 
@@ -78,12 +81,15 @@
         </table>
       </div>
     <% else %>
-      <div class="notification is-info is-light">
-        <h3 class="title is-4"<% if params[:search].blank? %> data-live-search-target="summary"<% end %>><%= t(".no_results_heading") %></h3>
-        <p><%= t(".no_results_body") %></p>
-      </div>
+      <%# Before anything is typed there is nothing to report, only the categories. %>
+      <% if params[:search].present? %>
+        <div class="notification is-info is-light">
+          <h3 class="title is-4"><%= t(".no_results_heading") %></h3>
+          <p><%= t(".no_results_body") %></p>
+        </div>
+      <% end %>
 
-      <h4 class="title is-5"><%= t(".browse_categories") %></h4>
+      <h4 class="title is-5"<% if params[:search].blank? %> data-live-search-target="summary"<% end %>><%= t(".browse_categories") %></h4>
       <div class="grid is-col-min-12 browse-category-grid">
         <% Array(@browse_categories).each do |category| %>
           <div class="cell">
