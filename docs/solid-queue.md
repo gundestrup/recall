@@ -202,4 +202,4 @@ Configuration is also covered by `test/unit/solid_databases_configuration_test.r
 
 ---
 
-[Documentation Index](README.md) · *Last updated: December 29, 2026 at 05:03 PM UTC*
+[Documentation Index](README.md) · *Last updated: December 30, 2026 at 08:49 AM UTC*

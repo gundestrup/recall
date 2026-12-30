@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-12-30
+
 ### Fixed
 
 - The admin user search finds names and email addresses that contain `_` or `%`.
@@ -265,5 +267,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Real-time updates with Turbo
 - Responsive design (originally Tailwind CSS, now Bulma)
 
-[Unreleased]: https://github.com/gundestrup/recall/compare/v1.0.0...master
+[Unreleased]: https://github.com/gundestrup/recall/compare/v1.0.1...master
+[1.0.1]: https://github.com/gundestrup/recall/releases/tag/v1.0.1
 [1.0.0]: https://github.com/gundestrup/recall/releases/tag/v1.0.0
