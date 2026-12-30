@@ -43,6 +43,19 @@ class Admin::UsersControllerTest < ActionDispatch::IntegrationTest
     assert_select "body", /Found 1 users matching/
   end
 
+  test "admin search takes underscore and percent literally" do
+    @user.update_columns(name: "under_score 50% sure")
+    users(:three).update_columns(name: "underXscore 500 sure")
+
+    [ "under_score", "50%" ].each do |term|
+      get admin_users_path, params: { search: term }
+
+      assert_response :success
+      assert_select "tr#user_row_#{@user.id}", { count: 1 }, "#{term} should find the literal text"
+      assert_select "tr#user_row_#{users(:three).id}", { count: 0 }, "#{term} must not act as a wildcard"
+    end
+  end
+
   test "index sorts by a whitelisted column and toggles direction" do
     @admin.update!(created_at: 10.days.ago)
     users(:three).update!(created_at: 1.day.ago)

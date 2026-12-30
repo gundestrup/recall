@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- The admin user search finds names and email addresses that contain `_` or `%`.
+
 ## [1.0.0] - 2026-12-29
 
 ### Added
