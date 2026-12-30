@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- CI sends only `coverage.xml` to Codecov, not `coverage.json` too.
+
 ## [1.0.1] - 2026-12-30
 
 ### Fixed
