@@ -26,8 +26,9 @@ class Admin::UsersController < Admin::AdminController
     if params[:search].present?
       pattern = "%#{User.sanitize_sql_like(params[:search].to_s.strip)}%"
       users_table = User.arel_table
+      # SQLite's LIKE has no escape character unless the query names one.
       @users = @users.where(
-        users_table[:email].matches(pattern).or(users_table[:name].matches(pattern))
+        users_table[:email].matches(pattern, "\\").or(users_table[:name].matches(pattern, "\\"))
       )
     end
 
