@@ -201,7 +201,6 @@ en:
         never: Never
         not_activated: Not activated
         remove_admin_confirm: Remove admin privileges from %{email}?
-        toggle_admin: Toggle admin status
         user: User
   card_reviews:
     done:
@@ -243,7 +242,6 @@ en:
       empty: No cards found.
       headers:
         actions: Actions
-        created: Created
         head: Head
         number: "#"
         preview: Preview
@@ -268,7 +266,6 @@ en:
       headers:
         actions: Actions
         category: Category
-        created: Created
         statistics: Statistics
         status: Status
     category_row:
@@ -300,7 +297,6 @@ en:
       headers:
         author: Author
         cards: Cards
-        created: Created
         name: Name
         status: Status
         usage: Usage
@@ -341,7 +337,6 @@ en:
       headers:
         actions: Actions
         categories: Categories
-        created: Created
         name: Name
         status: Status
       heading: Category Types
@@ -832,7 +827,6 @@ en:
       headers:
         author: Author
         cards: Cards
-        created: Created
         name: Name
         status: Status
         usage: Usage
@@ -866,7 +860,6 @@ en:
       empty: This pile has no cards yet.
       headers:
         actions: Actions
-        created: Created
         head: Head
         number: "#"
         preview: Preview
@@ -1052,7 +1045,6 @@ en:
       weakest_piles: Weakest piles
     show:
       edit_profile: Edit profile
-      title: "%{name}"
   validation:
     invalid_action: Invalid action
     invalid_size: Invalid size

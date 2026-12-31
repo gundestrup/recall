@@ -51,6 +51,9 @@ data:
 
 # Find translate calls
 search:
+  ## Prism-based scanner for Ruby and ERB files (required in i18n-tasks 2.0)
+  mode: rails
+
   ## Paths or `Find.find` patterns to search in:
   # paths:
   #  - app/
@@ -163,6 +166,15 @@ ignore_unused:
   - locales.name.*
   - tooltips.*
   - Welcome_to_ReCALL
+  # Looked up internally by Devise (gem views/mailers, not scanned)
+  - devise.*
+  # Resolved dynamically: t(".#{item}") in info/privacy.html.erb
+  - info.privacy.*
+  # Resolved dynamically: t(signups ? ".signup_open" : ...) and t("flash.admin.signup_...")
+  - admin.admin.index.signup_*
+  - flash.admin.signup_*
+  # Resolved dynamically: t(".headers.#{key}") in shared/_user_profile.html.erb
+  - shared.user_profile.headers.*
 # - 'activerecord.attributes.*'
 # - '{devise,kaminari,will_paginate}.*'
 # - 'simple_form.{yes,no}'

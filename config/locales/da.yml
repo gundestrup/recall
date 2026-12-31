@@ -215,7 +215,6 @@ da:
         never: Aldrig
         not_activated: Ikke aktiveret
         remove_admin_confirm: Fjern administratorrettigheder fra %{email}?
-        toggle_admin: Skift administratorstatus
         user: Bruger
   card_reviews:
     done:
@@ -257,7 +256,6 @@ da:
       empty: Ingen kort fundet.
       headers:
         actions: Handlinger
-        created: Oprettet
         head: Overskrift
         number: "#"
         preview: Forhåndsvisning
@@ -282,7 +280,6 @@ da:
       headers:
         actions: Handlinger
         category: Kategori
-        created: Oprettet
         statistics: Statistik
         status: Status
     category_row:
@@ -314,7 +311,6 @@ da:
       headers:
         author: Oprettet af
         cards: Kort
-        created: Oprettet
         name: Navn
         status: Status
         usage: Anvendelser
@@ -355,7 +351,6 @@ da:
       headers:
         actions: Handlinger
         categories: Kategorier
-        created: Oprettet
         name: Navn
         status: Status
       heading: Kategorityper
@@ -846,7 +841,6 @@ da:
       headers:
         author: Oprettet af
         cards: Kort
-        created: Oprettet
         name: Navn
         status: Status
         usage: Anvendelser
@@ -880,7 +874,6 @@ da:
       empty: Denne bunke har endnu ingen kort.
       headers:
         actions: Handlinger
-        created: Oprettet
         head: Overskrift
         number: "#"
         preview: Forhåndsvisning
@@ -1066,7 +1059,6 @@ da:
       weakest_piles: Svageste bunker
     show:
       edit_profile: Rediger profil
-      title: "%{name}"
   validation:
     invalid_action: Ugyldig handling
     invalid_size: Ugyldig størrelse
