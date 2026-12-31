@@ -6,7 +6,7 @@ This document describes the Rails/Minitest workflow for recall.
 
 ## 📊 Latest Test Run
 
-- **Run date**: December 30, 2026 at 08:49 AM UTC
+- **Run date**: December 31, 2026 at 12:20 PM UTC
 - **Ruby Version**: 3.4.13
 - **Rails Version**: 8.1.4.1
 - **Database**: SQLite 3 (FTS5)
@@ -75,4 +75,4 @@ The latest verified run on December 29, 2026, without the screenshot generator: 
 
 ---
 
-[Documentation Index](README.md) · *Last updated: December 30, 2026 at 08:49 AM UTC*
+[Documentation Index](README.md) · *Last updated: December 31, 2026 at 12:20 PM UTC*

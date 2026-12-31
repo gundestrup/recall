@@ -200,4 +200,4 @@ This project is licensed under the GNU Affero General Public License v3.0 or lat
 
 ---
 
-[Documentation Index](docs/README.md) · *Last updated: December 30, 2026 at 08:49 AM UTC*
+[Documentation Index](docs/README.md) · *Last updated: December 31, 2026 at 12:20 PM UTC*

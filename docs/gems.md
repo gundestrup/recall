@@ -50,7 +50,7 @@ run `make update-readmes`.
 
 ## 📊 Data & Utilities
 
-- **[Pagy](https://github.com/ddnexus/pagy)** 43.9.0 — pagination
+- **[Pagy](https://github.com/ddnexus/pagy)** 43.9.1 — pagination
 - **[Counter Culture](https://github.com/magnusvk/counter_culture)** 3.14.0 — counter caches
 - **[Positioning](https://github.com/brendon/positioning)** 0.5.1 — list ordering
 - **[fsrs_ruby](https://github.com/ondrejrohon/fsrs_ruby)** 1.0.0 — spaced repetition scheduling (FSRS-6), pinned
@@ -64,10 +64,10 @@ run `make update-readmes`.
 
 - **[Brakeman](https://github.com/presidentbeef/brakeman)** 8.1.1 — security scanner
 - **[Bundler Audit](https://github.com/rubysec/bundler-audit)** 0.9.3 — gem vulnerability audit
-- **[Reek](https://github.com/troessner/reek)** 6.6.0 — code smell detection (advisory in CI)
+- **[Reek](https://github.com/troessner/reek)** 6.7.0 — code smell detection (advisory in CI)
 - **[RuboCop Rails Omakase](https://github.com/rails/rubocop-rails-omakase)** 1.1.0 — Rails style
 - **[RuboCop Performance](https://github.com/rubocop/rubocop-performance)** 1.27.0 — performance cops (via Omakase)
-- **[i18n-tasks](https://github.com/glebm/i18n-tasks)** 1.3.0 — translation management
+- **[i18n-tasks](https://github.com/glebm/i18n-tasks)** 1.4.0 — translation management
 - **[AnnotateRb](https://github.com/drwl/annotaterb)** 4.26.0 — model and route annotations
 - **[Kamal](https://kamal-deploy.org)** 2.13.0 — deployment
 
@@ -102,4 +102,4 @@ run `make update-readmes`.
 
 ---
 
-[Documentation Index](README.md) · *Last updated: December 30, 2026 at 08:49 AM UTC*
+[Documentation Index](README.md) · *Last updated: December 31, 2026 at 12:20 PM UTC*

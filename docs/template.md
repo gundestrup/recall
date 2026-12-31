@@ -54,8 +54,8 @@ From `docs/data/test_data_current.yml`:
 "skips" => 20
 "success_rate" => 98.3
 "database" => "SQLite 3 (FTS5)"
-"current_time" => "December 30, 2026 at 08:49 AM UTC"
-"template_updated_at" => "December 30, 2026 at 08:49 AM UTC"
+"current_time" => "December 31, 2026 at 12:20 PM UTC"
+"template_updated_at" => "December 31, 2026 at 12:20 PM UTC"
 ```
 
 `ruby_version` comes from `.ruby-version` and `rails_version` from `Gemfile.lock`. Also available: `status_message`, `home_url`, `docs_url`, `dev_url`, `security_url`, `contributing_url`, `unit_tests`, `system_tests`, `controller_tests`, `integration_tests`, `mailer_tests`, `channel_tests`, `service_tests`, `test_summary` and `application_name`.
@@ -165,4 +165,4 @@ make update-stats
 
 ---
 
-[Documentation Index](README.md) · *Last updated: December 30, 2026 at 08:49 AM UTC*
+[Documentation Index](README.md) · *Last updated: December 31, 2026 at 12:20 PM UTC*
